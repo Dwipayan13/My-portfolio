@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwipayan Debnath - Portfolio</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='50' font-family='Arial' font-size='45' fill='white' text-anchor='middle' dominant-baseline='middle'%3EDD%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='50' font-family='Arial' font-size='45' fill='white' text-anchor='middle' dominant-baseline='middle'%3EDD%3C/text%3E%3C/svg%3E">
+    <!-- Preload critical assets -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/passport.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- GSAP Animation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/EasePack.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+</head>
+
+<body>
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar"></div>
+    </div>
+    <div id="particles-js"></div>
+    <!-- Loading Screen -->
+    <div class="loader-wrapper">
+        <div class="loader">
+            <div class="logo">
+                <svg width="100" height="100" viewBox="0 0 100 100">
+                    <text x="50%" y="50%" text-anchor="middle" dy=".35em" class="logo-text">DD</text>
+                </svg>
+            </div>
+            <div class="loading-text">
+                <span>Loading</span>
+                <span class="dots">
+                    <span>.</span>
+                    <span>.</span>
+                    <span>.</span>
+                </span>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+                <div class="progress-text">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">Portfolio</div>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link" onclick="scrollToSection('home')">Home</a></li>
+            <li><a href="#about" class="nav-link" onclick="scrollToSection('about')">About</a></li>
+            <li><a href="#education" class="nav-link" onclick="scrollToSection('education')">Education</a></li>
+            <li><a href="#certificates" class="nav-link" onclick="scrollToSection('certificates')">Certifications</a>
+            </li>
+            <li><a href="#projects" class="nav-link" onclick="scrollToSection('projects')">Projects</a></li>
+            <li><a href="#contact" class="nav-link" onclick="scrollToSection('contact')">Contact</a></li>
+            <li>
+                <button type="button" id="cmd-palette-trigger" class="cmd-trigger-btn" title="Quick Actions & Search (Ctrl + K)">
+                    <i class="fas fa-terminal" aria-hidden="true"></i>
+                    <span>Menu</span>
+                    <kbd class="cmd-kbd">Ctrl K</kbd>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-sun" aria-hidden="true"></i>
+        <i class="fas fa-moon" aria-hidden="true"></i>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-status-pill">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Open to Internships &amp; Web Dev Roles</span>
+                        </div>
+                        <h1>Hi, I'm <span class="typed-text"></span></h1>
+                        <h2>Web Developer</h2>
+                        <p>I create beautiful and functional websites</p>
+                        <div class="hero-buttons">
+                            <div class="hero-cta-stack">
+                                <a href="#contact" class="cta-button">Get in Touch</a>
+                                <a href="passport.html" target="_blank" rel="noopener noreferrer"
+                                    class="surprise-btn hero-surprise-btn">
+                                    <i class="fas fa-passport surprise-btn-icon" aria-hidden="true"></i>
+                                    <span>Summarized in Surprise</span>
+                                    <i class="fas fa-external-link-alt surprise-btn-ext" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <div class="hero-cta-stack">
+                                <a href="assets/documents/resume.pdf?v=2" class="resume-button" download="Dwipayan_Debnath_Resume.pdf">
+                                    <i class="fas fa-download button-icon"></i>
+                                    Download Resume
+                                </a>
+                                <button type="button" id="preview-resume-btn" class="hero-preview-resume-btn">
+                                    <i class="fas fa-eye" aria-hidden="true"></i>
+                                    <span>Preview Resume</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <div class="hero-image-tilt">
+                            <img src="images/profile.jpg" alt="Dwipayan Debnath" class="profile-img" loading="lazy">
+                            <span class="hero-orbit-badge orbit-1"><i class="fab fa-java" aria-hidden="true"></i> Java</span>
+                            <span class="hero-orbit-badge orbit-2"><i class="fab fa-react" aria-hidden="true"></i> MERN</span>
+                            <span class="hero-orbit-badge orbit-3"><i class="fas fa-leaf" aria-hidden="true"></i> Spring Boot</span>
+                            <span class="hero-orbit-badge orbit-4"><i class="fab fa-js" aria-hidden="true"></i> JS</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-stats-strip">
+                    <div class="hero-stat-card">
+                        <span class="hero-stat-value" data-count-to="7.26" data-decimals="2">7.26</span>
+                        <span class="hero-stat-label">B.Tech CGPA (CSE)</span>
+                    </div>
+                    <div class="hero-stat-card">
+                        <span class="hero-stat-value" data-count-to="8" data-decimals="0">8</span>
+                        <span class="hero-stat-label">Semesters Resulted</span>
+                    </div>
+                    <div class="hero-stat-card">
+                        <span class="hero-stat-value" data-count-to="5" data-decimals="0">5</span>
+                        <span class="hero-stat-label">Verified Certifications</span>
+                    </div>
+                    <div class="hero-stat-card">
+                        <span class="hero-stat-value" data-count-to="4" data-decimals="0">4</span>
+                        <span class="hero-stat-label">Projects Built</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>I am a passionate Computer Science Engineering student with a strong foundation in web
+                            development. Currently pursuing my B.Tech at Future Institute of Engineering and Management,
+                            I focus on creating responsive and user-friendly websites that make a difference.</p>
+                    </div>
+                    <div class="skills">
+                        <h3 class="skills-title">Skills Summary</h3>
+                        <div class="skills-container">
+                            <div class="skills-category">
+                                <h4>Core Competencies</h4>
+                                <div class="skill-cards">
+                                    <div class="skill-card">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-database"></i>
+                                        </div>
+                                        <span class="skill-name">Database Management System</span>
+                                    </div>
+                                    <div class="skill-card">
+                                        <div class="skill-icon">
+                                            <i class="fas fa-code"></i>
+                                        </div>
+                                        <span class="skill-name">Object Oriented Programming (OOP)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skills-category">
+                                <h4>Technical Proficiency</h4>
+                                <div class="skill-progress">
+                                    <div class="skill-row">
+                                        <span class="skill-name">Java</span>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span class="skill-percentage">85%</span>
+                                    </div>
+                                    <div class="skill-row">
+                                        <span class="skill-name">C</span>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress-fill" style="width: 80%"></div>
+                                        </div>
+                                        <span class="skill-percentage">80%</span>
+                                    </div>
+                                    <div class="skill-row">
+                                        <span class="skill-name">HTML</span>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress-fill" style="width: 90%"></div>
+                                        </div>
+                                        <span class="skill-percentage">90%</span>
+                                    </div>
+                                    <div class="skill-row">
+                                        <span class="skill-name">CSS</span>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress-fill" style="width: 85%"></div>
+                                        </div>
+                                        <span class="skill-percentage">85%</span>
+                                    </div>
+                                    <div class="skill-row">
+                                        <span class="skill-name">JavaScript</span>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress-fill" style="width: 80%"></div>
+                                        </div>
+                                        <span class="skill-percentage">80%</span>
+                                    </div>
+                                    <div class="skill-row">
+                                        <span class="skill-name">SQL</span>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress-fill" style="width: 75%"></div>
+                                        </div>
+                                        <span class="skill-percentage">75%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skills-category">
+                                <h4>Language Proficiency</h4>
+                                <div class="language-progress">
+                                    <div class="language-row">
+                                        <span class="language-name">English</span>
+                                        <span class="language-level">Full Professional</span>
+                                    </div>
+                                    <div class="language-row">
+                                        <span class="language-name">Bengali</span>
+                                        <span class="language-level">Native</span>
+                                    </div>
+                                    <div class="language-row">
+                                        <span class="language-name">Hindi</span>
+                                        <span class="language-level">Working</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="skills-category">
+                                <h4>Interests & Hobbies</h4>
+                                <div class="interests-tags">
+                                    <span class="interest-tag">Sports</span>
+                                    <span class="interest-tag">Music</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="education">
+            <div class="container">
+                <h2 class="section-title">Education</h2>
+                <div class="education-grid">
+                    <div class="education-card">
+                        <h3>Bachelor of Technology</h3>
+                        <div class="institution">Future Institute of Engineering and Management, Kolkata</div>
+                        <div class="year">Aug 2022 - Present</div>
+                        <p class="description">Currently pursuing B.Tech in Computer Science and Engineering, focusing
+                            on building practical skills in software development and web technologies.</p>
+                        <div class="education-highlights">
+                            <span>CGPA: 7.26</span>
+                            <span>Jun 2022 - Jun 2026 </span>
+                            <span>Computer Science</span>
+                        </div>
+                        <div class="education-results">
+                            <div class="result-dropdown">
+                                <button type="button" class="result-dropdown-btn" aria-expanded="false">
+                                    <span class="result-dropdown-btn-left">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                        <span>Result</span>
+                                    </span>
+                                    <i class="fas fa-chevron-down result-dropdown-chevron" aria-hidden="true"></i>
+                                </button>
+                                <div class="result-dropdown-menu" role="menu">
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 1st Semester Result" data-result-src="assets/results/1st%20Sem.pdf">
+                                        <span>1st Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 2nd Semester Result" data-result-src="assets/results/2nd%20Sem.pdf">
+                                        <span>2nd Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 3rd Semester Result" data-result-src="assets/results/3rd%20Sem.pdf">
+                                        <span>3rd Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 4th Semester Result" data-result-src="assets/results/4th%20Sem.pdf">
+                                        <span>4th Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 5th Semester Result" data-result-src="assets/results/5th%20Sem.pdf">
+                                        <span>5th Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 6th Semester Result" data-result-src="assets/results/6th%20sem.pdf">
+                                        <span>6th Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 7th Semester Result" data-result-src="assets/results/7th%20sem.pdf">
+                                        <span>7th Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="B.Tech — 8th Semester Result" data-result-src="assets/results/8th%20sem.pdf">
+                                        <span>8th Semester</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="education-card">
+                        <h3>Higher Secondary Examination (12th)</h3>
+                        <div class="institution">Sonarpur Vidyapith</div>
+                        <div class="year">April 2020 - March 2022</div>
+                        <p class="description">Completed Higher Secondary with focus on Physics, Chemistry, Mathematics,
+                            and Biology, achieving excellent academic results.</p>
+                        <div class="education-highlights">
+                            <span>Aggregate: 78.6%</span>
+                            <span>Based on 5 subjects</span>
+                            <span>PCM and Biology</span>
+                        </div>
+                        <div class="education-results">
+                            <div class="result-dropdown">
+                                <button type="button" class="result-dropdown-btn" aria-expanded="false">
+                                    <span class="result-dropdown-btn-left">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                        <span>Result</span>
+                                    </span>
+                                    <i class="fas fa-chevron-down result-dropdown-chevron" aria-hidden="true"></i>
+                                </button>
+                                <div class="result-dropdown-menu" role="menu">
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="Higher Secondary (12th) Marksheet" data-result-src="assets/results/class%2012%20higher%20secondary%20Result.pdf">
+                                        <span>View 12th Marksheet</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <a href="assets/results/class%2012%20higher%20secondary%20Result.pdf" class="result-dropdown-item" role="menuitem" download>
+                                        <span>Download PDF</span>
+                                        <i class="fas fa-download" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="education-card">
+                        <h3>Secondary Examination (10th)</h3>
+                        <div class="institution">Sishu Niketan High School</div>
+                        <div class="year">January 2019 - March 2020</div>
+                        <p class="description">Completed Secondary Education with strong foundation in core subjects.
+                        </p>
+                        <div class="education-highlights">
+                            <span>Aggregate: 73.2%</span>
+                        </div>
+                        <div class="education-results">
+                            <div class="result-dropdown">
+                                <button type="button" class="result-dropdown-btn" aria-expanded="false">
+                                    <span class="result-dropdown-btn-left">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                        <span>Result</span>
+                                    </span>
+                                    <i class="fas fa-chevron-down result-dropdown-chevron" aria-hidden="true"></i>
+                                </button>
+                                <div class="result-dropdown-menu" role="menu">
+                                    <button type="button" class="result-dropdown-item result-preview-trigger" role="menuitem" data-result-title="Secondary (10th Madhyamik) Marksheet" data-result-src="assets/results/class%2010%20madhyamik%20Result.pdf">
+                                        <span>View 10th Marksheet</span>
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                    <a href="assets/results/class%2010%20madhyamik%20Result.pdf" class="result-dropdown-item" role="menuitem" download>
+                                        <span>Download PDF</span>
+                                        <i class="fas fa-download" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates & Journey Section -->
+        <section id="certificates" class="section">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Certifications &amp; Journey</h2>
+                <p class="certificates-subtitle">Explore the hackathons, exhibitions, and engineering trainings behind each credential.</p>
+                <div class="certificates-grid" data-aos="fade-up" data-aos-delay="100">
+                    <div class="certificate-card" data-aos="fade-up" data-aos-delay="150">
+                        <span class="story-badge"><i class="fas fa-layer-group" aria-hidden="true"></i> Full-Stack Training</span>
+                        <h3>MERN Stack Development</h3>
+                        <p class="issuer">Ardent Computech Pvt. Ltd.</p>
+                        <p class="date">2023</p>
+                        <div class="story-actions-row">
+                            <a href="assets/certificates/Ardent- Mern.pdf" class="download-btn" download>
+                                <span>View Certificate</span>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button type="button" class="story-toggle-btn" aria-expanded="false">
+                                <span>Read Story</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="story-drawer" aria-hidden="true">
+                            <div class="story-details">
+                                <div class="story-item">
+                                    <span class="story-item-label">What I Built</span>
+                                    <p>Developed full-stack web modules with REST APIs, user authentication, and CRUD workflows—laying the foundation for the Blood Bank Management System.</p>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Role &amp; Stack</span>
+                                    <div class="story-tags">
+                                        <span>MongoDB</span><span>Express.js</span><span>React.js</span><span>Node.js</span>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Key Takeaway</span>
+                                    <p>Learned how to connect React UI state cleanly to Express/MongoDB backends with structured API routes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card" data-aos="fade-up" data-aos-delay="200">
+                        <span class="story-badge"><i class="fas fa-server" aria-hidden="true"></i> Backend Training</span>
+                        <h3>Spring Boot Development</h3>
+                        <p class="issuer">Ardent Computech Pvt. Ltd.</p>
+                        <p class="date">2025</p>
+                        <div class="story-actions-row">
+                            <a href="assets/certificates/Ardent-Springboot.pdf" class="download-btn" download>
+                                <span>View Certificate</span>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button type="button" class="story-toggle-btn" aria-expanded="false">
+                                <span>Read Story</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="story-drawer" aria-hidden="true">
+                            <div class="story-details">
+                                <div class="story-item">
+                                    <span class="story-item-label">What I Built</span>
+                                    <p>Built layered Java backend services with RESTful controllers, service-layer validation, and relational database persistence.</p>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Role &amp; Stack</span>
+                                    <div class="story-tags">
+                                        <span>Java</span><span>Spring Boot</span><span>SQL / DBMS</span><span>OOP</span>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Key Takeaway</span>
+                                    <p>Strengthened clean backend architecture, dependency injection patterns, and structured API error handling.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card" data-aos="fade-up" data-aos-delay="250">
+                        <span class="story-badge"><i class="fas fa-terminal" aria-hidden="true"></i> Core CS Coursework</span>
+                        <h3>Problem Solving Through Programming in C</h3>
+                        <p class="issuer">NPTEL</p>
+                        <p class="date">2024</p>
+                        <div class="story-actions-row">
+                            <a href="assets/certificates/Problem Solving Through Programming In C-1.png" class="download-btn" download>
+                                <span>View Certificate</span>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button type="button" class="story-toggle-btn" aria-expanded="false">
+                                <span>Read Story</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="story-drawer" aria-hidden="true">
+                            <div class="story-details">
+                                <div class="story-item">
+                                    <span class="story-item-label">Focus Area</span>
+                                    <p>Solved weekly algorithmic programming assignments covering recursion, pointers, arrays, structures, and memory management.</p>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Role &amp; Stack</span>
+                                    <div class="story-tags">
+                                        <span>C Language</span><span>Algorithms</span><span>Logic Building</span>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Key Takeaway</span>
+                                    <p>Built sharper debugging discipline and a solid mental model of how memory and control flow work under the hood.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card" data-aos="fade-up" data-aos-delay="300">
+                        <span class="story-badge"><i class="fas fa-trophy" aria-hidden="true"></i> National Hackathon</span>
+                        <h3>Smart India Hackathon</h3>
+                        <p class="issuer">Ministry of Education's Innovation Cell</p>
+                        <p class="date">2024</p>
+                        <div class="story-actions-row">
+                            <a href="assets/certificates/Sih.pdf" class="download-btn" download>
+                                <span>View Certificate</span>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button type="button" class="story-toggle-btn" aria-expanded="false">
+                                <span>Read Story</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="story-drawer" aria-hidden="true">
+                            <div class="story-details">
+                                <div class="story-item">
+                                    <span class="story-item-label">What We Worked On</span>
+                                    <p>Collaborated in a student engineering team to analyze a real-world problem statement, design an architecture, and prototype a working web solution under strict hackathon timelines.</p>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Role &amp; Stack</span>
+                                    <div class="story-tags">
+                                        <span>UI Prototyping</span><span>Web Frontend</span><span>Pitch Deck</span><span>Teamwork</span>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Key Takeaway</span>
+                                    <p>Learned rapid scoping, clear team communication under time pressure, and presenting technical impact to evaluators.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="certificate-card" data-aos="fade-up" data-aos-delay="350">
+                        <span class="story-badge"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Campus Showcase</span>
+                        <h3>Project Exhibition</h3>
+                        <p class="issuer">Future Institute of Engineering and Management</p>
+                        <p class="date">2023</p>
+                        <div class="story-actions-row">
+                            <a href="assets/certificates/exhibit-1.png" class="download-btn" download>
+                                <span>View Certificate</span>
+                                <i class="fas fa-download"></i>
+                            </a>
+                            <button type="button" class="story-toggle-btn" aria-expanded="false">
+                                <span>Read Story</span>
+                                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <div class="story-drawer" aria-hidden="true">
+                            <div class="story-details">
+                                <div class="story-item">
+                                    <span class="story-item-label">What I Built</span>
+                                    <p>Designed and demonstrated an interactive student project live at FIEM's technical exhibition for faculty and fellow students.</p>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Role &amp; Stack</span>
+                                    <div class="story-tags">
+                                        <span>Live Demo</span><span>HTML/CSS/JS</span><span>Presentation</span>
+                                    </div>
+                                </div>
+                                <div class="story-item">
+                                    <span class="story-item-label">Key Takeaway</span>
+                                    <p>Gained hands-on confidence turning ideas into reliable live demos and answering technical Q&amp;A clearly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="projects">
+            <div class="container">
+                <h2 class="section-title">My Projects</h2>
+                <div class="project-filters" role="group" aria-label="Filter projects by category">
+                    <button type="button" class="project-filter-btn active" data-filter="all" aria-pressed="true">
+                        <span>All</span>
+                        <span class="project-filter-count">4</span>
+                    </button>
+                    <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">
+                        <span>Live</span>
+                        <span class="project-filter-count">2</span>
+                    </button>
+                    <button type="button" class="project-filter-btn" data-filter="fullstack" aria-pressed="false">
+                        <span>Full-Stack</span>
+                        <span class="project-filter-count">2</span>
+                    </button>
+                    <button type="button" class="project-filter-btn" data-filter="in-progress" aria-pressed="false">
+                        <span>In Progress</span>
+                        <span class="project-filter-count">2</span>
+                    </button>
+                </div>
+                <div class="project-grid">
+                    <article class="project-card" data-categories="all live">
+                        <div class="project-image">
+                            <img src="images/modern-resume.png" alt="Modern Resume Builder" loading="lazy"
+                                style="object-fit: cover; width: 100%; height: 100%; border-radius: 8px;">
+                        </div>
+                        <div class="project-content">
+                            <h3>Modern Resume Builder</h3>
+                            <p>A web application that helps users create professional resumes with modern features and
+                                easy customization options.</p>
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Dwipayan13/modern-resume-builder.git" class="project-link"
+                                    target="_blank">
+                                    <i class="fab fa-github"></i> View Code
+                                </a>
+                                <a href="https://dwipayan13.github.io/modern-resume-builder/"
+                                    class="project-link live-demo" target="_blank">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                                <button type="button" class="case-study-btn" data-case-study="resume-builder">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-categories="all fullstack in-progress">
+                        <div class="project-image">
+                            <div class="ui-mockup mockup-bloodbank" role="img" aria-label="Blood Bank Management System UI preview">
+                                <div class="mockup-topbar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">MERN Stack</span>
+                                </div>
+                                <div class="bb-main-row">
+                                    <div>
+                                        <div class="bb-title">Blood Bank OS</div>
+                                        <div class="bb-sub">Donor Registry &amp; Stock Monitor</div>
+                                    </div>
+                                    <div class="bb-drop-icon"><i class="fas fa-tint" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="bb-stock-grid">
+                                    <div class="bb-unit"><strong>A+</strong><span>24u</span></div>
+                                    <div class="bb-unit"><strong>O-</strong><span>08u</span></div>
+                                    <div class="bb-unit"><strong>B+</strong><span>19u</span></div>
+                                    <div class="bb-unit"><strong>AB+</strong><span>12u</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Blood Bank Management System</h3>
+                            <p>A comprehensive system for managing blood donations, inventory, and donor information to
+                                streamline blood bank operations.</p>
+                            <div class="project-tech-stack">
+                                <span>React.js</span>
+                                <span>Node.js</span>
+                                <span>MongoDB</span>
+                                <span>Express</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link" onclick="return false;">
+                                    <i class="fab fa-github"></i> Coming Soon
+                                </a>
+                                <a href="#" class="project-link live-demo" onclick="return false;">
+                                    <i class="fas fa-external-link-alt"></i> Coming Soon
+                                </a>
+                                <button type="button" class="case-study-btn" data-case-study="blood-bank">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-categories="all fullstack in-progress">
+                        <div class="project-image">
+                            <div class="ui-mockup mockup-fitness" role="img" aria-label="Fitness Website UI preview">
+                                <div class="mockup-topbar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">Firebase</span>
+                                </div>
+                                <div class="fit-center">
+                                    <div class="fit-ring">
+                                        <div class="fit-ring-inner">82%</div>
+                                    </div>
+                                    <div class="fit-stats">
+                                        <div class="bb-title" style="color: #ecfdf5;">Daily Training</div>
+                                        <div class="fit-stat-bar"><span style="width: 82%;"></span></div>
+                                        <div class="fit-stat-bar"><span style="width: 66%;"></span></div>
+                                    </div>
+                                </div>
+                                <div class="fit-pills">
+                                    <span>Workout Plans</span>
+                                    <span>Nutrition</span>
+                                    <span>Streaks</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Fitness Website</h3>
+                            <p>A dynamic fitness platform offering workout plans, nutrition guides, and progress
+                                tracking for fitness enthusiasts.</p>
+                            <div class="project-tech-stack">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Firebase</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="#" class="project-link" onclick="return false;">
+                                    <i class="fab fa-github"></i> Coming Soon
+                                </a>
+                                <a href="#" class="project-link live-demo" onclick="return false;">
+                                    <i class="fas fa-external-link-alt"></i> Coming Soon
+                                </a>
+                                <button type="button" class="case-study-btn" data-case-study="fitness-website">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-categories="all live">
+                        <div class="project-image">
+                            <div class="ui-mockup mockup-portfolio" role="img" aria-label="Portfolio Website UI preview">
+                                <div class="mockup-topbar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">GSAP + 3D</span>
+                                </div>
+                                <div class="port-preview-body">
+                                    <div class="port-hero-lines">
+                                        <div class="port-line-title">Dwipayan Debnath</div>
+                                        <div class="port-line-sub">Portfolio &amp; 3D Passport</div>
+                                        <div class="port-mini-btns">
+                                            <span class="port-mini-btn">Contact</span>
+                                            <span class="port-mini-btn gold">Passport</span>
+                                        </div>
+                                    </div>
+                                    <div class="port-avatar-ring">DD</div>
+                                </div>
+                                <div class="fit-pills">
+                                    <span style="background: rgba(129, 140, 248, 0.2); border-color: rgba(129, 140, 248, 0.35); color: #e0e7ff;">Dark Mode</span>
+                                    <span style="background: rgba(129, 140, 248, 0.2); border-color: rgba(129, 140, 248, 0.35); color: #e0e7ff;">Particles</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Portfolio Website</h3>
+                            <p>A modern, responsive portfolio website featuring smooth animations, dark mode, and
+                                interactive elements to showcase my projects and skills.</p>
+                            <div class="project-tech-stack">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>GSAP</span>
+                                <span>Particles.js</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Dwipayan007/Dwipayan007.github.io" class="project-link"
+                                    target="_blank">
+                                    <i class="fab fa-github"></i> View Code
+                                </a>
+                                <button type="button" class="case-study-btn" data-case-study="portfolio-website">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- GitHub Dispatch Card -->
+                <div class="github-dispatch-card" id="github-dispatch-card">
+                    <div class="github-dispatch-left">
+                        <div class="github-dispatch-icon">
+                            <i class="fab fa-github" aria-hidden="true"></i>
+                        </div>
+                        <div>
+                            <h3>GitHub Activity Dispatch</h3>
+                            <p id="gh-dispatch-status">Active GitHub developer profile (@Dwipayan13)</p>
+                        </div>
+                    </div>
+                    <div class="github-dispatch-stats">
+                        <span class="gh-stat-pill" id="gh-repos-count">Web &amp; Full-Stack</span>
+                        <span class="gh-stat-pill" id="gh-followers-count">Open Source</span>
+                        <a href="https://github.com/Dwipayan13" target="_blank" rel="noopener noreferrer" class="project-link">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Visit GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">Get In Touch</h2>
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <form id="contact-form" class="contact-form" action="https://formspree.io/f/mzzrzelg"
+                            method="POST">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Your Name" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" name="_replyto" placeholder="Your Email" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                                <div class="error-message"></div>
+                            </div>
+                            <div id="form-status" class="form-message"></div>
+                            <button type="submit" class="submit-button">
+                                <span class="button-text">Send Message</span>
+                                <span class="button-loader"></span>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <div class="contact-details contact-email-row">
+                            <a href="mailto:debnathdwipayan04@gmail.com" class="email-link">
+                                <i class="fas fa-envelope"></i>
+                                <span>debnathdwipayan04@gmail.com</span>
+                            </a>
+                            <button type="button" id="copy-email-btn" class="copy-email-btn" title="Copy email address">
+                                <i class="fas fa-copy" aria-hidden="true"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/in/dwipayan-debnath-189442288" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/Dwipayan13" target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Dwipayan Debnath. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Academic Result Preview Modal -->
+    <div id="result-preview-modal" class="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-modal-title" hidden>
+        <div class="result-modal-backdrop"></div>
+        <div class="result-modal-dialog">
+            <div class="result-modal-header">
+                <h3 id="result-modal-title">Academic Result</h3>
+                <div class="result-modal-actions">
+                    <a id="result-modal-download" href="#" download class="result-modal-download">
+                        <i class="fas fa-download" aria-hidden="true"></i> Download
+                    </a>
+                    <button type="button" id="result-modal-close" class="result-modal-close" aria-label="Close result preview">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="result-modal-body" class="result-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Spotlight Command Palette (Ctrl + K) -->
+    <div id="cmd-palette-modal" class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+        <div class="cmd-backdrop"></div>
+        <div class="cmd-dialog">
+            <div class="cmd-input-wrap">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" id="cmd-palette-input" class="cmd-input" placeholder="Type a command, section, or result (e.g. passport, resume, 8th)..." autocomplete="off">
+                <span class="cmd-esc-hint">ESC</span>
+            </div>
+            <div id="cmd-palette-results" class="cmd-results"></div>
+        </div>
+    </div>
+
+    <!-- Project Case-Study Modal -->
+    <div id="case-study-modal" class="result-modal" role="dialog" aria-modal="true" aria-labelledby="case-study-title" hidden>
+        <div class="result-modal-backdrop"></div>
+        <div class="result-modal-dialog">
+            <div class="result-modal-header">
+                <h3 id="case-study-title">Project Case Study</h3>
+                <button type="button" id="case-study-close" class="result-modal-close" aria-label="Close case study">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="case-study-body" class="case-study-body"></div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="portfolio-toast" class="portfolio-toast" role="status" aria-live="polite">
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <span id="portfolio-toast-text">Copied!</span>
+    </div>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/script.js?v=3"></script>
+
+    <!-- Add before closing body tag -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script>
+        // Initialize particles.js
+        particlesJS.load('particles-js', 'particles.json', function () {
+            console.log('particles.js loaded');
+        });
+
+        // Enhanced Loading Animation
+        document.addEventListener('DOMContentLoaded', function () {
+            const progressBar = document.querySelector('.progress-bar');
+            const progressText = document.querySelector('.progress-text');
+            const loaderWrapper = document.querySelector('.loader-wrapper');
+
+            if (progressBar && progressText && loaderWrapper) {
+                let progress = 0;
+                const targetProgress = 100;
+                const increment = 2; // Smaller increments for smoother animation
+                const interval = setInterval(() => {
+                    // Smooth progress increment
+                    progress += increment;
+
+                    // Ensure we don't exceed 100%
+                    if (progress >= targetProgress) {
+                        progress = targetProgress;
+                        clearInterval(interval);
+
+                        // Hide loader after completion
+                        setTimeout(() => {
+                            loaderWrapper.style.opacity = '0';
+                            loaderWrapper.style.transform = 'scale(0.95)';
+                            setTimeout(() => {
+                                loaderWrapper.style.display = 'none';
+                                document.body.classList.remove('loading');
+                            }, 300);
+                        }, 200);
+                    }
+
+                    // Update progress bar and text
+                    progressBar.style.width = progress + '%';
+                    progressText.textContent = Math.round(progress) + '%';
+
+                    // Add smooth easing effect
+                    progressBar.style.transition = 'width 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+                }, 50); // Faster updates for smoother animation
+            } else {
+                // Fallback: hide loader if elements not found
+                if (loaderWrapper) {
+                    loaderWrapper.style.display = 'none';
+                }
+            }
+        });
+    </script>
+    <script>
+        function scrollToSection(sectionId) {
+            event.preventDefault();
+            const section = document.getElementById(sectionId);
+            const navHeight = document.querySelector('.navbar').offsetHeight;
+            const targetPosition = section.offsetTop - navHeight;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+
+            // Update active link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${sectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.classList.contains('active')) {
+                document.querySelector('.hamburger').classList.toggle('active');
+                navLinks.classList.toggle('active');
+            }
+        }
+    </script>
+
+    <!-- Add reCAPTCHA script before closing body tag -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- Add this script before the closing body tag -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize Typed.js
+            var typed = new Typed('.typed-text', {
+                strings: ['Dwipayan Debnath'],
+                typeSpeed: 100,
+                backSpeed: 50,
+                backDelay: 3000,
+                startDelay: 500,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|',
+                autoInsertCss: true
+            });
+        });
+    </script>
+
+    <!-- Add before closing body tag -->
+    <script>
+        // Image loading animations
+        document.addEventListener('DOMContentLoaded', function () {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                if (img.complete) {
+                    img.classList.add('loaded');
+                } else {
+                    img.addEventListener('load', function () {
+                        this.classList.add('loaded');
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.querySelector('.scroll-progress-bar');
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (window.pageYOffset / totalScroll) * 100;
+            scrollProgress.style.width = progress + '%';
+        });
+    </script>
+</body>
+
+</html>

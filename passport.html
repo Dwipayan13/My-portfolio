@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Passport - Dwipayan Debnath</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233b82f6'/%3E%3Ctext x='50' y='50' font-family='Arial' font-size='45' fill='white' text-anchor='middle' dominant-baseline='middle'%3EDD%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="css/styles.css?v=3">
+    <link rel="stylesheet" href="css/passport.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+</head>
+<body class="passport-standalone-body">
+    <div id="particles-js"></div>
+
+    <!-- Top Header -->
+    <header class="passport-page-topbar">
+        <div class="container passport-topbar-inner">
+            <a href="index.html" class="passport-back-link">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>Back to Portfolio</span>
+            </a>
+            <div class="passport-topbar-title">
+                <i class="fas fa-passport" aria-hidden="true"></i>
+                <span>Developer Passport</span>
+            </div>
+            <div class="passport-topbar-actions">
+                <button type="button" id="passport-uv-btn" class="passport-util-btn" aria-pressed="false" title="Toggle UV Blacklight Security Scan">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                    <span>UV Scan</span>
+                </button>
+                <button type="button" id="passport-sound-btn" class="passport-util-btn is-on" aria-pressed="true" title="Toggle page flip sound">
+                    <i class="fas fa-volume-up" aria-hidden="true"></i>
+                    <span>Sound</span>
+                </button>
+                <div class="theme-toggle passport-inline-theme-toggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-sun" aria-hidden="true"></i>
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="passport-standalone-main">
+        <div class="container">
+            <div class="passport-toolbar">
+                <div class="passport-hint">
+                    <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+                    <span>Grab &amp; drag any page corner, click a page, or use arrows to flip</span>
+                </div>
+                <div class="passport-controls">
+                    <button type="button" id="passport-prev-btn" class="passport-nav-btn" aria-label="Previous passport page">
+                        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        <span>Prev</span>
+                    </button>
+                    <span id="passport-page-indicator" class="passport-page-indicator">Cover</span>
+                    <button type="button" id="passport-next-btn" class="passport-nav-btn" aria-label="Next passport page">
+                        <span>Next</span>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="passport-tabs" role="tablist" aria-label="Passport sections">
+                <button type="button" class="passport-tab-btn active" data-passport-page="0">Cover</button>
+                <button type="button" class="passport-tab-btn" data-passport-page="1">ID &amp; Bio</button>
+                <button type="button" class="passport-tab-btn" data-passport-page="3">Skills &amp; Edu</button>
+                <button type="button" class="passport-tab-btn" data-passport-page="5">Certs &amp; Projects</button>
+                <button type="button" class="passport-tab-btn" data-passport-page="7">Projects &amp; Stamp Pad</button>
+                <button type="button" class="passport-tab-btn" data-passport-page="9">GitHub &amp; Contact</button>
+                <button type="button" class="passport-tab-btn" data-passport-page="11">Back Cover</button>
+            </div>
+
+            <div class="passport-stage">
+                <div class="passport-book-wrap">
+                    <div id="passport-book">
+                        <!-- Page 0: Front Cover (Hard) -->
+                        <div class="passport-page passport-cover" data-density="hard">
+                            <div class="passport-cover-frame">
+                                <span class="cover-top-label">Republic of Code &bull; Portfolio Edition</span>
+                                <div class="cover-emblem">
+                                    <i class="fas fa-globe-asia" aria-hidden="true"></i>
+                                    <span class="cover-monogram">DD</span>
+                                </div>
+                                <div class="cover-title-block">
+                                    <h3>Developer<br>Passport</h3>
+                                    <p class="cover-subtitle">Official Credential</p>
+                                </div>
+                                <div class="cover-bottom">
+                                    <div class="biometric-chip" aria-hidden="true"></div>
+                                    <div class="cover-holder-name">Dwipayan Debnath</div>
+                                    <div class="cover-flip-prompt">Drag corner or click to open &rarr;</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page 1: Inside Cover / Security Preamble -->
+                        <div class="passport-page passport-paper page-left">
+                            <div class="page-header-strip">
+                                <span>Authority &amp; Index</span>
+                                <span>Page 01</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="preamble-box">
+                                    The bearer of this <strong>Developer Passport</strong> is authorized to design, engineer, and ship responsive web applications, full-stack systems, and interactive user experiences.
+                                </div>
+                                <div class="passport-index-list">
+                                    <button type="button" class="passport-index-btn" data-passport-jump="2">
+                                        <span>02 &bull; Identity Bio</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="passport-index-btn" data-passport-jump="3">
+                                        <span>03 &bull; Technical Skills</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="passport-index-btn" data-passport-jump="4">
+                                        <span>04 &bull; Education</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="passport-index-btn" data-passport-jump="5">
+                                        <span>05 &bull; Visa Stamps</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="passport-index-btn" data-passport-jump="6">
+                                        <span>06 &bull; Projects I</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                    <button type="button" class="passport-index-btn" data-passport-jump="8">
+                                        <span>08 &bull; Stamp Pad</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div class="ink-stamp">
+                                    <span>Verified Bearer</span>
+                                    <span>B.Tech CSE &bull; 2022–Present</span>
+                                </div>
+                                <div class="uv-secret-stamp" aria-hidden="true">
+                                    <span>UV-CHECK: AUTHENTICATED</span>
+                                    <span>CLEARANCE // FULL-STACK WEB</span>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>PASSPORT NO: DD-2026-IND</span>
+                                <span>KOLKATA, IN</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 2: Identity Biodata -->
+                        <div class="passport-page passport-paper page-right">
+                            <div class="page-header-strip">
+                                <span>Identity &amp; Biodata</span>
+                                <span>Page 02</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="biodata-top">
+                                    <div class="biodata-photo-box">
+                                        <div class="biodata-photo-wrap">
+                                            <img src="images/profile.jpg" alt="Dwipayan Debnath" class="biodata-photo">
+                                            <div class="uv-photo-seal" aria-hidden="true">
+                                                <span>DD-2026</span>
+                                                <small>VERIFIED</small>
+                                            </div>
+                                        </div>
+                                        <div class="biodata-signature">Dwipayan Debnath</div>
+                                    </div>
+                                    <div class="biodata-fields">
+                                        <div class="bio-field">
+                                            <span class="bio-label">Surname</span>
+                                            <span class="bio-value">DEBNATH</span>
+                                        </div>
+                                        <div class="bio-field">
+                                            <span class="bio-label">Given Name</span>
+                                            <span class="bio-value">DWIPAYAN</span>
+                                        </div>
+                                        <div class="bio-field full">
+                                            <span class="bio-label">Designation</span>
+                                            <span class="bio-value">Web Developer &amp; CSE Student</span>
+                                        </div>
+                                        <div class="bio-field full">
+                                            <span class="bio-label">Institution</span>
+                                            <span class="bio-value">Future Institute of Engineering &amp; Management</span>
+                                        </div>
+                                        <div class="bio-field">
+                                            <span class="bio-label">Languages</span>
+                                            <span class="bio-value">EN / BN / HI</span>
+                                        </div>
+                                        <div class="bio-field">
+                                            <span class="bio-label">Interests</span>
+                                            <span class="bio-value">Sports, Music</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="biodata-summary">
+                                    Passionate Computer Science Engineering student focused on building responsive, user-friendly websites and full-stack software with strong fundamentals in OOP and DBMS.
+                                </div>
+                                <div class="mrz-zone" aria-hidden="true">
+                                    P&lt;INDDEBNATH&lt;&lt;DWIPAYAN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                                    DD2026040IND0401018M2808159CSE&lt;&lt;FIEM&lt;&lt;&lt;&lt;&lt;&lt;&lt;06
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>TYPE: DEV</span>
+                                <span>CODE: IND</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 3: Technical Visas & Skills -->
+                        <div class="passport-page passport-paper page-left">
+                            <div class="page-header-strip">
+                                <span>Skills &amp; Endorsements</span>
+                                <span>Page 03</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="passport-skill-group">
+                                    <h4>Technical Proficiency</h4>
+                                    <div class="passport-meter-list">
+                                        <div class="passport-meter-row">
+                                            <span>HTML</span>
+                                            <div class="passport-meter-bar"><div class="passport-meter-fill" style="width: 90%"></div></div>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="passport-meter-row">
+                                            <span>CSS</span>
+                                            <div class="passport-meter-bar"><div class="passport-meter-fill" style="width: 85%"></div></div>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="passport-meter-row">
+                                            <span>Java</span>
+                                            <div class="passport-meter-bar"><div class="passport-meter-fill" style="width: 85%"></div></div>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="passport-meter-row">
+                                            <span>C</span>
+                                            <div class="passport-meter-bar"><div class="passport-meter-fill" style="width: 80%"></div></div>
+                                            <span>80%</span>
+                                        </div>
+                                        <div class="passport-meter-row">
+                                            <span>JavaScript</span>
+                                            <div class="passport-meter-bar"><div class="passport-meter-fill" style="width: 80%"></div></div>
+                                            <span>80%</span>
+                                        </div>
+                                        <div class="passport-meter-row">
+                                            <span>SQL</span>
+                                            <div class="passport-meter-bar"><div class="passport-meter-fill" style="width: 75%"></div></div>
+                                            <span>75%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="passport-skill-group">
+                                    <h4>Core &amp; Ecosystem</h4>
+                                    <div class="passport-pill-row">
+                                        <span class="passport-pill">DBMS</span>
+                                        <span class="passport-pill">OOP</span>
+                                        <span class="passport-pill">MERN Stack</span>
+                                        <span class="passport-pill">Spring Boot</span>
+                                        <span class="passport-pill">Firebase</span>
+                                        <span class="passport-pill">GSAP</span>
+                                    </div>
+                                </div>
+
+                                <div class="ink-stamp emerald">
+                                    <span>Clearance Granted</span>
+                                    <span>Full-Stack &amp; Web</span>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>SKILL MATRIX</span>
+                                <span>PAGE 03</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 4: Education Timeline -->
+                        <div class="passport-page passport-paper page-right">
+                            <div class="page-header-strip">
+                                <span>Academic Timeline</span>
+                                <span>Page 04</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="edu-stamp-card">
+                                    <h4>Bachelor of Technology (CSE)</h4>
+                                    <div class="edu-stamp-meta">Future Institute of Engineering &amp; Management &bull; Jun 2022 – Jun 2026</div>
+                                    <p>CGPA: 7.26. Focus on software engineering, DBMS, OOP, and modern web technologies.</p>
+                                    <div class="passport-edu-results">
+                                        <a href="assets/results/1st%20Sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 1st Semester Result" data-cert-src="assets/results/1st%20Sem.pdf" data-cert-type="pdf">S1</a>
+                                        <a href="assets/results/2nd%20Sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 2nd Semester Result" data-cert-src="assets/results/2nd%20Sem.pdf" data-cert-type="pdf">S2</a>
+                                        <a href="assets/results/3rd%20Sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 3rd Semester Result" data-cert-src="assets/results/3rd%20Sem.pdf" data-cert-type="pdf">S3</a>
+                                        <a href="assets/results/4th%20Sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 4th Semester Result" data-cert-src="assets/results/4th%20Sem.pdf" data-cert-type="pdf">S4</a>
+                                        <a href="assets/results/5th%20Sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 5th Semester Result" data-cert-src="assets/results/5th%20Sem.pdf" data-cert-type="pdf">S5</a>
+                                        <a href="assets/results/6th%20sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 6th Semester Result" data-cert-src="assets/results/6th%20sem.pdf" data-cert-type="pdf">S6</a>
+                                        <a href="assets/results/7th%20sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 7th Semester Result" data-cert-src="assets/results/7th%20sem.pdf" data-cert-type="pdf">S7</a>
+                                        <a href="assets/results/8th%20sem.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="B.Tech — 8th Semester Result" data-cert-src="assets/results/8th%20sem.pdf" data-cert-type="pdf">S8</a>
+                                    </div>
+                                </div>
+                                <div class="edu-stamp-card">
+                                    <h4>Higher Secondary Examination (12th)</h4>
+                                    <div class="edu-stamp-meta">Sonarpur Vidyapith &bull; Apr 2020 – Mar 2022</div>
+                                    <p>Aggregate: 78.6% across 5 subjects (Physics, Chemistry, Mathematics, and Biology).</p>
+                                    <div class="passport-edu-results">
+                                        <a href="assets/results/class%2012%20higher%20secondary%20Result.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="Higher Secondary (12th) Marksheet" data-cert-src="assets/results/class%2012%20higher%20secondary%20Result.pdf" data-cert-type="pdf"><i class="fas fa-eye" aria-hidden="true"></i> 12th Result</a>
+                                    </div>
+                                </div>
+                                <div class="edu-stamp-card">
+                                    <h4>Secondary Examination (10th)</h4>
+                                    <div class="edu-stamp-meta">Sishu Niketan High School &bull; Jan 2019 – Mar 2020</div>
+                                    <p>Aggregate: 73.2% with strong foundation across core academic subjects.</p>
+                                    <div class="passport-edu-results">
+                                        <a href="assets/results/class%2010%20madhyamik%20Result.pdf" class="passport-mini-result-link cert-preview-trigger" data-cert-title="Secondary (10th Madhyamik) Marksheet" data-cert-src="assets/results/class%2010%20madhyamik%20Result.pdf" data-cert-type="pdf"><i class="fas fa-eye" aria-hidden="true"></i> 10th Result</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>ACADEMIC RECORD</span>
+                                <span>PAGE 04</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 5: Certifications / Visa Stamps -->
+                        <div class="passport-page passport-paper page-left">
+                            <div class="page-header-strip">
+                                <span>Entry Stamps &amp; Certifications</span>
+                                <span>Page 05</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="visa-stamps-grid">
+                                    <div class="visa-stamp-item">
+                                        <div class="visa-stamp-info">
+                                            <h4>Smart India Hackathon</h4>
+                                            <span>MoE Innovation Cell &bull; 2024</span>
+                                        </div>
+                                        <a href="assets/certificates/Sih.pdf" class="passport-inline-link cert-preview-trigger" data-cert-title="Smart India Hackathon (2024)" data-cert-src="assets/certificates/Sih.pdf" data-cert-type="pdf">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </a>
+                                    </div>
+                                    <div class="visa-stamp-item">
+                                        <div class="visa-stamp-info">
+                                            <h4>Spring Boot Development</h4>
+                                            <span>Ardent Computech Pvt. Ltd. &bull; 2025</span>
+                                        </div>
+                                        <a href="assets/certificates/Ardent-Springboot.pdf" class="passport-inline-link cert-preview-trigger" data-cert-title="Spring Boot Development (2025)" data-cert-src="assets/certificates/Ardent-Springboot.pdf" data-cert-type="pdf">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </a>
+                                    </div>
+                                    <div class="visa-stamp-item">
+                                        <div class="visa-stamp-info">
+                                            <h4>Problem Solving in C</h4>
+                                            <span>NPTEL &bull; 2024</span>
+                                        </div>
+                                        <a href="assets/certificates/Problem Solving Through Programming In C-1.png" class="passport-inline-link cert-preview-trigger" data-cert-title="Problem Solving Through Programming in C (2024)" data-cert-src="assets/certificates/Problem Solving Through Programming In C-1.png" data-cert-type="image">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </a>
+                                    </div>
+                                    <div class="visa-stamp-item">
+                                        <div class="visa-stamp-info">
+                                            <h4>MERN Stack Development</h4>
+                                            <span>Ardent Computech Pvt. Ltd. &bull; 2023</span>
+                                        </div>
+                                        <a href="assets/certificates/Ardent- Mern.pdf" class="passport-inline-link cert-preview-trigger" data-cert-title="MERN Stack Development (2023)" data-cert-src="assets/certificates/Ardent- Mern.pdf" data-cert-type="pdf">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </a>
+                                    </div>
+                                    <div class="visa-stamp-item">
+                                        <div class="visa-stamp-info">
+                                            <h4>Project Exhibition</h4>
+                                            <span>FIEM &bull; 2023</span>
+                                        </div>
+                                        <a href="assets/certificates/exhibit-1.png" class="passport-inline-link cert-preview-trigger" data-cert-title="Project Exhibition (2023)" data-cert-src="assets/certificates/exhibit-1.png" data-cert-type="image">
+                                            <i class="fas fa-eye" aria-hidden="true"></i> View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>5 VISAS STAMPED</span>
+                                <span>PAGE 05</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 6: Projects I -->
+                        <div class="passport-page passport-paper page-right">
+                            <div class="page-header-strip">
+                                <span>Expedition Logs (Projects I)</span>
+                                <span>Page 06</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="passport-project-card">
+                                    <div class="passport-project-head">
+                                        <h4>Modern Resume Builder</h4>
+                                        <span class="project-status-badge">Live</span>
+                                    </div>
+                                    <img src="images/modern-resume.png" alt="Modern Resume Builder Preview" class="passport-project-thumb">
+                                    <p>Web app enabling users to create customizable, professional resumes with modern layouts.</p>
+                                    <div class="passport-pill-row">
+                                        <span class="passport-pill">HTML</span>
+                                        <span class="passport-pill">CSS</span>
+                                        <span class="passport-pill">JavaScript</span>
+                                    </div>
+                                    <div class="passport-project-links">
+                                        <a href="https://github.com/Dwipayan13/modern-resume-builder.git" class="passport-inline-link" target="_blank" rel="noopener noreferrer">
+                                            <i class="fab fa-github" aria-hidden="true"></i> Code
+                                        </a>
+                                        <a href="https://dwipayan13.github.io/modern-resume-builder/" class="passport-inline-link" target="_blank" rel="noopener noreferrer">
+                                            <i class="fas fa-external-link-alt" aria-hidden="true"></i> Live Demo
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="passport-project-card">
+                                    <div class="passport-project-head">
+                                        <h4>Blood Bank Management System</h4>
+                                        <span class="project-status-badge wip">In Progress</span>
+                                    </div>
+                                    <p>Full-stack system managing blood donations, stock inventory, and donor records seamlessly.</p>
+                                    <div class="passport-pill-row">
+                                        <span class="passport-pill">React.js</span>
+                                        <span class="passport-pill">Node.js</span>
+                                        <span class="passport-pill">MongoDB</span>
+                                        <span class="passport-pill">Express</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>EXPEDITION LOG I</span>
+                                <span>PAGE 06</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 7: Projects II -->
+                        <div class="passport-page passport-paper page-left">
+                            <div class="page-header-strip">
+                                <span>Expedition Logs (Projects II)</span>
+                                <span>Page 07</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="passport-project-card">
+                                    <div class="passport-project-head">
+                                        <h4>Portfolio Website</h4>
+                                        <span class="project-status-badge">Live</span>
+                                    </div>
+                                    <p>Responsive portfolio featuring GSAP animations, Particles.js, dark/light themes, and this 3D passport.</p>
+                                    <div class="passport-pill-row">
+                                        <span class="passport-pill">HTML</span>
+                                        <span class="passport-pill">CSS</span>
+                                        <span class="passport-pill">JavaScript</span>
+                                        <span class="passport-pill">GSAP</span>
+                                    </div>
+                                    <div class="passport-project-links">
+                                        <a href="https://github.com/Dwipayan007/Dwipayan007.github.io" class="passport-inline-link" target="_blank" rel="noopener noreferrer">
+                                            <i class="fab fa-github" aria-hidden="true"></i> View Code
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="passport-project-card">
+                                    <div class="passport-project-head">
+                                        <h4>Fitness Website</h4>
+                                        <span class="project-status-badge wip">In Progress</span>
+                                    </div>
+                                    <p>Dynamic fitness platform offering workout plans, nutrition guides, and progress tracking.</p>
+                                    <div class="passport-pill-row">
+                                        <span class="passport-pill">HTML5</span>
+                                        <span class="passport-pill">CSS3</span>
+                                        <span class="passport-pill">JavaScript</span>
+                                        <span class="passport-pill">Firebase</span>
+                                    </div>
+                                </div>
+
+                                <div class="ink-stamp crimson">
+                                    <span>Active Builder</span>
+                                    <span>4 Projects Logged</span>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>EXPEDITION LOG II</span>
+                                <span>PAGE 07</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 8: Visitor Stamp Pad (Right) -->
+                        <div class="passport-page passport-paper page-right">
+                            <div class="page-header-strip">
+                                <span>Visitor Endorsement Pad</span>
+                                <span>Page 08</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="stamp-pad-controls">
+                                    <div class="stamp-preset-row" role="group" aria-label="Choose visitor stamp">
+                                        <button type="button" class="stamp-preset-btn active" data-stamp-label="RECRUITER VISITED" data-stamp-color="blue">Recruiter Visited</button>
+                                        <button type="button" class="stamp-preset-btn" data-stamp-label="GREAT PORTFOLIO" data-stamp-color="emerald">Great Portfolio</button>
+                                        <button type="button" class="stamp-preset-btn" data-stamp-label="HIRE WORTHY" data-stamp-color="crimson">Hire Worthy</button>
+                                    </div>
+                                    <div class="stamp-input-row">
+                                        <input type="text" id="visitor-stamp-name" class="stamp-name-input" maxlength="22" placeholder="Your name or company (optional)">
+                                        <button type="button" id="apply-visitor-stamp" class="passport-inline-link">
+                                            <i class="fas fa-stamp" aria-hidden="true"></i> Stamp
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="visitor-stamps-canvas" class="visitor-stamps-canvas">
+                                    <div class="visitor-stamp-empty" id="visitor-stamp-empty">Pick a stamp above and press <strong>Stamp</strong> to leave your mark on this passport!</div>
+                                </div>
+                                <button type="button" id="clear-visitor-stamps" class="stamp-clear-link">Reset Stamps</button>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>ENDORSEMENTS</span>
+                                <span>PAGE 08</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 9: GitHub Dispatch (Left) -->
+                        <div class="passport-page passport-paper page-left">
+                            <div class="page-header-strip">
+                                <span>GitHub Dispatch</span>
+                                <span>Page 09</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="preamble-box">
+                                    Live engineering dispatch synced with <strong>github.com/Dwipayan13</strong>.
+                                </div>
+                                <div class="passport-gh-card">
+                                    <div class="passport-gh-head">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
+                                        <div>
+                                            <strong>@Dwipayan13</strong>
+                                            <span id="passport-gh-status">Web &amp; Full-Stack Builder</span>
+                                        </div>
+                                    </div>
+                                    <div class="passport-gh-stats">
+                                        <div class="passport-gh-stat">
+                                            <strong id="passport-gh-repos">4+</strong>
+                                            <span>Repositories</span>
+                                        </div>
+                                        <div class="passport-gh-stat">
+                                            <strong id="passport-gh-followers">—</strong>
+                                            <span>Followers</span>
+                                        </div>
+                                    </div>
+                                    <a href="https://github.com/Dwipayan13" target="_blank" rel="noopener noreferrer" class="passport-inline-link" style="justify-content: center;">
+                                        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Open GitHub Profile
+                                    </a>
+                                </div>
+                                <div class="passport-skill-group">
+                                    <h4>Primary Focus</h4>
+                                    <div class="passport-pill-row">
+                                        <span class="passport-pill">Responsive UI</span>
+                                        <span class="passport-pill">MERN Stack</span>
+                                        <span class="passport-pill">Spring Boot</span>
+                                        <span class="passport-pill">Clean JS</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>CODE DISPATCH</span>
+                                <span>PAGE 09</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 10: Contact & Dispatch (Right) -->
+                        <div class="passport-page passport-paper page-right">
+                            <div class="page-header-strip">
+                                <span>Embassy &amp; Dispatch</span>
+                                <span>Page 10</span>
+                            </div>
+                            <div class="page-body">
+                                <div class="preamble-box">
+                                    Open to <strong>internships, freelance collaborations, and web development roles</strong>. Reach out through any verified channel below.
+                                </div>
+                                <div class="passport-contact-list">
+                                    <a href="mailto:debnathdwipayan04@gmail.com" class="passport-contact-card">
+                                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                                        <span>debnathdwipayan04@gmail.com</span>
+                                    </a>
+                                    <a href="https://github.com/Dwipayan13" target="_blank" rel="noopener noreferrer" class="passport-contact-card">
+                                        <i class="fab fa-github" aria-hidden="true"></i>
+                                        <span>github.com/Dwipayan13</span>
+                                    </a>
+                                    <a href="https://www.linkedin.com/in/dwipayan-debnath-189442288" target="_blank" rel="noopener noreferrer" class="passport-contact-card">
+                                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                                        <span>LinkedIn Profile</span>
+                                    </a>
+                                    <a href="assets/documents/resume.pdf?v=2" class="passport-contact-card cert-preview-trigger" data-cert-title="Dwipayan Debnath — Resume" data-cert-src="assets/documents/resume.pdf?v=2" data-cert-type="pdf">
+                                        <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                                        <span>Preview Official Resume (PDF)</span>
+                                    </a>
+                                </div>
+                                <a href="index.html#contact" class="passport-index-btn" style="width: 100%; text-decoration: none;">
+                                    <span>Go to Contact Form on Portfolio</span>
+                                    <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                            <div class="page-footer-strip">
+                                <span>END OF BOOKLET</span>
+                                <span>PAGE 10</span>
+                            </div>
+                        </div>
+
+                        <!-- Page 11: Back Cover (Hard) -->
+                        <div class="passport-page passport-cover" data-density="hard">
+                            <div class="passport-cover-frame">
+                                <span class="cover-top-label">End of Developer Passport</span>
+                                <div class="back-cover-qr-card">
+                                    <div id="passport-qr-code" class="passport-qr-box" aria-label="QR code linking to portfolio"></div>
+                                    <span class="back-cover-qr-label">Scan to Share / Visit</span>
+                                </div>
+                                <div class="cover-title-block">
+                                    <h3>Thank You</h3>
+                                    <p class="cover-subtitle">Dwipayan Debnath</p>
+                                </div>
+                                <div class="cover-bottom">
+                                    <div class="back-cover-barcode" aria-hidden="true"></div>
+                                    <div class="cover-flip-prompt">&larr; Flip back to review pages</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Certificate Preview Modal -->
+    <div id="cert-preview-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+        <div class="cert-modal-backdrop"></div>
+        <div class="cert-modal-dialog">
+            <div class="cert-modal-header">
+                <h3 id="cert-modal-title">Certificate Preview</h3>
+                <div class="cert-modal-actions">
+                    <a id="cert-modal-download" href="#" download class="passport-inline-link">
+                        <i class="fas fa-download" aria-hidden="true"></i> Download
+                    </a>
+                    <button type="button" id="cert-modal-close" class="cert-modal-close" aria-label="Close certificate preview">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="cert-modal-body" class="cert-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/theme.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/passport.js?v=3"></script>
+</body>
+</html>
