@@ -822,7 +822,7 @@ document.head.appendChild(navStyles);
                 'Keyboard-driven Ctrl+K Command Palette and project category filtering.'
             ],
             stack: ['HTML', 'CSS', 'JavaScript', 'GSAP', 'Particles.js', 'StPageFlip'],
-            codeUrl: 'https://github.com/Dwipayan007/Dwipayan007.github.io'
+            codeUrl: 'https://github.com/Dwipayan13/My-portfolio'
         }
     };
 
