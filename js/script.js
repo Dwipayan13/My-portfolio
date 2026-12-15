@@ -1,4 +1,10 @@
-﻿// DOM Elements
+const __onReady = (fn) => {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+};
+
+try {
+// DOM Elements
 const navbar = document.querySelector('.navbar');
 const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
@@ -246,7 +252,7 @@ const handleSubmit = async (e) => {
 // Track navigation clicks
 document.querySelectorAll('.nav-link').forEach(link => {
     link.addEventListener('click', () => {
-        gtag('event', 'navigation_click', {
+        (typeof gtag === 'function') && gtag('event', 'navigation_click', {
             'event_category': 'Navigation',
             'event_label': link.textContent
         });
@@ -256,9 +262,9 @@ document.querySelectorAll('.nav-link').forEach(link => {
 // Track project link clicks
 document.querySelectorAll('.project-link').forEach(link => {
     link.addEventListener('click', () => {
-        gtag('event', 'project_click', {
+        (typeof gtag === 'function') && gtag('event', 'project_click', {
             'event_category': 'Projects',
-            'event_label': link.closest('.project-card').querySelector('h3').textContent
+            'event_label': (link.closest('.project-card') && link.closest('.project-card').querySelector('h3') ? link.closest('.project-card').querySelector('h3').textContent : link.textContent.trim())
         });
     });
 });
@@ -266,7 +272,7 @@ document.querySelectorAll('.project-link').forEach(link => {
 // Track social media clicks
 document.querySelectorAll('.social-link').forEach(link => {
     link.addEventListener('click', () => {
-        gtag('event', 'social_click', {
+        (typeof gtag === 'function') && gtag('event', 'social_click', {
             'event_category': 'Social',
             'event_label': link.getAttribute('aria-label')
         });
@@ -300,7 +306,7 @@ if (isTouchDevice) {
 window.addEventListener('load', () => {
     // Report navigation timing metrics
     const navigationTiming = performance.getEntriesByType('navigation')[0];
-    gtag('event', 'page_load_metrics', {
+    (typeof gtag === 'function') && gtag('event', 'page_load_metrics', {
         'event_category': 'Performance',
         'page_load_time': navigationTiming.loadEventEnd - navigationTiming.startTime,
         'dom_interactive_time': navigationTiming.domInteractive - navigationTiming.startTime,
@@ -565,13 +571,18 @@ navStyles.textContent = `
 `;
 document.head.appendChild(navStyles);
 
+
+} catch (legacyErr) {
+    console.warn('Legacy script warning:', legacyErr);
+}
+
 /**
  * Portfolio Enhancements: Project Filters & Interactive Journey Story Cards
  */
 (function () {
     'use strict';
 
-    document.addEventListener('DOMContentLoaded', () => {
+    __onReady(() => {
         // =====================================================================
         // Project Filter Pills
         // =====================================================================
@@ -815,7 +826,7 @@ document.head.appendChild(navStyles);
         }
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    __onReady(() => {
         // =====================================================================
         // 4. TOAST HELPER & COPY EMAIL
         // =====================================================================
@@ -872,7 +883,7 @@ document.head.appendChild(navStyles);
         const previewResumeBtn = document.getElementById('preview-resume-btn');
         if (previewResumeBtn) {
             previewResumeBtn.addEventListener('click', () => {
-                openPdfViewer('Dwipayan Debnath â€” Resume', `assets/documents/resume.pdf?v=${Date.now()}`);
+                openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`);
             });
         }
 
@@ -901,11 +912,11 @@ document.head.appendChild(navStyles);
             { group: 'Navigate', label: 'Go to Projects', meta: '#projects', icon: 'fas fa-code', run: () => scrollToTarget('projects') },
             { group: 'Navigate', label: 'Go to Contact', meta: '#contact', icon: 'fas fa-envelope', run: () => scrollToTarget('contact') },
             { group: 'Quick Actions', label: 'Open Developer Passport (3D)', meta: 'passport.html', icon: 'fas fa-passport', run: () => window.open('passport.html', '_blank', 'noopener,noreferrer') },
-            { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath â€” Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },
+            { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },
             { group: 'Quick Actions', label: 'Toggle Dark / Light Theme', meta: 'Theme', icon: 'fas fa-adjust', run: () => { const t = document.querySelector('.theme-toggle'); if (t) t.click(); } },
             { group: 'Quick Actions', label: 'Copy Contact Email', meta: CONTACT_EMAIL, icon: 'fas fa-copy', run: copyEmail },
-            { group: 'Results', label: 'B.Tech 8th Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech â€” 8th Semester Result', 'assets/results/8th%20sem.pdf') },
-            { group: 'Results', label: 'B.Tech 1st Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech â€” 1st Semester Result', 'assets/results/1st%20Sem.pdf') },
+            { group: 'Results', label: 'B.Tech 8th Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 8th Semester Result', 'assets/results/8th%20sem.pdf') },
+            { group: 'Results', label: 'B.Tech 1st Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 1st Semester Result', 'assets/results/1st%20Sem.pdf') },
             { group: 'Results', label: 'Higher Secondary (12th) Result', meta: '78.6%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Higher Secondary (12th) Marksheet', 'assets/results/class%2012%20higher%20secondary%20Result.pdf') },
             { group: 'Results', label: 'Secondary (10th) Result', meta: '73.2%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Secondary (10th Madhyamik) Marksheet', 'assets/results/class%2010%20madhyamik%20Result.pdf') }
         ];

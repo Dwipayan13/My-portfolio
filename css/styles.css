@@ -1,4 +1,4 @@
-﻿/* Reset and Base Styles */
+/* Reset and Base Styles */
 * {
     margin: 0;
     padding: 0;
@@ -3494,6 +3494,7 @@ img.loaded {
 
 .story-actions-row {
     display: flex;
+    transform: translateZ(35px);
     flex-wrap: wrap;
     gap: 0.65rem;
     position: relative;
@@ -3560,6 +3561,7 @@ img.loaded {
 
 .story-drawer {
     position: relative;
+    transform: translateZ(30px);
     z-index: 2;
     max-height: 0;
     opacity: 0;
