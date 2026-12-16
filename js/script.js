@@ -773,6 +773,20 @@ document.head.appendChild(navStyles);
     const CONTACT_EMAIL = 'debnathdwipayan04@gmail.com';
 
     const PROJECT_CASE_STUDIES = {
+        'crop-disease': {
+            title: 'AI-Driven Crop Disease Prediction System',
+            status: 'Live',
+            isWip: false,
+            overview: 'An accessible Flask + TensorFlow web application that identifies 38 plant leaf disease and healthy classes across 14 crops using a Stage 2 fine-tuned CNN, 4-view Test-Time Augmentation (TTA), leaf visual heuristics, and structured agronomy guidance.',
+            highlights: [
+                'Fine-tuned TensorFlow/Keras CNN achieving 97.70% validation accuracy (99.83% top-3) with 4-view weighted TTA for robust real-photo predictions.',
+                'Delivers top-3 class probabilities, causal agent & urgency insights, organic management, targeted treatment guidance, and non-leaf/crop-mismatch safeguards.',
+                'Accessible Bootstrap UI featuring live camera capture, Read Aloud (speechSynthesis), high-contrast mode, and containerized Docker + Gunicorn deployment on Railway.'
+            ],
+            stack: ['Python', 'Flask', 'TensorFlow', 'OpenCV', 'Scikit-learn', 'SQLite', 'Docker'],
+            codeUrl: 'https://github.com/Dwipayan13/ai-driven-crop-disease-prediction-system',
+            demoUrl: 'https://web-production-d321fd37.up.railway.app/'
+        },
         'resume-builder': {
             title: 'Modern Resume Builder',
             status: 'Live',
@@ -911,6 +925,7 @@ document.head.appendChild(navStyles);
             { group: 'Navigate', label: 'Go to Certifications & Journey', meta: '#certificates', icon: 'fas fa-award', run: () => scrollToTarget('certificates') },
             { group: 'Navigate', label: 'Go to Projects', meta: '#projects', icon: 'fas fa-code', run: () => scrollToTarget('projects') },
             { group: 'Navigate', label: 'Go to Contact', meta: '#contact', icon: 'fas fa-envelope', run: () => scrollToTarget('contact') },
+            { group: 'Quick Actions', label: 'Open AI Crop Disease Demo', meta: 'Railway Live', icon: 'fas fa-seedling', run: () => window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer') },
             { group: 'Quick Actions', label: 'Open Developer Passport (3D)', meta: 'passport.html', icon: 'fas fa-passport', run: () => window.open('passport.html', '_blank', 'noopener,noreferrer') },
             { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },
             { group: 'Quick Actions', label: 'Toggle Dark / Light Theme', meta: 'Theme', icon: 'fas fa-adjust', run: () => { const t = document.querySelector('.theme-toggle'); if (t) t.click(); } },

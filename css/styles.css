@@ -4615,3 +4615,81 @@ img.loaded {
     }
 }
 
+/* AI Crop Disease Mockup & 5-Card Balanced Grid */
+#projects .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 992px) {
+    #projects .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    #projects .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.mockup-crop-ai {
+    background: radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.34), transparent 55%),
+                linear-gradient(135deg, #062118 0%, #0b3b2c 55%, #071923 100%);
+}
+
+.crop-main-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.crop-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #ecfdf5;
+}
+
+.crop-sub {
+    font-size: 0.65rem;
+    color: #86efac;
+}
+
+.crop-leaf-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.22);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4ade80;
+    font-size: 1rem;
+}
+
+.crop-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.35rem;
+}
+
+.crop-metric {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.25);
+    border-radius: 7px;
+    padding: 0.3rem 0.25rem;
+    text-align: center;
+}
+
+.crop-metric strong {
+    display: block;
+    font-size: 0.72rem;
+    color: #bbf7d0;
+}
+
+.crop-metric span {
+    font-size: 0.58rem;
+    color: #86efac;
+}
+

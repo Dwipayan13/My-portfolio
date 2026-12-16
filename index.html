@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=4">
+    <link rel="stylesheet" href="css/styles.css?v=6">
     <link rel="stylesheet" href="css/passport.css?v=4">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- GSAP Animation Libraries -->
@@ -154,7 +154,7 @@
                         <span class="hero-stat-label">Verified Certifications</span>
                     </div>
                     <div class="hero-stat-card">
-                        <span class="hero-stat-value" data-count-to="4" data-decimals="0">4</span>
+                        <span class="hero-stat-value" data-count-to="5" data-decimals="0">5</span>
                         <span class="hero-stat-label">Projects Built</span>
                     </div>
                 </div>
@@ -589,15 +589,15 @@
                 <div class="project-filters" role="group" aria-label="Filter projects by category">
                     <button type="button" class="project-filter-btn active" data-filter="all" aria-pressed="true">
                         <span>All</span>
-                        <span class="project-filter-count">4</span>
+                        <span class="project-filter-count">5</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">
                         <span>Live</span>
-                        <span class="project-filter-count">2</span>
+                        <span class="project-filter-count">3</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="fullstack" aria-pressed="false">
                         <span>Full-Stack</span>
-                        <span class="project-filter-count">2</span>
+                        <span class="project-filter-count">3</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="in-progress" aria-pressed="false">
                         <span>In Progress</span>
@@ -605,6 +605,52 @@
                     </button>
                 </div>
                 <div class="project-grid">
+                    <article class="project-card" data-categories="all live fullstack">
+                        <div class="project-image">
+                            <div class="ui-mockup mockup-crop-ai" role="img" aria-label="AI-Driven Crop Disease Prediction UI preview">
+                                <div class="mockup-topbar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">Flask + TensorFlow</span>
+                                </div>
+                                <div class="crop-main-row">
+                                    <div>
+                                        <div class="crop-title">AI Crop Disease Predictor</div>
+                                        <div class="crop-sub">38 Classes &bull; 14 Crops &bull; 4-View TTA</div>
+                                    </div>
+                                    <div class="crop-leaf-icon"><i class="fas fa-seedling" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="crop-metrics-row">
+                                    <div class="crop-metric"><strong>97.7%</strong><span>Val Acc</span></div>
+                                    <div class="crop-metric"><strong>99.8%</strong><span>Top-3</span></div>
+                                    <div class="crop-metric"><strong>Docker</strong><span>Railway</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>AI-Driven Crop Disease Prediction</h3>
+                            <p>An accessible Flask and TensorFlow web app that identifies 38 plant leaf disease and healthy classes across 14 crops using 4-view TTA and agronomy guidance.</p>
+                            <div class="project-tech-stack">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>TensorFlow</span>
+                                <span>OpenCV</span>
+                                <span>Docker</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Dwipayan13/ai-driven-crop-disease-prediction-system" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-github"></i> View Code
+                                </a>
+                                <a href="https://web-production-d321fd37.up.railway.app/"
+                                    class="project-link live-demo" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                                <button type="button" class="case-study-btn" data-case-study="crop-disease">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
                     <article class="project-card" data-categories="all live">
                         <div class="project-image">
                             <img src="images/modern-resume.png" alt="Modern Resume Builder" loading="lazy"
@@ -915,7 +961,7 @@
     <!-- Scripts -->
     <script src="js/theme.js?v=4"></script>
     <script src="js/particles.js?v=4"></script>
-    <script src="js/script.js?v=5"></script>
+    <script src="js/script.js?v=6"></script>
 
     <!-- Add before closing body tag -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
