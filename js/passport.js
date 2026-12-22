@@ -178,16 +178,20 @@
         if (certModalBackdrop) certModalBackdrop.addEventListener('click', closeCertModal);
 
         // =====================================================================
-        // 4. Visitor Endorsement Stamp Pad (Page 08)
+        // 4. Visitor Endorsement Stamp Pad (Page 08) + Optional Shared Endpoint
         // =====================================================================
+        // Optional cross-device sync endpoint (GET returns [{label,color,by,date,angle}], POST appends {label,color,by,date,angle})
+        const SHARED_STAMPS_ENDPOINT = (window.PASSPORT_CONFIG && window.PASSPORT_CONFIG.SHARED_STAMPS_ENDPOINT) || '';
         const STAMP_KEY = 'passportVisitorStamps';
         const presetBtns = Array.from(document.querySelectorAll('.stamp-preset-btn'));
         const stampNameInput = document.getElementById('visitor-stamp-name');
         const applyStampBtn = document.getElementById('apply-visitor-stamp');
         const clearStampsBtn = document.getElementById('clear-visitor-stamps');
         const stampsCanvas = document.getElementById('visitor-stamps-canvas');
+        const stampSyncNote = document.getElementById('passport-stamp-sync-note');
 
         let selectedPreset = { label: 'RECRUITER VISITED', color: 'blue' };
+        let stampsCache = null;
 
         presetBtns.forEach((btn) => {
             btn.addEventListener('click', (e) => {
@@ -202,15 +206,18 @@
         });
 
         const loadStamps = () => {
+            if (Array.isArray(stampsCache)) return stampsCache;
             try {
                 const raw = localStorage.getItem(STAMP_KEY);
-                return raw ? JSON.parse(raw) : [];
+                stampsCache = raw ? JSON.parse(raw) : [];
+                return stampsCache;
             } catch (_) {
                 return [];
             }
         };
 
         const saveStamps = (list) => {
+            stampsCache = list;
             try {
                 localStorage.setItem(STAMP_KEY, JSON.stringify(list));
             } catch (_) {
@@ -245,21 +252,38 @@
             });
         };
 
+        // Fetch shared endorsements if a backend endpoint is configured
+        if (SHARED_STAMPS_ENDPOINT) {
+            fetch(SHARED_STAMPS_ENDPOINT)
+                .then((res) => (res.ok ? res.json() : Promise.reject(new Error('Sync failed'))))
+                .then((remoteList) => {
+                    if (Array.isArray(remoteList)) {
+                        saveStamps(remoteList.slice(-6));
+                        renderStamps();
+                        if (stampSyncNote) stampSyncNote.textContent = 'Synced live across visitors';
+                    }
+                })
+                .catch(() => {
+                    if (stampSyncNote) stampSyncNote.textContent = 'Offline fallback: saved locally in this browser';
+                });
+        }
+
         if (applyStampBtn) {
             applyStampBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const stamps = loadStamps();
+                const stamps = loadStamps().slice();
                 const who = stampNameInput ? stampNameInput.value.trim() : '';
                 const dateStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
                 const angle = Math.floor(Math.random() * 13) - 6;
 
-                stamps.push({
+                const newStamp = {
                     label: selectedPreset.label,
                     color: selectedPreset.color,
                     by: who,
                     date: dateStr,
                     angle
-                });
+                };
+                stamps.push(newStamp);
 
                 // Keep up to 6 recent stamps so the page stays tidy
                 const trimmed = stamps.slice(-6);
@@ -267,6 +291,14 @@
                 if (stampNameInput) stampNameInput.value = '';
                 renderStamps();
                 playFlipSound(true);
+
+                if (SHARED_STAMPS_ENDPOINT) {
+                    fetch(SHARED_STAMPS_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(newStamp)
+                    }).catch(() => {});
+                }
             });
         }
 

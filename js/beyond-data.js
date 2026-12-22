@@ -235,7 +235,7 @@
             {
                 title: 'Bachelor of Technology (B.Tech in CSE)',
                 institution: 'Future Institute of Engineering and Management, Kolkata',
-                year: 'Jun 2022 – Jun 2026',
+                year: 'Jul 2022 – Jul 2026',
                 description: 'Pursuing B.Tech in Computer Science and Engineering with coursework in DBMS, Object-Oriented Programming, C, Java, and modern web technologies.',
                 highlights: ['CGPA: 7.26 / 10', 'Computer Science & Engineering', 'Semesters 1–8 Completed'],
                 results: [

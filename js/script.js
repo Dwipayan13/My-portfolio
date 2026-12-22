@@ -542,16 +542,25 @@ document.head.appendChild(navStyles);
             if (resultModalBody) resultModalBody.innerHTML = '';
         };
 
-        const openResultModal = (title, src) => {
+        const openResultModal = (title, src, type) => {
             if (!resultModal || !resultModalBody) return;
             if (resultModalTitle) resultModalTitle.textContent = title || 'Academic Result';
             if (resultModalDownload) resultModalDownload.href = src;
 
             resultModalBody.innerHTML = '';
-            const iframe = document.createElement('iframe');
-            iframe.src = src;
-            iframe.title = title || 'Academic Result PDF';
-            resultModalBody.appendChild(iframe);
+            const isImg = type === 'image' || /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(src || '');
+            if (isImg) {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title || 'Certificate Preview';
+                img.className = 'loaded';
+                resultModalBody.appendChild(img);
+            } else {
+                const iframe = document.createElement('iframe');
+                iframe.src = src;
+                iframe.title = title || 'Academic Result PDF';
+                resultModalBody.appendChild(iframe);
+            }
 
             resultModal.hidden = false;
         };
@@ -562,7 +571,8 @@ document.head.appendChild(navStyles);
                 closeAllDropdowns();
                 openResultModal(
                     trigger.dataset.resultTitle,
-                    trigger.dataset.resultSrc || trigger.getAttribute('href')
+                    trigger.dataset.resultSrc || trigger.getAttribute('href'),
+                    trigger.dataset.resultType
                 );
             });
         });
@@ -704,10 +714,28 @@ document.head.appendChild(navStyles);
             copyEmailBtn.addEventListener('click', copyEmail);
         }
 
+        const copyRecruiterSummary = async () => {
+            const summary = [
+                'Dwipayan Debnath — Computer Science Undergraduate & Full-Stack Web Developer',
+                'Education: B.Tech CSE, Future Institute of Engineering and Management, Kolkata (Jul 2022 - Jul 2026) | CGPA: 7.26',
+                'Core Stack: Java, Spring Boot, MERN (React, Node, Express, MongoDB), Python, Flask, TensorFlow, HTML/CSS/JS, SQL, Docker',
+                'Flagship AI Project: https://web-production-d321fd37.up.railway.app/',
+                'Portfolio & 3D Passport: https://dwipayan13.github.io/My-portfolio/ | https://dwipayan13.github.io/My-portfolio/passport.html',
+                'GitHub: https://github.com/Dwipayan13 | LinkedIn: https://www.linkedin.com/in/dwipayan-debnath-189442288',
+                `Email: ${CONTACT_EMAIL}`
+            ].join('\n');
+            try {
+                await navigator.clipboard.writeText(summary);
+                showToast('Copied recruiter summary to clipboard!');
+            } catch (_) {
+                showToast(`Email: ${CONTACT_EMAIL}`);
+            }
+        };
+
         // =====================================================================
-        // RESULT / RESUME MODAL HOOK (reuses #result-preview-modal)
+        // RESULT / RESUME / CERTIFICATE MODAL HOOK (reuses #result-preview-modal)
         // =====================================================================
-        const openPdfViewer = (title, src) => {
+        const openPdfViewer = (title, src, type) => {
             const modal = document.getElementById('result-preview-modal');
             const titleEl = document.getElementById('result-modal-title');
             const bodyEl = document.getElementById('result-modal-body');
@@ -719,10 +747,19 @@ document.head.appendChild(navStyles);
             if (titleEl) titleEl.textContent = title;
             if (dlEl) dlEl.href = src;
             bodyEl.innerHTML = '';
-            const iframe = document.createElement('iframe');
-            iframe.src = src;
-            iframe.title = title;
-            bodyEl.appendChild(iframe);
+            const isImg = type === 'image' || /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(src || '');
+            if (isImg) {
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title;
+                img.className = 'loaded';
+                bodyEl.appendChild(img);
+            } else {
+                const iframe = document.createElement('iframe');
+                iframe.src = src;
+                iframe.title = title;
+                bodyEl.appendChild(iframe);
+            }
             modal.hidden = false;
         };
 
@@ -758,15 +795,20 @@ document.head.appendChild(navStyles);
             { group: 'Navigate', label: 'Go to Projects', meta: '#projects', icon: 'fas fa-code', run: () => scrollToTarget('projects') },
             { group: 'Navigate', label: 'Go to Contact', meta: '#contact', icon: 'fas fa-envelope', run: () => scrollToTarget('contact') },
             { group: 'Quick Actions', label: 'Launch Beyond the Portfolio (Cinematic)', meta: 'Documentary', icon: 'fas fa-film', run: () => window.launchBeyondExperience && window.launchBeyondExperience() },
+            { group: 'Quick Actions', label: 'Open Developer Terminal', meta: 'Ctrl+Shift+T', icon: 'fas fa-terminal', run: () => openTerminalDrawer() },
+            { group: 'Quick Actions', label: 'Copy Recruiter Summary Brief', meta: 'Clipboard', icon: 'fas fa-clipboard-check', run: copyRecruiterSummary },
             { group: 'Quick Actions', label: 'Open AI Crop Disease Demo', meta: 'Railway Live', icon: 'fas fa-seedling', run: () => window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer') },
             { group: 'Quick Actions', label: 'Open Developer Passport (3D)', meta: 'passport.html', icon: 'fas fa-passport', run: () => window.open('passport.html', '_blank', 'noopener,noreferrer') },
             { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },
             { group: 'Quick Actions', label: 'Toggle Dark / Light Theme', meta: 'Theme', icon: 'fas fa-adjust', run: () => { const t = document.querySelector('.theme-toggle'); if (t) t.click(); } },
             { group: 'Quick Actions', label: 'Copy Contact Email', meta: CONTACT_EMAIL, icon: 'fas fa-copy', run: copyEmail },
-            { group: 'Results', label: 'B.Tech 8th Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 8th Semester Result', 'assets/results/8th%20sem.pdf') },
-            { group: 'Results', label: 'B.Tech 1st Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 1st Semester Result', 'assets/results/1st%20Sem.pdf') },
-            { group: 'Results', label: 'Higher Secondary (12th) Result', meta: '78.6%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Higher Secondary (12th) Marksheet', 'assets/results/class%2012%20higher%20secondary%20Result.pdf') },
-            { group: 'Results', label: 'Secondary (10th) Result', meta: '73.2%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Secondary (10th Madhyamik) Marksheet', 'assets/results/class%2010%20madhyamik%20Result.pdf') }
+            { group: 'Certificates & Results', label: 'Preview Smart India Hackathon (2024)', meta: 'PDF', icon: 'fas fa-trophy', run: () => openPdfViewer('Smart India Hackathon (2024)', 'assets/certificates/Sih.pdf', 'pdf') },
+            { group: 'Certificates & Results', label: 'Preview Spring Boot Certificate (2025)', meta: 'PDF', icon: 'fas fa-server', run: () => openPdfViewer('Spring Boot Development — Ardent Computech (2025)', 'assets/certificates/Ardent-Springboot.pdf', 'pdf') },
+            { group: 'Certificates & Results', label: 'Preview NPTEL C Certificate (2024)', meta: 'Image', icon: 'fas fa-code', run: () => openPdfViewer('Problem Solving Through Programming in C — NPTEL (2024)', 'assets/certificates/Problem Solving Through Programming In C-1.png', 'image') },
+            { group: 'Certificates & Results', label: 'B.Tech 8th Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 8th Semester Result', 'assets/results/8th%20sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 1st Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 1st Semester Result', 'assets/results/1st%20Sem.pdf') },
+            { group: 'Certificates & Results', label: 'Higher Secondary (12th) Result', meta: '78.6%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Higher Secondary (12th) Marksheet', 'assets/results/class%2012%20higher%20secondary%20Result.pdf') },
+            { group: 'Certificates & Results', label: 'Secondary (10th) Result', meta: '73.2%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Secondary (10th Madhyamik) Marksheet', 'assets/results/class%2010%20madhyamik%20Result.pdf') }
         ];
 
         let filteredCommands = COMMANDS.slice();
@@ -938,8 +980,41 @@ document.head.appendChild(navStyles);
         });
 
         // =====================================================================
-        // 5. PROJECT CASE-STUDY MODAL & LIVE GITHUB DISPATCH
+        // 5. PROJECT CASE-STUDY MODAL (+ AI LEAF SIMULATOR) & RICH GITHUB CARD
         // =====================================================================
+        const CROP_SIM_PRESETS = {
+            tomato: {
+                label: 'Tomato Early Blight',
+                stages: [
+                    '1. Leaf Visual Check: Green/foliage ratios PASSED',
+                    '2. 4-View TTA: Original + Flip + Center Crop + Contrast',
+                    '3. Top-1 Prediction: Tomato Early Blight'
+                ],
+                top3: ['Tomato Early Blight', 'Tomato Target Spot', 'Tomato Late Blight'],
+                urgency: 'Moderate Urgency — Prune infected lower leaves, avoid overhead watering, and use targeted copper/bio-fungicide guidance.'
+            },
+            potato: {
+                label: 'Potato Late Blight',
+                stages: [
+                    '1. Leaf Visual Check: Foliage & lesion edges PASSED',
+                    '2. 4-View TTA: Weighted MobileNetV2 ensemble',
+                    '3. Top-1 Prediction: Potato Late Blight'
+                ],
+                top3: ['Potato Late Blight', 'Potato Early Blight', 'Potato Healthy'],
+                urgency: 'High Urgency — Isolate spreading blighted foliage promptly and apply recommended oomycete protection.'
+            },
+            guard: {
+                label: 'Non-Leaf Guardrail',
+                stages: [
+                    '1. Leaf Visual Check: Non-plant color/texture FLAGGED',
+                    '2. Validation Safeguard: Low botanical confidence',
+                    '3. Output: Clear retake guidance returned'
+                ],
+                top3: ['Safeguard Triggered — Non-Leaf Rejected'],
+                urgency: 'Guardrail Active — Instructs the user to upload or capture a focused plant leaf photo before advising treatment.'
+            }
+        };
+
         const csModal = document.getElementById('case-study-modal');
         const csTitle = document.getElementById('case-study-title');
         const csBody = document.getElementById('case-study-body');
@@ -948,6 +1023,19 @@ document.head.appendChild(navStyles);
 
         const closeCaseStudy = () => {
             if (csModal) csModal.hidden = true;
+        };
+
+        const renderCropSim = (container, presetKey) => {
+            const p = CROP_SIM_PRESETS[presetKey] || CROP_SIM_PRESETS.tomato;
+            const stageHtml = p.stages.map((s) => `<span class="crop-sim-stage">${s}</span>`).join('');
+            const top3Html = p.top3.map((t, i) => `<span class="crop-sim-pill">${i === 0 ? 'Top-1: ' : `#${i + 1}: `}${t}</span>`).join('');
+            const outEl = container.querySelector('#crop-sim-output');
+            if (!outEl) return;
+            outEl.innerHTML = `
+                <div class="crop-sim-stages">${stageHtml}</div>
+                <div class="crop-sim-top3">${top3Html}</div>
+                <p class="crop-sim-advice">${p.urgency}</p>
+            `;
         };
 
         const openCaseStudy = (key) => {
@@ -962,6 +1050,21 @@ document.head.appendChild(navStyles);
                 item.demoUrl ? `<a href="${item.demoUrl}" target="_blank" rel="noopener noreferrer" class="result-modal-download"><i class="fas fa-external-link-alt"></i> Live Demo</a>` : ''
             ].filter(Boolean).join('');
 
+            const simHtml = key === 'crop-disease' ? `
+                <div class="crop-sim-box" id="crop-sim-box">
+                    <div class="crop-sim-head">
+                        <strong><i class="fas fa-microscope" aria-hidden="true"></i> Interactive Pipeline Walkthrough</strong>
+                        <small>Sample flow simulation &mdash; launch Live Demo for real inference</small>
+                    </div>
+                    <div class="crop-sim-presets" role="group" aria-label="Sample leaf presets">
+                        <button type="button" class="crop-sim-btn active" data-sim-preset="tomato">Tomato Early Blight</button>
+                        <button type="button" class="crop-sim-btn" data-sim-preset="potato">Potato Late Blight</button>
+                        <button type="button" class="crop-sim-btn" data-sim-preset="guard">Non-Leaf Guardrail</button>
+                    </div>
+                    <div id="crop-sim-output" class="crop-sim-result"></div>
+                </div>
+            ` : '';
+
             csBody.innerHTML = `
                 <span class="case-study-status ${item.isWip ? 'wip' : ''}">${item.status}</span>
                 <p>${item.overview}</p>
@@ -969,12 +1072,27 @@ document.head.appendChild(navStyles);
                     <strong class="story-item-label">Architecture &amp; Highlights</strong>
                     <ul class="case-study-list">${highlightsHtml}</ul>
                 </div>
+                ${simHtml}
                 <div>
                     <strong class="story-item-label">Tech Stack</strong>
                     <div class="story-tags">${stackHtml}</div>
                 </div>
                 ${linksHtml ? `<div class="story-actions-row">${linksHtml}</div>` : ''}
             `;
+
+            if (key === 'crop-disease') {
+                const simBox = csBody.querySelector('#crop-sim-box');
+                if (simBox) {
+                    renderCropSim(simBox, 'tomato');
+                    simBox.querySelectorAll('.crop-sim-btn').forEach((btn) => {
+                        btn.addEventListener('click', () => {
+                            simBox.querySelectorAll('.crop-sim-btn').forEach((b) => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            renderCropSim(simBox, btn.dataset.simPreset);
+                        });
+                    });
+                }
+            }
             csModal.hidden = false;
         };
 
@@ -987,31 +1105,346 @@ document.head.appendChild(navStyles);
             if (e.key === 'Escape' && csModal && !csModal.hidden) closeCaseStudy();
         });
 
-        // Live GitHub Dispatch (graceful fallback if offline/rate-limited)
+        // Rich GitHub Dispatch (Top 3 Repos + Language Bar + Latest Push Commit)
         const ghReposEl = document.getElementById('gh-repos-count');
         const ghFollowersEl = document.getElementById('gh-followers-count');
         const ghStatusEl = document.getElementById('gh-dispatch-status');
+        const ghLatestEl = document.getElementById('gh-latest-activity');
+        const ghLangWrap = document.getElementById('gh-lang-bar-wrap');
+        const ghReposGrid = document.getElementById('gh-repos-grid');
+
+        const LANG_COLORS = {
+            Python: '#3572A5',
+            JavaScript: '#f1e05a',
+            HTML: '#e34c26',
+            CSS: '#563d7c',
+            Java: '#b07219'
+        };
+
+        const FALLBACK_REPOS = [
+            {
+                name: 'ai-driven-crop-disease-prediction-system',
+                language: 'Python',
+                description: 'Flask + TensorFlow plant leaf disease diagnosis system with 4-view TTA and Docker.',
+                html_url: 'https://github.com/Dwipayan13/ai-driven-crop-disease-prediction-system'
+            },
+            {
+                name: 'My-portfolio',
+                language: 'JavaScript',
+                description: 'Interactive portfolio featuring 3D Digital Passport and Beyond the Portfolio cinematic story.',
+                html_url: 'https://github.com/Dwipayan13/My-portfolio'
+            },
+            {
+                name: 'modern-resume-builder',
+                language: 'JavaScript',
+                description: 'Browser resume builder with instant live preview and printable PDF layout.',
+                html_url: 'https://github.com/Dwipayan13/modern-resume-builder'
+            }
+        ];
+
+        const renderRichGitHub = (repos) => {
+            if (ghReposGrid) {
+                ghReposGrid.innerHTML = repos.slice(0, 3).map((r) => {
+                    const lang = r.language || 'Code';
+                    const dotColor = LANG_COLORS[lang] || '#6366f1';
+                    const updated = r.updated_at
+                        ? new Date(r.updated_at).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
+                        : 'Public Repo';
+                    return `
+                        <a href="${r.html_url}" target="_blank" rel="noopener noreferrer" class="gh-repo-tile">
+                            <div class="gh-repo-tile-head">
+                                <strong>${r.name}</strong>
+                                <span class="gh-repo-lang"><i class="fas fa-circle" style="color:${dotColor}"></i> ${lang}</span>
+                            </div>
+                            <p>${r.description || 'Repository under @Dwipayan13.'}</p>
+                            <small>${updated}</small>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            if (ghLangWrap) {
+                const counts = {};
+                let total = 0;
+                repos.forEach((r) => {
+                    if (!r.language) return;
+                    counts[r.language] = (counts[r.language] || 0) + 1;
+                    total += 1;
+                });
+                const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+                if (total > 0 && entries.length) {
+                    const barSegments = entries.map(([lang, n]) => {
+                        const pct = ((n / total) * 100).toFixed(1);
+                        const color = LANG_COLORS[lang] || '#6366f1';
+                        return `<span style="width:${pct}%;background:${color}" title="${lang}: ${pct}%"></span>`;
+                    }).join('');
+                    const legend = entries.map(([lang, n]) => {
+                        const pct = Math.round((n / total) * 100);
+                        const color = LANG_COLORS[lang] || '#6366f1';
+                        return `<span><i style="background:${color}"></i> ${lang} (${pct}%)</span>`;
+                    }).join('');
+                    ghLangWrap.innerHTML = `<div class="gh-lang-bar">${barSegments}</div><div class="gh-lang-legend">${legend}</div>`;
+                }
+            }
+        };
+
+        renderRichGitHub(FALLBACK_REPOS);
 
         if (ghReposEl && ghFollowersEl) {
-            fetch(`https://api.github.com/users/${GITHUB_USERNAME}`)
-                .then((res) => (res.ok ? res.json() : Promise.reject(new Error('GitHub API unavailable'))))
-                .then((data) => {
-                    if (typeof data.public_repos === 'number') {
-                        ghReposEl.textContent = `${data.public_repos} Public Repos`;
+            Promise.all([
+                fetch(`https://api.github.com/users/${GITHUB_USERNAME}`).then((r) => (r.ok ? r.json() : null)),
+                fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`).then((r) => (r.ok ? r.json() : null)),
+                fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=5`).then((r) => (r.ok ? r.json() : null))
+            ]).then(([profile, repos, events]) => {
+                if (profile && typeof profile.public_repos === 'number') {
+                    ghReposEl.textContent = `${profile.public_repos} Public Repos`;
+                }
+                if (profile && typeof profile.followers === 'number') {
+                    ghFollowersEl.textContent = `${profile.followers} Followers`;
+                }
+                if (ghStatusEl && profile) {
+                    ghStatusEl.textContent = `Live GitHub profile synced for @${GITHUB_USERNAME}`;
+                }
+                if (Array.isArray(repos) && repos.length) {
+                    renderRichGitHub(repos);
+                }
+                if (ghLatestEl && Array.isArray(events)) {
+                    const pushEv = events.find((ev) => ev.type === 'PushEvent' && ev.payload?.commits?.length);
+                    if (pushEv) {
+                        const msg = pushEv.payload.commits[0].message.split('\n')[0];
+                        const repoShort = pushEv.repo?.name?.split('/').pop() || GITHUB_USERNAME;
+                        ghLatestEl.innerHTML = `<i class="fas fa-code-branch" aria-hidden="true"></i> <span>Latest commit on <strong>${repoShort}</strong>: "${msg}"</span>`;
                     }
-                    if (typeof data.followers === 'number') {
-                        ghFollowersEl.textContent = `${data.followers} Followers`;
-                    }
-                    if (ghStatusEl) {
-                        ghStatusEl.textContent = `Live GitHub profile synced for @${GITHUB_USERNAME}`;
-                    }
-                })
-                .catch(() => {
-                    if (ghStatusEl) {
-                        ghStatusEl.textContent = `Active GitHub developer profile (@${GITHUB_USERNAME})`;
-                    }
-                });
+                }
+            }).catch(() => {
+                if (ghStatusEl) {
+                    ghStatusEl.textContent = `Active GitHub developer profile (@${GITHUB_USERNAME})`;
+                }
+            });
         }
+
+        // =====================================================================
+        // 6. INTERACTIVE DEVELOPER TERMINAL DRAWER (Ctrl + Shift + T)
+        // =====================================================================
+        const termModal = document.getElementById('dev-terminal-modal');
+        const termBackdrop = termModal ? termModal.querySelector('.term-backdrop') : null;
+        const termClose = document.getElementById('dev-terminal-close');
+        const termOutput = document.getElementById('dev-terminal-output');
+        const termForm = document.getElementById('dev-terminal-form');
+        const termInput = document.getElementById('dev-terminal-input');
+        const footerTermBtn = document.getElementById('footer-terminal-trigger');
+        const termHistory = [];
+        let termHistIdx = -1;
+
+        const appendTermLine = (cmd, lines, isError = false) => {
+            if (!termOutput) return;
+            if (cmd) {
+                const cmdRow = document.createElement('div');
+                cmdRow.className = 'term-line-cmd';
+                cmdRow.textContent = `$ ${cmd}`;
+                termOutput.appendChild(cmdRow);
+            }
+            const res = document.createElement('div');
+            res.className = 'term-line-res' + (isError ? ' is-err' : '');
+            res.textContent = Array.isArray(lines) ? lines.join('\n') : lines;
+            termOutput.appendChild(res);
+            termOutput.scrollTop = termOutput.scrollHeight;
+        };
+
+        const runTerminalCommand = (raw) => {
+            const cmd = (raw || '').trim();
+            if (!cmd) return;
+            termHistory.push(cmd);
+            termHistIdx = termHistory.length;
+            const lower = cmd.toLowerCase();
+
+            if (lower === 'clear') {
+                if (termOutput) termOutput.innerHTML = '';
+                return;
+            }
+            if (lower === 'exit' || lower === 'quit') {
+                closeTerminalDrawer();
+                return;
+            }
+            if (lower === 'help') {
+                appendTermLine(cmd, [
+                    'Available commands:',
+                    '  whoami           - Developer summary & focus',
+                    '  skills           - Technical stack extracted from portfolio',
+                    '  cgpa / edu       - Academic record & semesters',
+                    '  projects         - Listed builds & live links',
+                    '  certs            - Certifications & hackathon records',
+                    '  contact          - Email, GitHub, LinkedIn',
+                    '  recruiter        - Copy full recruiter summary brief',
+                    '  copy email       - Copy email address',
+                    '  open crop-ai     - Open AI Crop Disease Prediction live demo',
+                    '  open resume      - Preview Resume PDF',
+                    '  open passport    - Launch 3D Developer Passport',
+                    '  beyond           - Launch Beyond the Portfolio cinematic story',
+                    '  theme            - Toggle Dark / Light theme',
+                    '  clear / exit     - Clear output or close terminal'
+                ]);
+                return;
+            }
+            if (lower === 'whoami' || lower === 'about') {
+                const aboutCopy = document.querySelector('#about .about-text p')?.textContent?.trim() || 'Dwipayan Debnath — B.Tech CSE Student & Full-Stack Web Developer';
+                appendTermLine(cmd, [
+                    'Dwipayan Debnath (@Dwipayan13)',
+                    'Sonarpur, Kolkata, India',
+                    aboutCopy
+                ]);
+                return;
+            }
+            if (lower === 'skills') {
+                const stackTags = Array.from(document.querySelectorAll('#about .skill-stack-pills span')).map((s) => s.textContent.trim());
+                const profs = Array.from(document.querySelectorAll('#about .skill-row')).map((r) => {
+                    const n = r.querySelector('.skill-name')?.textContent?.trim();
+                    const p = r.querySelector('.skill-percentage')?.textContent?.trim();
+                    return `${n} (${p})`;
+                });
+                appendTermLine(cmd, [
+                    `Languages: ${profs.join(', ')}`,
+                    `Frameworks, AI & Tools: ${stackTags.join(', ')}`
+                ]);
+                return;
+            }
+            if (lower === 'cgpa' || lower === 'edu' || lower === 'education') {
+                const edus = Array.from(document.querySelectorAll('#education .education-card')).map((c) => {
+                    const t = c.querySelector('h3')?.textContent?.trim();
+                    const inst = c.querySelector('.institution')?.textContent?.trim();
+                    const yr = c.querySelector('.year')?.textContent?.trim();
+                    return `• ${t} — ${inst} (${yr})`;
+                });
+                appendTermLine(cmd, ['CGPA: 7.26 / 10 (8 semesters graded)', ...edus]);
+                return;
+            }
+            if (lower === 'projects') {
+                const projs = Array.from(document.querySelectorAll('#projects .project-card')).map((c) => {
+                    const t = c.querySelector('h3')?.textContent?.trim();
+                    const stack = Array.from(c.querySelectorAll('.project-tech-stack span')).map((s) => s.textContent.trim()).join(', ');
+                    return `• ${t} [${stack}]`;
+                });
+                appendTermLine(cmd, projs);
+                return;
+            }
+            if (lower === 'certs' || lower === 'certificates') {
+                const certs = Array.from(document.querySelectorAll('#certificates .certificate-card')).map((c) => {
+                    const t = c.querySelector('h3')?.textContent?.trim();
+                    const i = c.querySelector('.issuer')?.textContent?.trim();
+                    const d = c.querySelector('.date')?.textContent?.trim();
+                    return `• ${t} — ${i} (${d})`;
+                });
+                appendTermLine(cmd, certs);
+                return;
+            }
+            if (lower === 'contact') {
+                appendTermLine(cmd, [
+                    `Email: ${CONTACT_EMAIL}`,
+                    'GitHub: https://github.com/Dwipayan13',
+                    'LinkedIn: https://www.linkedin.com/in/dwipayan-debnath-189442288'
+                ]);
+                return;
+            }
+            if (lower === 'recruiter' || lower === 'summary') {
+                copyRecruiterSummary();
+                appendTermLine(cmd, 'Recruiter summary brief copied to clipboard.');
+                return;
+            }
+            if (lower === 'copy email') {
+                copyEmail();
+                appendTermLine(cmd, `Copied ${CONTACT_EMAIL}`);
+                return;
+            }
+            if (lower === 'open crop-ai') {
+                appendTermLine(cmd, 'Opening AI-Driven Crop Disease Prediction live demo...');
+                window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (lower === 'open resume') {
+                appendTermLine(cmd, 'Opening Resume PDF preview...');
+                closeTerminalDrawer();
+                openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`);
+                return;
+            }
+            if (lower === 'open passport' || lower === 'passport') {
+                appendTermLine(cmd, 'Opening 3D Developer Passport (passport.html)...');
+                window.open('passport.html', '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (lower === 'beyond') {
+                appendTermLine(cmd, 'Launching Beyond the Portfolio cinematic documentary...');
+                closeTerminalDrawer();
+                if (window.launchBeyondExperience) window.launchBeyondExperience();
+                return;
+            }
+            if (lower === 'theme') {
+                const t = document.querySelector('.theme-toggle');
+                if (t) t.click();
+                const current = document.documentElement.getAttribute('data-theme') || 'light';
+                appendTermLine(cmd, `Switched theme to ${current} mode.`);
+                return;
+            }
+
+            appendTermLine(cmd, `Command not found: "${cmd}". Type "help" for valid commands.`, true);
+        };
+
+        function closeTerminalDrawer() {
+            if (termModal) termModal.hidden = true;
+        }
+
+        function openTerminalDrawer() {
+            if (!termModal) return;
+            termModal.hidden = false;
+            if (termOutput && !termOutput.dataset.booted) {
+                termOutput.dataset.booted = '1';
+                appendTermLine('', [
+                    'Dwipayan Debnath Interactive Portfolio Shell',
+                    'Type "help" or click any command chip below.'
+                ]);
+            }
+            if (termInput) setTimeout(() => termInput.focus(), 20);
+        }
+
+        if (footerTermBtn) footerTermBtn.addEventListener('click', openTerminalDrawer);
+        if (termClose) termClose.addEventListener('click', closeTerminalDrawer);
+        if (termBackdrop) termBackdrop.addEventListener('click', closeTerminalDrawer);
+        if (termForm) {
+            termForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!termInput) return;
+                const val = termInput.value;
+                termInput.value = '';
+                runTerminalCommand(val);
+            });
+        }
+
+        document.querySelectorAll('.term-hint-chip').forEach((chip) => {
+            chip.addEventListener('click', () => runTerminalCommand(chip.dataset.termCmd));
+        });
+
+        if (termInput) {
+            termInput.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowUp' && termHistory.length) {
+                    e.preventDefault();
+                    termHistIdx = Math.max(0, termHistIdx - 1);
+                    termInput.value = termHistory[termHistIdx] || '';
+                } else if (e.key === 'ArrowDown' && termHistory.length) {
+                    e.preventDefault();
+                    termHistIdx = Math.min(termHistory.length, termHistIdx + 1);
+                    termInput.value = termHistory[termHistIdx] || '';
+                }
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 't') {
+                e.preventDefault();
+                if (termModal && termModal.hidden) openTerminalDrawer();
+                else closeTerminalDrawer();
+            } else if (e.key === 'Escape' && termModal && !termModal.hidden) {
+                closeTerminalDrawer();
+            }
+        });
     });
 })();
 

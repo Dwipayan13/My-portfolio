@@ -124,7 +124,7 @@
                 if (bar) bar.style.width = '52%';
                 await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
                 if (bar) bar.style.width = '78%';
-                await loadScriptOnce('js/beyond-data.js?v=3');
+                await loadScriptOnce('js/beyond-data.js?v=4');
                 await loadScriptOnce('js/beyond-story.js?v=3');
                 if (bar) bar.style.width = '100%';
             })();

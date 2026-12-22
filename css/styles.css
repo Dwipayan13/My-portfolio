@@ -5413,3 +5413,440 @@ html:not([data-theme="dark"]) .site-footer {
         gap: 0.45rem;
     }
 }
+
+
+/* ==========================================================================
+   V12 ENHANCEMENTS: Image Preview, Rich GitHub Card, AI Simulator & Terminal
+   ========================================================================== */
+
+.result-modal-body img {
+    max-width: 100%;
+    max-height: 72vh;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    object-fit: contain;
+}
+
+/* Rich GitHub Dispatch Card */
+.github-dispatch-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.1rem;
+}
+
+.github-dispatch-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.gh-latest-activity {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(79, 70, 229, 0.08);
+    border: 1px solid rgba(79, 70, 229, 0.18);
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.gh-latest-activity i {
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .gh-latest-activity {
+    background: rgba(99, 102, 241, 0.12);
+    border-color: rgba(129, 140, 248, 0.24);
+}
+
+.gh-lang-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.gh-lang-bar {
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    background: rgba(148, 163, 184, 0.18);
+}
+
+.gh-lang-bar span {
+    display: block;
+    height: 100%;
+}
+
+.gh-lang-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.78rem;
+    color: var(--light-text);
+}
+
+.gh-lang-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.gh-lang-legend i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.gh-repos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.gh-repo-tile {
+    padding: 0.95rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="dark"] .gh-repo-tile {
+    background: rgba(15, 23, 42, 0.65);
+    border-color: rgba(148, 163, 184, 0.18);
+}
+
+.gh-repo-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+}
+
+.gh-repo-tile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.gh-repo-tile-head strong {
+    font-size: 0.86rem;
+    word-break: break-word;
+    color: var(--primary-color);
+}
+
+[data-theme="dark"] .gh-repo-tile-head strong {
+    color: #a5b4fc;
+}
+
+.gh-repo-lang {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    color: var(--light-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.gh-repo-lang i {
+    font-size: 0.55rem;
+}
+
+.gh-repo-tile p {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--light-text);
+    flex: 1;
+}
+
+.gh-repo-tile small {
+    font-size: 0.72rem;
+    color: var(--light-text);
+}
+
+@media (max-width: 900px) {
+    .gh-repos-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* AI Crop Disease Case-Study Interactive Pipeline Simulator */
+.crop-sim-box {
+    border-radius: 14px;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.crop-sim-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.crop-sim-head strong {
+    font-size: 0.86rem;
+    color: #047857;
+}
+
+[data-theme="dark"] .crop-sim-head strong {
+    color: #6ee7b7;
+}
+
+.crop-sim-head small {
+    font-size: 0.74rem;
+    color: var(--light-text);
+}
+
+.crop-sim-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.crop-sim-btn {
+    padding: 0.38rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: rgba(255, 255, 255, 0.85);
+    color: #065f46;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .crop-sim-btn {
+    background: rgba(15, 23, 42, 0.85);
+    color: #a7f3d0;
+}
+
+.crop-sim-btn.active {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+}
+
+.crop-sim-stages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.crop-sim-stage {
+    padding: 0.28rem 0.62rem;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.crop-sim-top3 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+}
+
+.crop-sim-pill {
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.16);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.crop-sim-advice {
+    margin-top: 0.45rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-color);
+}
+
+/* Footer Button Link */
+.footer-link-btn {
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Interactive Developer Terminal Drawer */
+.term-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.term-modal[hidden] {
+    display: none;
+}
+
+.term-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.76);
+    backdrop-filter: blur(6px);
+}
+
+.term-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(760px, 95vw);
+    max-height: 82vh;
+    border-radius: 16px;
+    background: #0b1120;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', Consolas, monospace;
+}
+
+.term-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: #050811;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.term-dots {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.term-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.term-dots span:nth-child(1) { background: #ef4444; }
+.term-dots span:nth-child(2) { background: #f59e0b; }
+.term-dots span:nth-child(3) { background: #10b981; }
+
+.term-title {
+    font-size: 0.82rem;
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.term-title small {
+    color: #64748b;
+    margin-left: 0.45rem;
+}
+
+.term-close {
+    background: transparent;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: #cbd5e1;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.term-output {
+    flex: 1;
+    min-height: 240px;
+    max-height: 46vh;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.term-line-cmd {
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.term-line-res {
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    padding-left: 0.75rem;
+    border-left: 2px solid rgba(99, 102, 241, 0.45);
+}
+
+.term-line-res.is-err {
+    color: #fca5a5;
+    border-left-color: #ef4444;
+}
+
+.term-hints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.55rem 1rem;
+    background: rgba(15, 23, 42, 0.7);
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.term-hint-chip {
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(56, 189, 248, 0.1);
+    color: #7dd3fc;
+    font-family: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.term-hint-chip:hover {
+    background: rgba(56, 189, 248, 0.24);
+    color: #ffffff;
+}
+
+.term-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1rem;
+    background: #050811;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.term-prompt {
+    color: #34d399;
+    font-weight: 700;
+}
+
+.term-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.85rem;
+}
