@@ -120,12 +120,12 @@
         if (!loadingPromise) {
             loadingPromise = (async () => {
                 const bar = document.getElementById('beyond-boot-bar');
-                await loadStyleOnce('css/beyond-story.css?v=1');
+                await loadStyleOnce('css/beyond-story.css?v=2');
                 if (bar) bar.style.width = '52%';
                 await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js');
                 if (bar) bar.style.width = '78%';
-                await loadScriptOnce('js/beyond-data.js?v=2');
-                await loadScriptOnce('js/beyond-story.js?v=2');
+                await loadScriptOnce('js/beyond-data.js?v=3');
+                await loadScriptOnce('js/beyond-story.js?v=3');
                 if (bar) bar.style.width = '100%';
             })();
         }

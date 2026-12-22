@@ -1,89 +1,67 @@
-// Particles.js Configuration
-particlesJS('particles-js', {
-    particles: {
-        number: {
-            value: 50,
-            density: {
-                enable: true,
-                value_area: 800
-            }
-        },
-        color: {
-            value: '#4f46e5'
-        },
-        shape: {
-            type: 'circle'
-        },
-        opacity: {
-            value: 0.5,
-            random: false,
-            anim: {
-                enable: false
-            }
-        },
-        size: {
-            value: 3,
-            random: true,
-            anim: {
-                enable: false
-            }
-        },
-        line_linked: {
-            enable: true,
-            distance: 150,
-            color: '#4f46e5',
-            opacity: 0.2,
-            width: 1
-        },
-        move: {
-            enable: true,
-            speed: 2,
-            direction: 'none',
-            random: false,
-            straight: false,
-            out_mode: 'out',
-            bounce: false
-        }
-    },
-    interactivity: {
-        detect_on: 'canvas',
-        events: {
-            onhover: {
-                enable: true,
-                mode: 'grab'
-            },
-            onclick: {
-                enable: true,
-                mode: 'push'
-            },
-            resize: true
-        },
-        modes: {
-            grab: {
-                distance: 140,
-                line_linked: {
-                    opacity: 0.5
+// Particles.js Configuration (Single Clean Initialization)
+if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined') {
+    const initColor = document.documentElement.getAttribute('data-theme') === 'dark' ? '#818cf8' : '#4f46e5';
+    particlesJS('particles-js', {
+        particles: {
+            number: {
+                value: 46,
+                density: {
+                    enable: true,
+                    value_area: 900
                 }
             },
-            push: {
-                particles_nb: 4
+            color: {
+                value: initColor
+            },
+            shape: {
+                type: 'circle'
+            },
+            opacity: {
+                value: 0.45,
+                random: false
+            },
+            size: {
+                value: 3,
+                random: true
+            },
+            line_linked: {
+                enable: true,
+                distance: 150,
+                color: initColor,
+                opacity: 0.22,
+                width: 1
+            },
+            move: {
+                enable: true,
+                speed: 1.6,
+                direction: 'none',
+                random: false,
+                straight: false,
+                out_mode: 'out',
+                bounce: false
             }
-        }
-    },
-    retina_detect: true
-});
-
-// Update particles color based on theme
-const updateParticlesColor = () => {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const color = isDark ? '#ffffff' : '#4f46e5';
-    
-    if (window.pJSDom && window.pJSDom[0]) {
-        window.pJSDom[0].pJS.particles.color.value = color;
-        window.pJSDom[0].pJS.particles.line_linked.color = color;
-        window.pJSDom[0].pJS.fn.particlesRefresh();
-    }
-};
-
-// Update particles on theme change
-document.querySelector('.theme-toggle').addEventListener('click', updateParticlesColor); 
+        },
+        interactivity: {
+            detect_on: 'canvas',
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: 'grab'
+                },
+                onclick: {
+                    enable: false
+                },
+                resize: true
+            },
+            modes: {
+                grab: {
+                    distance: 140,
+                    line_linked: {
+                        opacity: 0.45
+                    }
+                }
+            }
+        },
+        retina_detect: true
+    });
+} 

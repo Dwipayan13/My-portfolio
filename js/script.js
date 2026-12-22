@@ -177,9 +177,12 @@ const handleProjectHover = (e, enter) => {
 };
 
 // Toggle mobile menu
-const toggleMenu = () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('active');
+const toggleMenu = (forceClose = false) => {
+    if (!hamburger || !navLinks) return;
+    const shouldOpen = forceClose ? false : !navLinks.classList.contains('active');
+    hamburger.classList.toggle('active', shouldOpen);
+    navLinks.classList.toggle('active', shouldOpen);
+    document.body.classList.toggle('nav-menu-open', shouldOpen);
 };
 
 // Form submission handler
@@ -279,264 +282,63 @@ document.querySelectorAll('.social-link').forEach(link => {
     });
 });
 
-// Mobile optimizations
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
-if (isTouchDevice) {
-    // Prevent double-tap zoom on navigation
-    document.querySelectorAll('.nav-link, .social-link, .project-card').forEach(element => {
-        element.addEventListener('touchend', e => {
-            e.preventDefault();
-            element.click();
-        });
-    });
-
-    // Add touch feedback
-    document.querySelectorAll('button, .nav-link, .social-link').forEach(element => {
-        element.addEventListener('touchstart', () => {
-            element.style.opacity = '0.7';
-        });
-        element.addEventListener('touchend', () => {
-            element.style.opacity = '1';
-        });
-    });
-}
-
-// Performance tracking
-window.addEventListener('load', () => {
-    // Report navigation timing metrics
-    const navigationTiming = performance.getEntriesByType('navigation')[0];
-    (typeof gtag === 'function') && gtag('event', 'page_load_metrics', {
-        'event_category': 'Performance',
-        'page_load_time': navigationTiming.loadEventEnd - navigationTiming.startTime,
-        'dom_interactive_time': navigationTiming.domInteractive - navigationTiming.startTime,
-        'dom_complete_time': navigationTiming.domComplete - navigationTiming.startTime
-    });
-});
-
 // Smooth scroll to section
 const smoothScroll = (e) => {
+    const href = e.currentTarget.getAttribute('href');
+    if (!href || !href.startsWith('#')) return;
     e.preventDefault();
-    const targetId = e.currentTarget.getAttribute('href');
-    const targetSection = document.querySelector(targetId);
-    const navbarHeight = document.querySelector('.navbar').offsetHeight;
-    
-    let targetPosition;
-    if (targetId === '#home') {
-        targetPosition = 0;
-    } else {
-        // Calculate exact position considering the negative margin
-        targetPosition = targetSection.offsetTop + navbarHeight;
-    }
-    
+    const targetSection = document.querySelector(href);
+    const nav = document.querySelector('.navbar');
+    const navbarHeight = nav ? nav.offsetHeight : 0;
+    if (!targetSection) return;
+
+    const targetPosition = href === '#home' ? 0 : Math.max(0, targetSection.offsetTop - navbarHeight);
+
     window.scrollTo({
         top: targetPosition,
         behavior: 'smooth'
     });
 
-    // Close mobile menu if open
-    if (navLinks.classList.contains('active')) {
-        toggleMenu();
+    if (navLinks && navLinks.classList.contains('active')) {
+        toggleMenu(true);
     }
 
-    // Update active state
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-    });
+    document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
     e.currentTarget.classList.add('active');
 };
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-    // Add smooth scroll to all nav links
     document.querySelectorAll('.nav-link').forEach(link => {
         link.addEventListener('click', smoothScroll);
     });
 
-    // Handle hamburger menu
     if (hamburger) {
-        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('click', () => toggleMenu());
     }
 
-    // Add form submission handler
     if (contactForm) {
         contactForm.addEventListener('submit', handleSubmit);
     }
 
-    // Remove loader after page load
-    if (loader) {
-        loader.style.opacity = '0';
-        setTimeout(() => {
-            loader.style.display = 'none';
-        }, 500);
-    }
-
-    // Initialize Typed.js for hero section
-    const heroElement = document.querySelector('.hero-text h1 .highlight');
-    if (heroElement) {
-        new Typed('.hero-text h1 .highlight', {
-            strings: ['Dwipayan Debnath'],
-            typeSpeed: 70,
-            startDelay: 1000,
-            showCursor: true,
-            cursorChar: '_',
-            cursorBlinking: false,
-            fadeOut: true,
-            fadeOutDelay: 1000,
-            fadeOutClass: 'typed-fade-out',
-            onComplete: (self) => {
-                setTimeout(() => {
-                    if (self.cursor) {
-                        self.cursor.style.display = 'none';
-                    }
-                }, 1000);
-            },
-            loop: false
-        });
-    }
-
-    // Typing effect for roles
-    const roleElement = document.querySelector('.hero-text h2');
-    if (roleElement) {
-        new Typed('.hero-text h2', {
-            strings: ['Web Developer', 'Frontend Developer', 'UI/UX Enthusiast'],
-            typeSpeed: 50,
-            backSpeed: 30,
-            startDelay: 2500,
-            loop: true,
-            showCursor: false
-        });
-    }
-
-    // Initialize particles.js
-    const particlesContainer = document.getElementById('particles-js');
-    if (particlesContainer && typeof particlesJS !== 'undefined') {
-        particlesJS('particles-js', {
-        particles: {
-            number: {
-                value: 80,
-                density: {
-                    enable: true,
-                    value_area: 800
-                }
-            },
-            color: {
-                value: '#ffffff'
-            },
-            shape: {
-                type: 'circle'
-            },
-            opacity: {
-                value: 0.5,
-                random: false,
-                anim: {
-                    enable: false
-                }
-            },
-            size: {
-                value: 3,
-                random: true,
-                anim: {
-                    enable: false
-                }
-            },
-            line_linked: {
-                enable: true,
-                distance: 150,
-                color: '#ffffff',
-                opacity: 0.4,
-                width: 1
-            },
-            move: {
-                enable: true,
-                speed: 2,
-                direction: 'none',
-                random: false,
-                straight: false,
-                out_mode: 'out',
-                bounce: false,
-                attract: {
-                    enable: false
-                }
-            }
-        },
-        interactivity: {
-            detect_on: 'canvas',
-            events: {
-                onhover: {
-                    enable: true,
-                    mode: 'grab'
-                },
-                onclick: {
-                    enable: true,
-                    mode: 'push'
-                },
-                resize: true
-            },
-            modes: {
-                grab: {
-                    distance: 140,
-                    line_linked: {
-                        opacity: 1
-                    }
-                },
-                push: {
-                    particles_nb: 4
-                }
-            }
-        },
-        retina_detect: true
-    });
-    }
-
-    // Enhanced project card interactions
-    const projectCards = document.querySelectorAll('.project-card');
-    
-    projectCards.forEach(card => {
-        if (!card) return;
-        const image = card.querySelector('.project-image img');
-        const content = card.querySelector('.project-content');
-
-
-
-
-        card.addEventListener('mouseenter', (e) => {
-            // Simple hover effect
-            card.style.transform = 'translateY(-8px) scale(1.02)';
-            card.style.boxShadow = '0 20px 40px rgba(79, 70, 229, 0.2)';
-        });
-
-        card.addEventListener('mouseleave', () => {
-            // Reset to normal state
-            card.style.transform = 'none';
-            card.style.boxShadow = 'none';
-        });
-    });
-
-    // Update active section on scroll
+    // Update active section on scroll cleanly
     window.addEventListener('scroll', () => {
         const scrollPosition = window.scrollY;
-        const navbar = document.querySelector('.navbar');
-        const navbarHeight = navbar ? navbar.offsetHeight : 0;
-        
-        document.querySelectorAll('section').forEach(section => {
-            if (!section || !section.id) return;
-            
-            const sectionTop = section.offsetTop - navbarHeight;
+        const nav = document.querySelector('.navbar');
+        const navbarHeight = nav ? nav.offsetHeight : 0;
+
+        document.querySelectorAll('main > section[id]').forEach(section => {
+            const sectionTop = section.offsetTop - navbarHeight - 36;
             const sectionBottom = sectionTop + section.offsetHeight;
-            
+
             if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
                 const targetId = '#' + section.id;
                 document.querySelectorAll('.nav-link').forEach(link => {
-                    if (link && link.getAttribute('href') === targetId) {
-                        link.classList.add('active');
-                    } else if (link) {
-                        link.classList.remove('active');
-                    }
+                    link.classList.toggle('active', link.getAttribute('href') === targetId);
                 });
             }
         });
-    });
+    }, { passive: true });
 });
 
 // Add styles for active navigation

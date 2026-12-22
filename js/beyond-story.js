@@ -225,9 +225,6 @@
                 });
             }
             this.syncGain();
-            if (this.musicEnabled && !this.muted) {
-                this.audioEl.play().catch(() => {});
-            }
         }
 
         syncGain() {
@@ -235,8 +232,10 @@
             this.audioEl.muted = this.muted || !this.musicEnabled;
             this.audioEl.volume = Math.max(0, Math.min(1, this.volume * 0.55));
             if (this.musicEnabled && !this.muted && !this.musicMissing) {
-                this.audioEl.play().catch(() => {});
-            } else {
+                if (this.audioEl.paused) {
+                    this.audioEl.play().catch(() => {});
+                }
+            } else if (!this.audioEl.paused) {
                 this.audioEl.pause();
             }
         }
@@ -670,6 +669,7 @@
             this.pipeTimer = null;
             this.hudTimer = null;
             this.introTimer = null;
+            this.sceneSwapTimer = null;
 
             this.audio = new CinemaAudio();
             this.renderShell();
@@ -767,7 +767,7 @@
                                 <button type="button" class="btp-ctrl-btn" id="btp-music-btn" title="Background Music On/Off"><i class="fas fa-music"></i><span class="btp-btn-lbl"> Music</span></button>
                                 <button type="button" class="btp-ctrl-btn" id="btp-narr-btn" title="Voice Narration On/Off"><i class="fas fa-microphone"></i><span class="btp-btn-lbl"> Voice</span></button>
                                 <button type="button" class="btp-ctrl-btn" id="btp-mute-btn" title="Mute / Unmute"><i class="fas fa-volume-mute"></i></button>
-                                <input type="range" class="btp-vol-slider" id="btp-vol-slider" min="0" max="1" step="0.05" value="0.55" aria-label="Volume">
+                                <input type="range" class="btp-vol-slider" id="btp-vol-slider" min="0" max="1" step="0.05" value="0.45" aria-label="Volume">
                                 <button type="button" class="btp-ctrl-btn is-active" id="btp-subs-btn" title="Subtitles On/Off"><i class="fas fa-closed-captioning"></i></button>
                                 <select class="btp-speed-select" id="btp-speed-select" aria-label="Playback speed">
                                     <option value="0.75">0.75x</option>
@@ -822,17 +822,21 @@
                 if (!shell) return;
                 shell.classList.remove('hud-hidden');
                 clearTimeout(this.hudTimer);
-                if (this.state.mode === 'cinematic' && this.state.isPlaying) {
+                const isCompactOrTouch = window.innerHeight < 560 || window.innerWidth < 900 || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
+                if (this.state.mode === 'cinematic' && this.state.isPlaying && !isCompactOrTouch) {
                     this.hudTimer = setTimeout(() => {
                         const drawerOpen = !this.root.querySelector('#btp-chapter-drawer').hidden;
                         const lbOpen = !this.root.querySelector('#btp-lightbox').hidden;
                         if (!drawerOpen && !lbOpen) shell.classList.add('hud-hidden');
-                    }, 3600);
+                    }, 4200);
                 }
             };
             ['mousemove', 'touchstart', 'keydown'].forEach((ev) => {
                 shell.addEventListener(ev, wakeHud, { passive: true });
             });
+            this.onResizeHud = () => wakeHud();
+            window.addEventListener('resize', this.onResizeHud, { passive: true });
+            window.addEventListener('orientationchange', this.onResizeHud, { passive: true });
             wakeHud();
 
             this.root.querySelector('#btp-skip-intro').addEventListener('click', () => this.finishIntro());
@@ -1110,20 +1114,27 @@
         renderCurrentScene(animateTransition) {
             if (this.codeTimer) clearInterval(this.codeTimer);
             if (this.pipeTimer) clearInterval(this.pipeTimer);
+            if (this.sceneSwapTimer) clearTimeout(this.sceneSwapTimer);
 
+            const stageEl = this.root.querySelector('#btp-stage');
             const sceneEl = this.root.querySelector('#btp-scene');
             const ch = this.chapters[this.state.chapterIndex];
             if (!sceneEl || !ch) return;
 
+            if (typeof window.gsap !== 'undefined') {
+                window.gsap.killTweensOf(sceneEl.querySelectorAll('*'));
+            }
+
             const inject = () => {
                 sceneEl.innerHTML = renderChapterHTML(ch, this.data, this.state);
                 sceneEl.classList.remove('is-transitioning');
+                if (stageEl) stageEl.scrollTop = 0;
                 this.initChapterEffects(ch);
             };
 
             if (animateTransition) {
                 sceneEl.classList.add('is-transitioning');
-                setTimeout(inject, 180);
+                this.sceneSwapTimer = setTimeout(inject, 160);
             } else {
                 inject();
             }
@@ -1256,7 +1267,12 @@
             if (this.codeTimer) clearInterval(this.codeTimer);
             if (this.pipeTimer) clearInterval(this.pipeTimer);
             if (this.hudTimer) clearTimeout(this.hudTimer);
+            if (this.sceneSwapTimer) clearTimeout(this.sceneSwapTimer);
             document.removeEventListener('keydown', this.onKeyDown);
+            if (this.onResizeHud) {
+                window.removeEventListener('resize', this.onResizeHud);
+                window.removeEventListener('orientationchange', this.onResizeHud);
+            }
 
             if (document.fullscreenElement) {
                 document.exitFullscreen?.().catch(() => {});

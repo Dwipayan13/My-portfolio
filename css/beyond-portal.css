@@ -2,14 +2,15 @@
    BEYOND THE PORTFOLIO — Homepage Portal & Hero Trigger (Lightweight)
    ========================================================================== */
 
-/* Hero Trigger Button (placed directly under Digital Passport) */
+/* Hero Trigger Button (placed symmetrically spanning under Digital Passport & Preview Resume) */
 .hero-beyond-btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.65rem;
-    padding: 0.92rem 1.55rem;
+    padding: 0.85rem 1.55rem;
+    min-height: 52px;
     border-radius: 12px;
     border: 1.5px solid rgba(0, 217, 255, 0.5);
     background: linear-gradient(135deg, #05070d 0%, #0b1120 55%, #191339 100%);
@@ -24,6 +25,24 @@
     transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
                 box-shadow 0.28s ease,
                 border-color 0.28s ease;
+}
+
+.hero-beyond-btn.hero-beyond-full {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+.hero-beyond-tag {
+    margin-left: 0.25rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(0, 217, 255, 0.16);
+    border: 1px solid rgba(0, 217, 255, 0.38);
+    color: #67e8f9;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .hero-beyond-btn::before {

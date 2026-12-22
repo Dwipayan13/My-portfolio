@@ -1,28 +1,33 @@
 /* ==========================================================================
-   Hero Button Stack ("Summarized in Surprise" under "Get in Touch")
+   Hero Button Grid (Symmetric 2x2 + Full-Span Beyond Button)
    ========================================================================== */
 
 .hero-buttons {
-    align-items: flex-start;
-}
-
-.hero-cta-stack {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 236px));
+    gap: 0.85rem 1rem;
+    margin-top: 1.75rem;
     align-items: stretch;
-    gap: 1rem;
 }
 
-.hero-cta-stack .cta-button {
+.hero-buttons .cta-button,
+.hero-buttons .resume-button,
+.hero-buttons .hero-surprise-btn,
+.hero-buttons .hero-preview-resume-btn {
     width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1.15rem;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    white-space: nowrap;
 }
 
 .hero-surprise-btn {
-    border-radius: 12px;
-    padding: 0.92rem 1.65rem;
-    font-size: 0.98rem;
     text-decoration: none;
-    justify-content: center;
 }
 
 .surprise-btn-ext {
@@ -83,6 +88,8 @@
     text-decoration: none;
     font-size: 0.9rem;
     font-weight: 600;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.2s ease;
 }
 
@@ -1263,22 +1270,36 @@
 }
 
 /* Responsive Adjustments */
-@media (max-width: 768px) {
-    .hero-cta-stack {
-        width: 100%;
+@media (max-width: 640px) {
+    .hero-buttons {
+        grid-template-columns: 1fr;
     }
+}
 
+@media (max-width: 768px) {
     .surprise-section {
         padding: 2.5rem 0;
     }
 
-    .surprise-btn,
-    .hero-surprise-btn {
+    .surprise-btn {
         width: 100%;
         max-width: none;
         justify-content: center;
         padding: 0.95rem 1.4rem;
         font-size: 1rem;
+    }
+
+    .passport-back-link {
+        padding: 0.45rem 0.78rem;
+        font-size: 0.82rem;
+    }
+
+    .passport-topbar-inner {
+        height: 58px;
+    }
+
+    .passport-standalone-main {
+        padding: 1.15rem 0 2.5rem;
     }
 
     .passport-topbar-title span {
@@ -1288,6 +1309,20 @@
     .passport-toolbar {
         justify-content: center;
         text-align: center;
+        padding: 0.65rem 0.9rem;
+    }
+
+    .passport-tabs {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        margin-bottom: 1rem;
+    }
+
+    .passport-tab-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .biodata-top {
@@ -1307,6 +1342,36 @@
 
     .passport-util-btn span {
         display: none;
+    }
+}
+
+/* Compact Landscape Orientation on Phones / Small Screens */
+@media (max-height: 540px) {
+    .passport-topbar-inner {
+        height: 52px;
+    }
+
+    .passport-standalone-main {
+        padding: 0.75rem 0 1.5rem;
+    }
+
+    .passport-toolbar {
+        padding: 0.5rem 0.9rem;
+        margin-bottom: 0.65rem;
+    }
+
+    .passport-tabs {
+        flex-wrap: nowrap;
+        justify-content: center;
+        overflow-x: auto;
+        gap: 0.35rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .passport-tab-btn {
+        white-space: nowrap;
+        padding: 0.3rem 0.7rem;
+        font-size: 0.74rem;
     }
 }
 

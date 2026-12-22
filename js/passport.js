@@ -445,6 +445,18 @@
                     updateControls(pageFlip.getCurrentPageIndex());
                 });
 
+                let resizeTimer = null;
+                const handleViewportResize = () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => {
+                        if (!pageFlip) return;
+                        if (typeof pageFlip.update === 'function') pageFlip.update();
+                        updateControls(pageFlip.getCurrentPageIndex());
+                    }, 180);
+                };
+                window.addEventListener('resize', handleViewportResize, { passive: true });
+                window.addEventListener('orientationchange', handleViewportResize, { passive: true });
+
                 updateControls(0);
             } catch (err) {
                 console.warn('StPageFlip fallback activated:', err);

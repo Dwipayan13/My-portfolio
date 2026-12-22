@@ -14,9 +14,9 @@
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=6">
-    <link rel="stylesheet" href="css/passport.css?v=4">
-    <link rel="stylesheet" href="css/beyond-portal.css?v=1">
+    <link rel="stylesheet" href="css/styles.css?v=7">
+    <link rel="stylesheet" href="css/passport.css?v=5">
+    <link rel="stylesheet" href="css/beyond-portal.css?v=2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- GSAP Animation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -73,13 +73,12 @@
             <span></span>
         </div>
         <ul class="nav-links">
-            <li><a href="#home" class="nav-link" onclick="scrollToSection('home')">Home</a></li>
-            <li><a href="#about" class="nav-link" onclick="scrollToSection('about')">About</a></li>
-            <li><a href="#education" class="nav-link" onclick="scrollToSection('education')">Education</a></li>
-            <li><a href="#certificates" class="nav-link" onclick="scrollToSection('certificates')">Certifications</a>
-            </li>
-            <li><a href="#projects" class="nav-link" onclick="scrollToSection('projects')">Projects</a></li>
-            <li><a href="#contact" class="nav-link" onclick="scrollToSection('contact')">Contact</a></li>
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#education" class="nav-link">Education</a></li>
+            <li><a href="#certificates" class="nav-link">Certifications</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
             <li>
                 <button type="button" id="cmd-palette-trigger" class="cmd-trigger-btn" title="Quick Actions & Search (Ctrl + K)">
                     <i class="fas fa-terminal" aria-hidden="true"></i>
@@ -106,33 +105,30 @@
                             <span class="status-dot" aria-hidden="true"></span>
                             <span>Open to Internships &amp; Web Dev Roles</span>
                         </div>
-                        <h1>Hi, I'm <span class="typed-text"></span></h1>
-                        <h2>Web Developer</h2>
+                        <h1>Hi, I'm <span class="hero-name-highlight">Dwipayan Debnath</span></h1>
+                        <h2 class="hero-role"><span class="typed-role">Web Developer</span></h2>
                         <p>I create beautiful and functional websites</p>
                         <div class="hero-buttons">
-                            <div class="hero-cta-stack">
-                                <a href="#contact" class="cta-button">Get in Touch</a>
-                                <a href="passport.html" target="_blank" rel="noopener noreferrer"
-                                    class="surprise-btn hero-surprise-btn">
-                                    <i class="fas fa-passport surprise-btn-icon" aria-hidden="true"></i>
-                                    <span>Digital Passport</span>
-                                    <i class="fas fa-external-link-alt surprise-btn-ext" aria-hidden="true"></i>
-                                </a>
-                                <button type="button" id="hero-beyond-btn" class="hero-beyond-btn">
-                                    <i class="fas fa-play hero-beyond-play" aria-hidden="true"></i>
-                                    <span>Beyond the Portfolio</span>
-                                </button>
-                            </div>
-                            <div class="hero-cta-stack">
-                                <a href="assets/documents/resume.pdf?v=2" class="resume-button" download="Dwipayan_Debnath_Resume.pdf">
-                                    <i class="fas fa-download button-icon"></i>
-                                    Download Resume
-                                </a>
-                                <button type="button" id="preview-resume-btn" class="hero-preview-resume-btn">
-                                    <i class="fas fa-eye" aria-hidden="true"></i>
-                                    <span>Preview Resume</span>
-                                </button>
-                            </div>
+                            <a href="#contact" class="cta-button">Get in Touch</a>
+                            <a href="assets/documents/resume.pdf?v=2" class="resume-button" download="Dwipayan_Debnath_Resume.pdf">
+                                <i class="fas fa-download button-icon" aria-hidden="true"></i>
+                                <span>Download Resume</span>
+                            </a>
+                            <a href="passport.html" target="_blank" rel="noopener noreferrer"
+                                class="surprise-btn hero-surprise-btn">
+                                <i class="fas fa-passport surprise-btn-icon" aria-hidden="true"></i>
+                                <span>Digital Passport</span>
+                                <i class="fas fa-external-link-alt surprise-btn-ext" aria-hidden="true"></i>
+                            </a>
+                            <button type="button" id="preview-resume-btn" class="hero-preview-resume-btn">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                                <span>Preview Resume</span>
+                            </button>
+                            <button type="button" id="hero-beyond-btn" class="hero-beyond-btn hero-beyond-full">
+                                <i class="fas fa-play hero-beyond-play" aria-hidden="true"></i>
+                                <span>Beyond the Portfolio</span>
+                                <span class="hero-beyond-tag">Interactive Story</span>
+                            </button>
                         </div>
                     </div>
                     <div class="hero-image">
@@ -995,96 +991,81 @@
     </button>
 
     <!-- Scripts -->
-    <script src="js/theme.js?v=4"></script>
-    <script src="js/particles.js?v=4"></script>
-    <script src="js/script.js?v=7"></script>
-    <script src="js/beyond-launcher.js?v=2"></script>
+    <script src="js/theme.js?v=5"></script>
+    <script src="js/particles.js?v=5"></script>
+    <script src="js/script.js?v=8"></script>
+    <script src="js/beyond-launcher.js?v=3"></script>
 
-    <!-- Add before closing body tag -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- Loader & Scroll Progress -->
     <script>
-        // Initialize particles.js
-        particlesJS.load('particles-js', 'particles.json', function () {
-            console.log('particles.js loaded');
-        });
-
-        // Enhanced Loading Animation
         document.addEventListener('DOMContentLoaded', function () {
             const progressBar = document.querySelector('.progress-bar');
             const progressText = document.querySelector('.progress-text');
             const loaderWrapper = document.querySelector('.loader-wrapper');
 
             if (progressBar && progressText && loaderWrapper) {
-                let progress = 0;
-                const targetProgress = 100;
-                const increment = 2; // Smaller increments for smoother animation
+                let progress = 25;
+                progressBar.style.width = progress + '%';
+                progressText.textContent = progress + '%';
                 const interval = setInterval(() => {
-                    // Smooth progress increment
-                    progress += increment;
-
-                    // Ensure we don't exceed 100%
-                    if (progress >= targetProgress) {
-                        progress = targetProgress;
+                    progress = Math.min(100, progress + 15);
+                    progressBar.style.width = progress + '%';
+                    progressText.textContent = progress + '%';
+                    if (progress >= 100) {
                         clearInterval(interval);
-
-                        // Hide loader after completion
                         setTimeout(() => {
                             loaderWrapper.style.opacity = '0';
-                            loaderWrapper.style.transform = 'scale(0.95)';
+                            loaderWrapper.style.transform = 'scale(0.96)';
                             setTimeout(() => {
                                 loaderWrapper.style.display = 'none';
                                 document.body.classList.remove('loading');
-                            }, 300);
-                        }, 200);
+                            }, 260);
+                        }, 120);
                     }
-
-                    // Update progress bar and text
-                    progressBar.style.width = progress + '%';
-                    progressText.textContent = Math.round(progress) + '%';
-
-                    // Add smooth easing effect
-                    progressBar.style.transition = 'width 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-                }, 50); // Faster updates for smoother animation
-            } else {
-                // Fallback: hide loader if elements not found
-                if (loaderWrapper) {
-                    loaderWrapper.style.display = 'none';
-                }
+                }, 40);
+            } else if (loaderWrapper) {
+                loaderWrapper.style.display = 'none';
             }
+
+            // Initialize smooth role rotation without erasing name
+            if (typeof Typed !== 'undefined' && document.querySelector('.typed-role')) {
+                document.querySelector('.typed-role').textContent = '';
+                new Typed('.typed-role', {
+                    strings: ['Web Developer', 'Full-Stack Developer', 'Java &amp; MERN Builder', 'AI &amp; ML Enthusiast'],
+                    typeSpeed: 65,
+                    backSpeed: 38,
+                    backDelay: 2200,
+                    startDelay: 400,
+                    loop: true,
+                    showCursor: true,
+                    cursorChar: '|'
+                });
+            }
+
+            // Mark loaded images cleanly
+            document.querySelectorAll('img').forEach(img => {
+                if (img.complete) {
+                    img.classList.add('loaded');
+                } else {
+                    img.addEventListener('load', function () {
+                        this.classList.add('loaded');
+                    });
+                    img.addEventListener('error', function () {
+                        this.classList.add('loaded');
+                    });
+                }
+            });
         });
-    </script>
-    <script>
-        function scrollToSection(sectionId) {
-            event.preventDefault();
-            const section = document.getElementById(sectionId);
-            const navHeight = document.querySelector('.navbar').offsetHeight;
-            const targetPosition = section.offsetTop - navHeight;
 
-            window.scrollTo({
-                top: targetPosition,
-                behavior: 'smooth'
-            });
-
-            // Update active link
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${sectionId}`) {
-                    link.classList.add('active');
-                }
-            });
-
-            // Close mobile menu if open
-            const navLinks = document.querySelector('.nav-links');
-            if (navLinks.classList.contains('active')) {
-                document.querySelector('.hamburger').classList.toggle('active');
-                navLinks.classList.toggle('active');
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.querySelector('.scroll-progress-bar');
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            if (scrollProgress && totalScroll > 0) {
+                const progress = Math.min(100, Math.max(0, (window.pageYOffset / totalScroll) * 100));
+                scrollProgress.style.width = progress + '%';
             }
-        }
+        }, { passive: true });
     </script>
-
-    <!-- Add reCAPTCHA script before closing body tag -->
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <!-- Google Analytics (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -1093,50 +1074,6 @@
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
         gtag('config', 'G-XXXXXXXXXX');
-    </script>
-
-    <!-- Add this script before the closing body tag -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Initialize Typed.js
-            var typed = new Typed('.typed-text', {
-                strings: ['Dwipayan Debnath'],
-                typeSpeed: 100,
-                backSpeed: 50,
-                backDelay: 3000,
-                startDelay: 500,
-                loop: true,
-                showCursor: true,
-                cursorChar: '|',
-                autoInsertCss: true
-            });
-        });
-    </script>
-
-    <!-- Add before closing body tag -->
-    <script>
-        // Image loading animations
-        document.addEventListener('DOMContentLoaded', function () {
-            const images = document.querySelectorAll('img');
-            images.forEach(img => {
-                if (img.complete) {
-                    img.classList.add('loaded');
-                } else {
-                    img.addEventListener('load', function () {
-                        this.classList.add('loaded');
-                    });
-                }
-            });
-        });
-    </script>
-
-    <script>
-        window.addEventListener('scroll', () => {
-            const scrollProgress = document.querySelector('.scroll-progress-bar');
-            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = (window.pageYOffset / totalScroll) * 100;
-            scrollProgress.style.width = progress + '%';
-        });
     </script>
 </body>
 
