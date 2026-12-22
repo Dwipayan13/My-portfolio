@@ -4,10 +4,10 @@ if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined
     particlesJS('particles-js', {
         particles: {
             number: {
-                value: 46,
+                value: 72,
                 density: {
                     enable: true,
-                    value_area: 900
+                    value_area: 850
                 }
             },
             color: {
@@ -17,7 +17,7 @@ if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined
                 type: 'circle'
             },
             opacity: {
-                value: 0.45,
+                value: 0.55,
                 random: false
             },
             size: {
@@ -28,12 +28,12 @@ if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined
                 enable: true,
                 distance: 150,
                 color: initColor,
-                opacity: 0.22,
-                width: 1
+                opacity: 0.34,
+                width: 1.1
             },
             move: {
                 enable: true,
-                speed: 1.6,
+                speed: 2.2,
                 direction: 'none',
                 random: false,
                 straight: false,
@@ -42,23 +42,27 @@ if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined
             }
         },
         interactivity: {
-            detect_on: 'canvas',
+            detect_on: 'window',
             events: {
                 onhover: {
                     enable: true,
                     mode: 'grab'
                 },
                 onclick: {
-                    enable: false
+                    enable: true,
+                    mode: 'push'
                 },
                 resize: true
             },
             modes: {
                 grab: {
-                    distance: 140,
+                    distance: 160,
                     line_linked: {
-                        opacity: 0.45
+                        opacity: 0.65
                     }
+                },
+                push: {
+                    particles_nb: 3
                 }
             }
         },

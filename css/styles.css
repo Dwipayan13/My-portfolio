@@ -4805,26 +4805,37 @@ img {
     border-radius: 8px;
 }
 
-/* Unified Section Atmospheres (Calm, High-Trust Depth) */
+/* Unified Section Atmospheres (Transparent over Animated Constellation Canvas) */
+#particles-js {
+    z-index: 0;
+}
+
+main {
+    position: relative;
+    z-index: 1;
+}
+
 .hero {
     background:
-        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.09), transparent 46%),
-        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.08), transparent 46%);
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.12), transparent 48%),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.1), transparent 48%);
 }
 
 [data-theme="dark"] .hero {
     background:
-        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.16), transparent 48%),
-        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.12), transparent 48%),
-        #070b14;
+        radial-gradient(circle at 15% 20%, rgba(79, 70, 229, 0.2), transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(14, 165, 233, 0.14), transparent 50%),
+        transparent;
 }
 
-.hero::after,
-.hero::before,
+.hero::before {
+    animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
 .about::before,
 .projects::before,
 .contact::before {
-    animation: none;
+    animation: sectionGlow 12s ease-in-out infinite alternate;
 }
 
 .about,
@@ -4834,18 +4845,23 @@ img {
 .contact {
     min-height: auto;
     padding: 92px 0;
-    background: var(--background);
+    background: rgba(248, 250, 252, 0.36);
+}
+
+.education,
+.projects {
+    background: rgba(241, 245, 249, 0.45);
 }
 
 [data-theme="dark"] .about,
 [data-theme="dark"] #certificates,
 [data-theme="dark"] .contact {
-    background: #070b14;
+    background: rgba(7, 11, 20, 0.38);
 }
 
 [data-theme="dark"] .education,
 [data-theme="dark"] .projects {
-    background: #0b1120;
+    background: rgba(11, 17, 32, 0.48);
 }
 
 /* Cohesive Surface Cards (Light + Dark Obsidian) */
