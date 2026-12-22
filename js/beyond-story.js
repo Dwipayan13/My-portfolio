@@ -194,80 +194,51 @@
     // =========================================================================
     class CinemaAudio {
         constructor() {
-            this.ctx = null;
-            this.masterGain = null;
-            this.padOscs = [];
-            this.arpTimer = null;
+            this.audioEl = null;
+            this.musicUrl = 'assets/audio/beyond-theme.mp3';
+            this.musicMissing = false;
             this.musicEnabled = false;
             this.narrationEnabled = false;
             this.muted = true; // Disabled/muted by default per specification
-            this.volume = 0.55;
+            this.volume = 0.45;
             this.rate = 1;
-        }
+            this.cachedVoices = [];
 
-        ensureContext() {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return false;
-            if (!this.ctx) {
-                this.ctx = new Ctx();
-                this.masterGain = this.ctx.createGain();
-                this.masterGain.gain.value = 0;
-                this.masterGain.connect(this.ctx.destination);
+            if ('speechSynthesis' in window) {
+                this.cachedVoices = window.speechSynthesis.getVoices();
+                this.onVoicesChanged = () => {
+                    this.cachedVoices = window.speechSynthesis.getVoices();
+                };
+                window.speechSynthesis.addEventListener?.('voiceschanged', this.onVoicesChanged);
             }
-            if (this.ctx.state === 'suspended') {
-                this.ctx.resume().catch(() => {});
-            }
-            return true;
         }
 
         startAmbientMusic() {
-            if (!this.ensureContext() || this.padOscs.length) return;
-            const filter = this.ctx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.value = 620;
-            filter.connect(this.masterGain);
-
-            // Soft inspirational pad chord frequencies (C3, G3, B3, D4)
-            const freqs = [130.81, 196.0, 246.94, 293.66];
-            freqs.forEach((freq, i) => {
-                const osc = this.ctx.createOscillator();
-                const g = this.ctx.createGain();
-                osc.type = i % 2 === 0 ? 'sine' : 'triangle';
-                osc.frequency.value = freq;
-                g.gain.value = 0.045;
-                osc.connect(g);
-                g.connect(filter);
-                osc.start();
-                this.padOscs.push({ osc, g });
-            });
-
-            // Subtle futuristic shimmer notes
-            const notes = [261.63, 329.63, 392.0, 493.88, 587.33];
-            let step = 0;
-            this.arpTimer = setInterval(() => {
-                if (!this.musicEnabled || this.muted || !this.ctx) return;
-                const now = this.ctx.currentTime;
-                const o = this.ctx.createOscillator();
-                const g = this.ctx.createGain();
-                o.type = 'sine';
-                o.frequency.value = notes[step % notes.length];
-                g.gain.setValueAtTime(0.0001, now);
-                g.gain.exponentialRampToValueAtTime(0.025, now + 0.15);
-                g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-                o.connect(g);
-                g.connect(this.masterGain);
-                o.start(now);
-                o.stop(now + 1.45);
-                step++;
-            }, 1800);
-
+            if (this.musicMissing) return;
+            if (!this.audioEl) {
+                this.audioEl = new Audio(this.musicUrl);
+                this.audioEl.loop = true;
+                this.audioEl.preload = 'auto';
+                this.audioEl.addEventListener('error', () => {
+                    this.musicMissing = true;
+                    this.musicEnabled = false;
+                });
+            }
             this.syncGain();
+            if (this.musicEnabled && !this.muted) {
+                this.audioEl.play().catch(() => {});
+            }
         }
 
         syncGain() {
-            if (!this.masterGain || !this.ctx) return;
-            const target = this.musicEnabled && !this.muted ? this.volume * 0.45 : 0;
-            this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.18);
+            if (!this.audioEl) return;
+            this.audioEl.muted = this.muted || !this.musicEnabled;
+            this.audioEl.volume = Math.max(0, Math.min(1, this.volume * 0.55));
+            if (this.musicEnabled && !this.muted && !this.musicMissing) {
+                this.audioEl.play().catch(() => {});
+            } else {
+                this.audioEl.pause();
+            }
         }
 
         setMusicEnabled(enabled) {
@@ -306,19 +277,39 @@
             this.rate = rate;
         }
 
+        pickLightHappyVoice() {
+            const voices = (this.cachedVoices && this.cachedVoices.length)
+                ? this.cachedVoices
+                : (window.speechSynthesis.getVoices() || []);
+            const enVoices = voices.filter((v) => /^en/i.test(v.lang));
+            if (!enVoices.length) return null;
+
+            // Prefer realistic, warm, upbeat neural/online voices first (avoid heavy monotone voices)
+            const priorityPatterns = [
+                /aria.*online|jenny.*online|ava.*multilingual|emma.*online|sonia.*online|libby.*online/i,
+                /microsoft (aria|jenny|ava|emma|clara|sonia|natasha)/i,
+                /google us english|google uk english female/i,
+                /natural/i,
+                /samantha|karen|victoria|zira|hazel/i
+            ];
+            for (const pat of priorityPatterns) {
+                const match = enVoices.find((v) => pat.test(v.name));
+                if (match) return match;
+            }
+            return enVoices.find((v) => !/david|mark/i.test(v.name)) || enVoices[0];
+        }
+
         speak(text) {
             if (!this.narrationEnabled || this.muted || !('speechSynthesis' in window) || !text) return;
             try {
                 window.speechSynthesis.cancel();
                 const utt = new SpeechSynthesisUtterance(text);
                 utt.lang = 'en-US';
-                utt.rate = this.rate;
-                utt.pitch = 0.96;
-                utt.volume = this.volume;
-                const voices = window.speechSynthesis.getVoices();
-                const preferred = voices.find((v) => /en/i.test(v.lang) && /natural|google|david|aria|mark/i.test(v.name)) ||
-                    voices.find((v) => /en/i.test(v.lang));
-                if (preferred) utt.voice = preferred;
+                utt.rate = Math.min(1.75, this.rate * 1.03);
+                utt.pitch = 1.08; // Lighter, brighter, friendlier tone
+                utt.volume = Math.min(1, this.volume + 0.15);
+                const chosen = this.pickLightHappyVoice();
+                if (chosen) utt.voice = chosen;
                 window.speechSynthesis.speak(utt);
             } catch (_) {
                 // Ignore speech synthesis errors
@@ -345,14 +336,13 @@
 
         destroy() {
             this.stopSpeech();
-            if (this.arpTimer) clearInterval(this.arpTimer);
-            this.padOscs.forEach(({ osc }) => {
-                try { osc.stop(); } catch (_) {}
-            });
-            this.padOscs = [];
-            if (this.ctx) {
-                this.ctx.close().catch(() => {});
-                this.ctx = null;
+            if (this.onVoicesChanged && 'speechSynthesis' in window) {
+                window.speechSynthesis.removeEventListener?.('voiceschanged', this.onVoicesChanged);
+            }
+            if (this.audioEl) {
+                this.audioEl.pause();
+                this.audioEl.src = '';
+                this.audioEl = null;
             }
         }
     }
