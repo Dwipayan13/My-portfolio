@@ -1,0 +1,1439 @@
+/* ==========================================================================
+   BEYOND THE PORTFOLIO — Fullscreen Cinematic Documentary Design System
+   Colors: #05070D, #0B1120, #3478F6, #00D9FF, #8B5CF6, #FFFFFF, #C5D1E5
+   ========================================================================== */
+
+.btp-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #05070d;
+    color: #ffffff;
+    overflow: hidden;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    user-select: none;
+}
+
+.btp-shell * {
+    box-sizing: border-box;
+}
+
+/* WebGL / Canvas 2D Backdrop */
+#btp-bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Volumetric Ambient Light Rays + Vignette + Subtle Film Grain */
+.btp-volumetric-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(52, 120, 246, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 76%, rgba(139, 92, 246, 0.16), transparent 48%),
+        radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(5, 7, 13, 0.78) 100%);
+}
+
+.btp-film-grain {
+    position: absolute;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: repeating-radial-gradient(circle at 17% 32%, rgba(255, 255, 255, 0.35) 0, rgba(255, 255, 255, 0.35) 1px, transparent 1px, transparent 4px);
+    animation: btpGrain 0.45s steps(2) infinite;
+}
+
+@keyframes btpGrain {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-1.5%, 1%); }
+    100% { transform: translate(1%, -1.5%); }
+}
+
+/* ==========================================================================
+   Opening Cinematic Entry Sequence (3.8s + Skip Intro)
+   ========================================================================== */
+.btp-intro {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background: radial-gradient(circle at 50% 50%, #0b1120 0%, #05070d 72%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    opacity: 1;
+    transition: opacity 0.7s ease;
+}
+
+.btp-intro.is-done {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btp-intro-sweep {
+    position: absolute;
+    top: 50%;
+    left: -30%;
+    width: 160%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00d9ff, #ffffff, #8b5cf6, transparent);
+    box-shadow: 0 0 36px #00d9ff, 0 0 70px #3478f6;
+    transform: translateY(-50%) scaleX(0);
+    opacity: 0;
+    animation: btpLightSweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@keyframes btpLightSweep {
+    0% { transform: translateY(-50%) translateX(-45%) scaleX(0.2); opacity: 0; }
+    35% { opacity: 1; transform: translateY(-50%) translateX(0) scaleX(1); }
+    100% { opacity: 0; transform: translateY(-50%) translateX(45%) scaleX(0.4); }
+}
+
+.btp-intro-phase1 {
+    font-size: clamp(1rem, 2.5vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: #00d9ff;
+    opacity: 0;
+    transform: scale(0.94);
+    animation: btpIntroPhase1 1.6s ease 0.55s forwards;
+}
+
+@keyframes btpIntroPhase1 {
+    0% { opacity: 0; transform: scale(0.94); letter-spacing: 0.55em; }
+    35% { opacity: 1; transform: scale(1); letter-spacing: 0.38em; }
+    80% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.06); }
+}
+
+.btp-intro-phase2 {
+    position: absolute;
+    padding: 0 1.5rem;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    animation: btpIntroPhase2 2s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
+}
+
+@keyframes btpIntroPhase2 {
+    0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+    45% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 1; transform: translateY(0) scale(1.02); }
+}
+
+.btp-intro-kicker {
+    font-size: 0.85rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #c5d1e5;
+    margin-bottom: 0.65rem;
+}
+
+.btp-intro-name {
+    font-size: clamp(2rem, 5.8vw, 4.2rem);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ffffff 15%, #00d9ff 58%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(0, 217, 255, 0.25);
+}
+
+.btp-intro-tagline {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(197, 209, 229, 0.82);
+}
+
+.btp-skip-intro-btn {
+    position: absolute;
+    right: 1.75rem;
+    bottom: 1.75rem;
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(11, 17, 32, 0.78);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: all 0.22s ease;
+}
+
+.btp-skip-intro-btn:hover {
+    border-color: #00d9ff;
+    color: #00d9ff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Top HUD Header (Auto-hides with controls)
+   ========================================================================== */
+.btp-top-hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.65rem;
+    background: linear-gradient(180deg, rgba(5, 7, 13, 0.88) 0%, transparent 100%);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.btp-shell.hud-hidden .btp-top-hud {
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+}
+
+.btp-chapter-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.btp-ch-num {
+    padding: 0.3rem 0.72rem;
+    border-radius: 8px;
+    background: rgba(0, 217, 255, 0.14);
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    color: #00d9ff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.btp-ch-titles small {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #c5d1e5;
+}
+
+.btp-ch-titles strong {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.btp-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.btp-mode-switch {
+    display: inline-flex;
+    padding: 0.22rem;
+    border-radius: 999px;
+    background: rgba(11, 17, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btp-mode-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.38rem 0.85rem;
+    background: transparent;
+    color: #c5d1e5;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btp-mode-btn.is-active {
+    background: linear-gradient(135deg, #3478f6, #8b5cf6);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(52, 120, 246, 0.45);
+}
+
+.btp-exit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.46rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(11, 17, 32, 0.78);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btp-exit-btn:hover {
+    border-color: #f87171;
+    color: #fecaca;
+    background: rgba(185, 28, 28, 0.28);
+}
+
+/* ==========================================================================
+   Main Chapter Stage (Center Viewport)
+   ========================================================================== */
+.btp-stage {
+    position: absolute;
+    inset: 64px 0 104px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    perspective: 1400px;
+}
+
+.btp-stage::-webkit-scrollbar {
+    width: 5px;
+}
+
+.btp-stage::-webkit-scrollbar-thumb {
+    background: rgba(0, 217, 255, 0.25);
+    border-radius: 5px;
+}
+
+.btp-scene {
+    width: 100%;
+    max-width: 1120px;
+    margin: auto;
+    position: relative;
+    transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btp-scene.is-transitioning {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+}
+
+/* Shared Glass Panel */
+.btp-glass {
+    background: rgba(11, 17, 32, 0.72);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(197, 209, 229, 0.16);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.btp-scene-heading {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.btp-scene-heading small {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #00d9ff;
+    margin-bottom: 0.3rem;
+}
+
+.btp-scene-heading h2 {
+    font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #ffffff 20%, #c5d1e5 65%, #00d9ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ---------- Chapter 01: THE DEVELOPER ---------- */
+.btp-ch1-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2rem;
+}
+
+.btp-holo-frame {
+    position: relative;
+    width: 240px;
+    height: 290px;
+    margin: 0 auto;
+    border-radius: 22px;
+    padding: 8px;
+    background: linear-gradient(135deg, rgba(0, 217, 255, 0.45), rgba(139, 92, 246, 0.45));
+    box-shadow: 0 0 42px rgba(0, 217, 255, 0.28);
+    animation: btpCameraZoom 9s ease-in-out infinite alternate;
+}
+
+@keyframes btpCameraZoom {
+    0% { transform: scale(1) rotateY(-4deg); }
+    100% { transform: scale(1.04) rotateY(4deg); }
+}
+
+.btp-holo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    opacity: 1 !important;
+}
+
+.btp-holo-scanline {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00d9ff, transparent);
+    box-shadow: 0 0 18px #00d9ff;
+    animation: btpScanVertical 3s linear infinite;
+}
+
+@keyframes btpScanVertical {
+    0% { top: 10%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { top: 90%; opacity: 0; }
+}
+
+.btp-ch1-initials {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.35em;
+    color: #00d9ff;
+    margin-bottom: 0.5rem;
+}
+
+.btp-ch1-name {
+    font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(120deg, #ffffff, #00d9ff, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btp-ch1-titles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+}
+
+.btp-title-chip {
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    background: rgba(52, 120, 246, 0.14);
+    color: #e0f2fe;
+    font-size: 0.84rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: btpRevealUp 0.5s ease forwards;
+}
+
+@keyframes btpRevealUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btp-narration-quote {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #c5d1e5;
+    border-left: 3px solid #00d9ff;
+    padding-left: 1rem;
+}
+
+/* ---------- Chapter 02: THE BEGINNING (3D Desk + Code to App) ---------- */
+.btp-ch2-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 1.75rem;
+    align-items: center;
+}
+
+.btp-3d-desk {
+    position: relative;
+    padding: 1.25rem;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #0b1120, #05070d);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(52, 120, 246, 0.2);
+    transform: rotateX(6deg) rotateY(-6deg);
+    animation: btpDeskOrbit 8s ease-in-out infinite alternate;
+}
+
+@keyframes btpDeskOrbit {
+    0% { transform: rotateX(5deg) rotateY(-6deg); }
+    100% { transform: rotateX(2deg) rotateY(4deg); }
+}
+
+.btp-laptop-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.74rem;
+    color: #c5d1e5;
+}
+
+.btp-code-screen {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #a5f3fc;
+    min-height: 170px;
+    white-space: pre-wrap;
+}
+
+.btp-app-morph {
+    margin-top: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(52, 120, 246, 0.2), rgba(139, 92, 246, 0.22));
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+}
+
+.btp-symbol-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+}
+
+.btp-symbol-pill {
+    padding: 0.38rem 0.78rem;
+    border-radius: 8px;
+    background: rgba(139, 92, 246, 0.18);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    font-family: 'Consolas', monospace;
+    font-size: 0.82rem;
+    color: #ddd6fe;
+}
+
+/* ---------- Chapter 03: THE FOUNDATION (Timeline) ---------- */
+.btp-timeline-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    padding-top: 1.5rem;
+}
+
+.btp-timeline-track::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    left: 6%;
+    right: 6%;
+    height: 3px;
+    background: linear-gradient(90deg, #3478f6, #00d9ff, #8b5cf6);
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.65);
+}
+
+.btp-edu-node {
+    position: relative;
+    padding: 1.5rem 1.25rem 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.btp-edu-dot {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #05070d;
+    border: 2.5px solid #00d9ff;
+    color: #00d9ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.65);
+}
+
+.btp-edu-year {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #00d9ff;
+    margin-bottom: 0.35rem;
+}
+
+.btp-edu-node h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+}
+
+.btp-edu-inst {
+    font-size: 0.85rem;
+    color: #c5d1e5;
+    margin-bottom: 0.55rem;
+}
+
+.btp-edu-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.btp-edu-chips span {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(52, 120, 246, 0.2);
+    border: 1px solid rgba(52, 120, 246, 0.4);
+    color: #bfdbfe;
+}
+
+.btp-mini-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.btp-mini-btn {
+    padding: 0.28rem 0.58rem;
+    border-radius: 7px;
+    border: 1px solid rgba(0, 217, 255, 0.4);
+    background: rgba(0, 217, 255, 0.1);
+    color: #e0f2fe;
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: all 0.2s ease;
+}
+
+.btp-mini-btn:hover {
+    background: #00d9ff;
+    color: #05070d;
+}
+
+/* ---------- Chapter 04: THE TECHNOLOGY ARSENAL ---------- */
+.btp-tech-layout {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.btp-tech-universe {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+}
+
+.btp-tech-cat {
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    background: rgba(11, 17, 32, 0.78);
+    border: 1px solid rgba(197, 209, 229, 0.16);
+}
+
+.btp-tech-cat h4 {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00d9ff;
+    margin-bottom: 0.6rem;
+}
+
+.btp-tech-nodes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+}
+
+.btp-tech-node {
+    padding: 0.34rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btp-tech-node:hover,
+.btp-tech-node.is-selected {
+    background: linear-gradient(135deg, #3478f6, #8b5cf6);
+    border-color: #00d9ff;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+.btp-tech-inspector {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.btp-tech-inspector h3 {
+    font-size: 1.35rem;
+    color: #00d9ff;
+}
+
+.btp-tech-used-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.btp-tech-used-list li {
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(52, 120, 246, 0.14);
+    border: 1px solid rgba(52, 120, 246, 0.3);
+    font-size: 0.86rem;
+}
+
+/* ---------- Chapter 05: WHAT I HAVE BUILT ---------- */
+.btp-proj-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.15rem;
+}
+
+.btp-proj-tab {
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(11, 17, 32, 0.8);
+    color: #c5d1e5;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btp-proj-tab.is-active {
+    background: linear-gradient(135deg, #3478f6, #8b5cf6);
+    border-color: #00d9ff;
+    color: #ffffff;
+}
+
+.btp-proj-showcase {
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 1.5rem;
+    padding: 1.4rem;
+    align-items: center;
+}
+
+.btp-proj-visual {
+    position: relative;
+    border-radius: 16px;
+    padding: 1.2rem;
+    background: radial-gradient(circle at 25% 20%, rgba(0, 217, 255, 0.15), rgba(5, 7, 13, 0.92));
+    border: 1px solid rgba(0, 217, 255, 0.28);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.btp-leaf-scanner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 0;
+}
+
+.btp-leaf-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px dashed #10b981;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    color: #34d399;
+    box-shadow: 0 0 28px rgba(16, 185, 129, 0.35);
+    position: relative;
+}
+
+.btp-arch-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+}
+
+.btp-arch-step {
+    padding: 0.28rem 0.52rem;
+    border-radius: 7px;
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #a7f3d0;
+}
+
+.btp-proj-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+}
+
+.btp-proj-metric {
+    padding: 0.45rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.btp-proj-metric strong {
+    display: block;
+    font-size: 0.95rem;
+    color: #00d9ff;
+}
+
+.btp-proj-metric span {
+    font-size: 0.64rem;
+    color: #c5d1e5;
+}
+
+.btp-proj-info h3 {
+    font-size: 1.45rem;
+    margin: 0.4rem 0 0.6rem;
+}
+
+.btp-proj-info p {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: #c5d1e5;
+    margin-bottom: 0.65rem;
+}
+
+.btp-proj-list {
+    margin: 0 0 0.85rem;
+    padding-left: 1.15rem;
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.btp-proj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.75rem;
+}
+
+.btp-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.56rem 1.05rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3478f6, #8b5cf6);
+    color: #ffffff;
+    text-decoration: none;
+    border: none;
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btp-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(52, 120, 246, 0.42);
+}
+
+.btp-action-btn.outline {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 217, 255, 0.45);
+    color: #00d9ff;
+}
+
+/* ---------- Chapter 06: CERTIFICATIONS (3D Exhibition Room) ---------- */
+.btp-cert-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.btp-cert-frame {
+    padding: 1.15rem;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(11, 17, 32, 0.86), rgba(5, 7, 13, 0.92));
+    border: 1px solid rgba(0, 217, 255, 0.28);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.65rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btp-cert-frame:hover {
+    transform: translateY(-6px) rotateX(4deg);
+    box-shadow: 0 18px 40px rgba(0, 217, 255, 0.22);
+}
+
+.btp-cert-frame h4 {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.btp-cert-meta {
+    font-size: 0.8rem;
+    color: #c5d1e5;
+}
+
+/* ---------- Chapter 07: DEVELOPMENT PROCESS (7-Stage Pipeline) ---------- */
+.btp-pipeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+}
+
+.btp-pipe-node {
+    padding: 1rem 0.85rem;
+    border-radius: 14px;
+    background: rgba(11, 17, 32, 0.82);
+    border: 1px solid rgba(52, 120, 246, 0.3);
+    position: relative;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.btp-pipe-node.is-lit {
+    border-color: #00d9ff;
+    box-shadow: 0 0 24px rgba(0, 217, 255, 0.28);
+    transform: translateY(-4px);
+}
+
+.btp-pipe-step {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #00d9ff;
+    letter-spacing: 0.14em;
+}
+
+.btp-pipe-node h4 {
+    font-size: 0.9rem;
+    margin: 0.28rem 0;
+}
+
+.btp-pipe-node p {
+    font-size: 0.76rem;
+    color: #c5d1e5;
+    line-height: 1.4;
+}
+
+/* ---------- Chapter 08: GITHUB JOURNEY ---------- */
+.btp-gh-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr;
+    gap: 1.35rem;
+}
+
+.btp-gh-profile {
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.btp-gh-repos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.btp-repo-card {
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    background: rgba(11, 17, 32, 0.78);
+    border: 1px solid rgba(197, 209, 229, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.btp-repo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btp-repo-head a {
+    color: #00d9ff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+/* ---------- Chapter 09: THE FUTURE ---------- */
+.btp-horizon-stage {
+    position: relative;
+    padding: 2.2rem 1.75rem;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 100%, rgba(0, 217, 255, 0.25), rgba(139, 92, 246, 0.18) 45%, rgba(11, 17, 32, 0.85) 85%);
+}
+
+.btp-focus-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    margin-top: 1.4rem;
+}
+
+.btp-focus-pill {
+    padding: 0.58rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 217, 255, 0.42);
+    background: rgba(5, 7, 13, 0.65);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+/* ---------- Chapter 10: FINALE ---------- */
+.btp-finale-box {
+    text-align: center;
+    padding: 2.4rem 1.75rem;
+}
+
+.btp-finale-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px solid #00d9ff;
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    color: #00d9ff;
+    box-shadow: 0 0 36px rgba(0, 217, 255, 0.45);
+    margin-bottom: 1rem;
+}
+
+.btp-finale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.6rem;
+}
+
+/* ==========================================================================
+   Subtitles Overlay
+   ========================================================================== */
+.btp-subtitles {
+    position: absolute;
+    left: 50%;
+    bottom: 108px;
+    transform: translateX(-50%);
+    z-index: 22;
+    max-width: min(760px, 90vw);
+    padding: 0.58rem 1.15rem;
+    border-radius: 10px;
+    background: rgba(5, 7, 13, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.25s ease, bottom 0.35s ease;
+}
+
+.btp-shell.hud-hidden .btp-subtitles {
+    bottom: 28px;
+}
+
+.btp-subtitles[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   Bottom Video Player Controls HUD
+   ========================================================================== */
+.btp-player-hud {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    padding: 0.75rem 1.5rem 1rem;
+    background: linear-gradient(0deg, rgba(5, 7, 13, 0.95) 35%, transparent 100%);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.btp-shell.hud-hidden .btp-player-hud {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+}
+
+.btp-progress-wrap {
+    max-width: 1120px;
+    margin: 0 auto 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.btp-progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.btp-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #3478f6, #00d9ff, #8b5cf6);
+    transition: width 0.25s linear;
+}
+
+.btp-time-label {
+    font-size: 0.75rem;
+    font-family: 'Consolas', monospace;
+    color: #c5d1e5;
+    min-width: 88px;
+    text-align: right;
+}
+
+.btp-controls-bar {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.btp-ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    flex-wrap: wrap;
+}
+
+.btp-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 36px;
+    padding: 0 0.72rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(11, 17, 32, 0.85);
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btp-ctrl-btn:hover,
+.btp-ctrl-btn.is-active {
+    border-color: #00d9ff;
+    color: #00d9ff;
+    background: rgba(0, 217, 255, 0.12);
+}
+
+.btp-ctrl-btn.primary {
+    background: linear-gradient(135deg, #3478f6, #8b5cf6);
+    border-color: transparent;
+    color: #ffffff;
+    min-width: 42px;
+}
+
+.btp-vol-slider {
+    width: 72px;
+    accent-color: #00d9ff;
+    cursor: pointer;
+}
+
+.btp-speed-select {
+    height: 36px;
+    padding: 0 0.5rem;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(11, 17, 32, 0.9);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Chapter Selection Drawer */
+.btp-chapter-drawer {
+    position: absolute;
+    left: 50%;
+    bottom: 92px;
+    transform: translateX(-50%);
+    z-index: 30;
+    width: min(860px, 94vw);
+    max-height: 62vh;
+    overflow-y: auto;
+    padding: 1.15rem;
+    border-radius: 18px;
+    background: rgba(5, 7, 13, 0.95);
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px);
+}
+
+.btp-chapter-drawer[hidden] {
+    display: none;
+}
+
+.btp-chapter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.65rem;
+}
+
+.btp-chapter-pick {
+    padding: 0.72rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(11, 17, 32, 0.82);
+    color: #ffffff;
+    text-align: left;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btp-chapter-pick:hover,
+.btp-chapter-pick.is-current {
+    border-color: #00d9ff;
+    background: rgba(52, 120, 246, 0.22);
+}
+
+.btp-chapter-pick span {
+    display: block;
+    font-size: 0.68rem;
+    color: #00d9ff;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.btp-chapter-pick strong {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 0.18rem;
+}
+
+/* In-Story Lightbox (for Certificates & Results) */
+.btp-lightbox {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(2, 4, 10, 0.88);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+}
+
+.btp-lightbox[hidden] {
+    display: none;
+}
+
+.btp-lightbox-box {
+    width: min(860px, 94vw);
+    max-height: 88vh;
+    background: #0b1120;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.btp-lightbox-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.btp-lightbox-body {
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+.btp-lightbox-body img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 8px;
+    opacity: 1 !important;
+}
+
+.btp-lightbox-body iframe {
+    width: 100%;
+    height: 70vh;
+    border: none;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+/* ==========================================================================
+   Mobile Responsive Layout
+   ========================================================================== */
+@media (max-width: 900px) {
+    .btp-ch1-grid,
+    .btp-ch2-grid,
+    .btp-tech-layout,
+    .btp-proj-showcase,
+    .btp-gh-layout,
+    .btp-timeline-track {
+        grid-template-columns: 1fr;
+    }
+
+    .btp-timeline-track::before {
+        display: none;
+    }
+
+    .btp-edu-dot {
+        position: static;
+        transform: none;
+        margin-bottom: 0.5rem;
+    }
+
+    .btp-edu-node {
+        margin-top: 0;
+    }
+
+    .btp-tech-universe {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .btp-top-hud {
+        padding: 0.75rem 1rem;
+    }
+
+    .btp-ch-titles strong {
+        font-size: 0.84rem;
+    }
+
+    .btp-stage {
+        inset: 60px 0 124px;
+        padding: 0.75rem 1rem;
+    }
+
+    .btp-holo-frame {
+        width: 170px;
+        height: 205px;
+    }
+
+    .btp-subtitles {
+        bottom: 132px;
+        font-size: 0.84rem;
+    }
+
+    .btp-ctrl-btn .btp-btn-lbl {
+        display: none;
+    }
+
+    .btp-vol-slider {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btp-holo-frame,
+    .btp-holo-scanline,
+    .btp-3d-desk,
+    .btp-film-grain {
+        animation: none;
+    }
+}

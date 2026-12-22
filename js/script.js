@@ -925,6 +925,7 @@ document.head.appendChild(navStyles);
             { group: 'Navigate', label: 'Go to Certifications & Journey', meta: '#certificates', icon: 'fas fa-award', run: () => scrollToTarget('certificates') },
             { group: 'Navigate', label: 'Go to Projects', meta: '#projects', icon: 'fas fa-code', run: () => scrollToTarget('projects') },
             { group: 'Navigate', label: 'Go to Contact', meta: '#contact', icon: 'fas fa-envelope', run: () => scrollToTarget('contact') },
+            { group: 'Quick Actions', label: 'Launch Beyond the Portfolio (Cinematic)', meta: 'Documentary', icon: 'fas fa-film', run: () => window.launchBeyondExperience && window.launchBeyondExperience() },
             { group: 'Quick Actions', label: 'Open AI Crop Disease Demo', meta: 'Railway Live', icon: 'fas fa-seedling', run: () => window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer') },
             { group: 'Quick Actions', label: 'Open Developer Passport (3D)', meta: 'passport.html', icon: 'fas fa-passport', run: () => window.open('passport.html', '_blank', 'noopener,noreferrer') },
             { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },

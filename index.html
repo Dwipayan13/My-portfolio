@@ -16,6 +16,7 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css?v=6">
     <link rel="stylesheet" href="css/passport.css?v=4">
+    <link rel="stylesheet" href="css/beyond-portal.css?v=1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- GSAP Animation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -114,9 +115,13 @@
                                 <a href="passport.html" target="_blank" rel="noopener noreferrer"
                                     class="surprise-btn hero-surprise-btn">
                                     <i class="fas fa-passport surprise-btn-icon" aria-hidden="true"></i>
-                                    <span>Summarized in Surprise</span>
+                                    <span>Digital Passport</span>
                                     <i class="fas fa-external-link-alt surprise-btn-ext" aria-hidden="true"></i>
                                 </a>
+                                <button type="button" id="hero-beyond-btn" class="hero-beyond-btn">
+                                    <i class="fas fa-play hero-beyond-play" aria-hidden="true"></i>
+                                    <span>Beyond the Portfolio</span>
+                                </button>
                             </div>
                             <div class="hero-cta-stack">
                                 <a href="assets/documents/resume.pdf?v=2" class="resume-button" download="Dwipayan_Debnath_Resume.pdf">
@@ -157,6 +162,37 @@
                         <span class="hero-stat-value" data-count-to="5" data-decimals="0">5</span>
                         <span class="hero-stat-label">Projects Built</span>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEYOND THE PORTFOLIO: Cinematic Portal Section -->
+        <section id="beyond-portfolio" class="beyond-portal-section">
+            <div class="beyond-portal-grid" aria-hidden="true"></div>
+            <div class="beyond-spotlight spot-left" aria-hidden="true"></div>
+            <div class="beyond-spotlight spot-right" aria-hidden="true"></div>
+            <div class="beyond-portal-floats" aria-hidden="true">
+                <span class="beyond-float-glyph g1">&lt;/&gt;</span>
+                <span class="beyond-float-glyph g2">{ AI }</span>
+                <span class="beyond-float-glyph g3">Java</span>
+                <span class="beyond-float-glyph g4">MERN</span>
+                <span class="beyond-float-glyph g5">TensorFlow</span>
+                <span class="beyond-float-glyph g6">Docker</span>
+            </div>
+            <div class="container">
+                <div class="beyond-portal-card">
+                    <span class="beyond-portal-kicker">
+                        <i class="fas fa-film" aria-hidden="true"></i>
+                        <span>The Journey of Dwipayan Debnath</span>
+                    </span>
+                    <h2 class="beyond-portal-title">BEYOND THE PORTFOLIO</h2>
+                    <p class="beyond-portal-subtitle">Every developer has a story. This is mine.</p>
+                    <p class="beyond-portal-desc">Explore my journey through technology, education, innovation, projects, achievements, and future ambitions in an immersive cinematic experience.</p>
+                    <button type="button" id="explore-story-btn" class="explore-story-btn">
+                        <span aria-hidden="true">&#9654;</span>
+                        <span>EXPLORE MY STORY</span>
+                    </button>
+                    <p class="explore-story-caption">Interactive Cinematic Experience</p>
                 </div>
             </div>
         </section>
@@ -276,12 +312,12 @@
                     <div class="education-card">
                         <h3>Bachelor of Technology</h3>
                         <div class="institution">Future Institute of Engineering and Management, Kolkata</div>
-                        <div class="year">Aug 2022 - Present</div>
+                        <div class="year">Jul 2022 - Jul 2026</div>
                         <p class="description">Currently pursuing B.Tech in Computer Science and Engineering, focusing
                             on building practical skills in software development and web technologies.</p>
                         <div class="education-highlights">
                             <span>CGPA: 7.26</span>
-                            <span>Jun 2022 - Jun 2026 </span>
+                            <span>Jul 2022 - Jul 2026 </span>
                             <span>Computer Science</span>
                         </div>
                         <div class="education-results">
@@ -961,7 +997,8 @@
     <!-- Scripts -->
     <script src="js/theme.js?v=4"></script>
     <script src="js/particles.js?v=4"></script>
-    <script src="js/script.js?v=6"></script>
+    <script src="js/script.js?v=7"></script>
+    <script src="js/beyond-launcher.js?v=1"></script>
 
     <!-- Add before closing body tag -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
