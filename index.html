@@ -109,7 +109,7 @@
                             <span>Open to Internships &amp; Web Dev Roles</span>
                         </div>
                         <h1>Hi, I'm <span class="typed-text hero-name-highlight"></span></h1>
-                        <h2 class="hero-role">Web Developer</h2>
+                        <h2 class="hero-role"><span class="typed-role"></span></h2>
                         <p>I create beautiful and functional websites</p>
                         <div class="hero-buttons">
                             <a href="#contact" class="cta-button">Get in Touch</a>
@@ -1083,19 +1083,32 @@
                 loaderWrapper.style.display = 'none';
             }
 
-            // Initialize keyboard typing animation on developer name
-            if (typeof Typed !== 'undefined' && document.querySelector('.typed-text')) {
-                new Typed('.typed-text', {
-                    strings: ['Dwipayan Debnath'],
-                    typeSpeed: 90,
-                    backSpeed: 45,
-                    backDelay: 3000,
-                    startDelay: 350,
-                    loop: true,
-                    showCursor: true,
-                    cursorChar: '|',
-                    autoInsertCss: true
-                });
+            // Initialize keyboard typing animations on name & rotating role title
+            if (typeof Typed !== 'undefined') {
+                if (document.querySelector('.typed-text')) {
+                    new Typed('.typed-text', {
+                        strings: ['Dwipayan Debnath'],
+                        typeSpeed: 90,
+                        backSpeed: 45,
+                        backDelay: 3000,
+                        startDelay: 350,
+                        loop: true,
+                        showCursor: true,
+                        cursorChar: '|',
+                        autoInsertCss: true
+                    });
+                }
+                if (document.querySelector('.typed-role')) {
+                    new Typed('.typed-role', {
+                        strings: ['Web Developer', 'Frontend Developer', 'UI/UX Enthusiast'],
+                        typeSpeed: 50,
+                        backSpeed: 30,
+                        backDelay: 2200,
+                        startDelay: 1200,
+                        loop: true,
+                        showCursor: false
+                    });
+                }
             }
 
             // Mark loaded images cleanly
