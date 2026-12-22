@@ -339,6 +339,36 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }, { passive: true });
+
+    // Smooth Entrance Reveals Across All Sections (Zero stuck-hidden risk on anchor jumps)
+    if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        const revealTargets = document.querySelectorAll(
+            '.section-eyebrow, .section-title, .about-text, .beyond-portal-card, .skills-category, .education-card, .certificate-card, #projects .project-card, .github-dispatch-card, .contact-form-card, .contact-info'
+        );
+
+        const io = 'IntersectionObserver' in window
+            ? new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    io.unobserve(el);
+                    if (el.dataset.revealed === '1') return;
+                    el.dataset.revealed = '1';
+                    window.gsap.fromTo(
+                        el,
+                        { y: 20, opacity: 0.35 },
+                        { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', clearProps: 'transform,opacity' }
+                    );
+                });
+            }, { rootMargin: '80px 0px', threshold: 0.01 })
+            : null;
+
+        if (io) {
+            revealTargets.forEach((el) => io.observe(el));
+        }
+    }
 });
 
 // Add styles for active navigation

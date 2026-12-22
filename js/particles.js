@@ -1,10 +1,11 @@
-// Particles.js Configuration (Single Clean Initialization)
+// Particles.js Configuration (Vibrant Constellation Across Light & Dark Modes)
 if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined') {
-    const initColor = document.documentElement.getAttribute('data-theme') === 'dark' ? '#818cf8' : '#4f46e5';
+    const isDarkInit = document.documentElement.getAttribute('data-theme') === 'dark';
+    const initColor = isDarkInit ? '#a5b4fc' : '#4f46e5';
     particlesJS('particles-js', {
         particles: {
             number: {
-                value: 72,
+                value: 80,
                 density: {
                     enable: true,
                     value_area: 850
@@ -17,23 +18,23 @@ if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined
                 type: 'circle'
             },
             opacity: {
-                value: 0.55,
-                random: false
+                value: isDarkInit ? 0.72 : 0.6,
+                random: true
             },
             size: {
-                value: 3,
+                value: 3.2,
                 random: true
             },
             line_linked: {
                 enable: true,
-                distance: 150,
+                distance: 155,
                 color: initColor,
-                opacity: 0.34,
-                width: 1.1
+                opacity: isDarkInit ? 0.42 : 0.3,
+                width: 1.2
             },
             move: {
                 enable: true,
-                speed: 2.2,
+                speed: 2.3,
                 direction: 'none',
                 random: false,
                 straight: false,
@@ -56,9 +57,9 @@ if (document.getElementById('particles-js') && typeof particlesJS !== 'undefined
             },
             modes: {
                 grab: {
-                    distance: 160,
+                    distance: 165,
                     line_linked: {
-                        opacity: 0.65
+                        opacity: 0.72
                     }
                 },
                 push: {

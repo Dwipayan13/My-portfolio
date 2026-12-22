@@ -27,9 +27,12 @@ const applyTheme = (theme) => {
 
     if (window.pJSDom && window.pJSDom[0]) {
         const pJS = window.pJSDom[0].pJS;
-        const pColor = theme === 'dark' ? '#818cf8' : '#4f46e5';
+        const isDark = theme === 'dark';
+        const pColor = isDark ? '#a5b4fc' : '#4f46e5';
         pJS.particles.color.value = pColor;
+        pJS.particles.opacity.value = isDark ? 0.72 : 0.6;
         pJS.particles.line_linked.color = pColor;
+        pJS.particles.line_linked.opacity = isDark ? 0.42 : 0.3;
         pJS.fn.particlesRefresh();
     }
 };
