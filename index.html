@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=10">
+    <link rel="stylesheet" href="css/styles.css?v=11">
     <link rel="stylesheet" href="css/passport.css?v=6">
     <link rel="stylesheet" href="css/beyond-portal.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -108,8 +108,8 @@
                             <span class="status-dot" aria-hidden="true"></span>
                             <span>Open to Internships &amp; Web Dev Roles</span>
                         </div>
-                        <h1>Hi, I'm <span class="hero-name-highlight">Dwipayan Debnath</span></h1>
-                        <h2 class="hero-role"><span class="typed-role">Web Developer</span></h2>
+                        <h1>Hi, I'm <span class="typed-text hero-name-highlight"></span></h1>
+                        <h2 class="hero-role">Web Developer</h2>
                         <p>I create beautiful and functional websites</p>
                         <div class="hero-buttons">
                             <a href="#contact" class="cta-button">Get in Touch</a>
@@ -1083,18 +1083,18 @@
                 loaderWrapper.style.display = 'none';
             }
 
-            // Initialize smooth role rotation without erasing name
-            if (typeof Typed !== 'undefined' && document.querySelector('.typed-role')) {
-                document.querySelector('.typed-role').textContent = '';
-                new Typed('.typed-role', {
-                    strings: ['Web Developer', 'Full-Stack Developer', 'Java &amp; MERN Developer', 'AI &amp; ML Enthusiast'],
-                    typeSpeed: 42,
-                    backSpeed: 24,
-                    backDelay: 2600,
-                    startDelay: 250,
+            // Initialize keyboard typing animation on developer name
+            if (typeof Typed !== 'undefined' && document.querySelector('.typed-text')) {
+                new Typed('.typed-text', {
+                    strings: ['Dwipayan Debnath'],
+                    typeSpeed: 90,
+                    backSpeed: 45,
+                    backDelay: 3000,
+                    startDelay: 350,
                     loop: true,
                     showCursor: true,
-                    cursorChar: '|'
+                    cursorChar: '|',
+                    autoInsertCss: true
                 });
             }
 
