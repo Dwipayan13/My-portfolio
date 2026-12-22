@@ -13,10 +13,12 @@
     <!-- Preload critical assets -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=7">
-    <link rel="stylesheet" href="css/passport.css?v=5">
-    <link rel="stylesheet" href="css/beyond-portal.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link rel="stylesheet" href="css/passport.css?v=6">
+    <link rel="stylesheet" href="css/beyond-portal.css?v=3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- GSAP Animation Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -66,12 +68,10 @@
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="nav-brand">Portfolio</div>
-        <div class="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+        <a href="#home" class="nav-brand">
+            <span class="nav-brand-mark" aria-hidden="true">DD</span>
+            <span>Dwipayan</span>
+        </a>
         <ul class="nav-links">
             <li><a href="#home" class="nav-link active">Home</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
@@ -79,21 +79,24 @@
             <li><a href="#certificates" class="nav-link">Certifications</a></li>
             <li><a href="#projects" class="nav-link">Projects</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
-            <li>
-                <button type="button" id="cmd-palette-trigger" class="cmd-trigger-btn" title="Quick Actions & Search (Ctrl + K)">
-                    <i class="fas fa-terminal" aria-hidden="true"></i>
-                    <span>Menu</span>
-                    <kbd class="cmd-kbd">Ctrl K</kbd>
-                </button>
-            </li>
         </ul>
+        <div class="nav-actions">
+            <button type="button" id="cmd-palette-trigger" class="cmd-trigger-btn" title="Quick Actions & Search (Ctrl + K)">
+                <i class="fas fa-terminal" aria-hidden="true"></i>
+                <span>Menu</span>
+                <kbd class="cmd-kbd">Ctrl K</kbd>
+            </button>
+            <button type="button" class="theme-toggle nav-theme-toggle" aria-label="Toggle dark mode" title="Toggle Dark / Light Theme">
+                <i class="fas fa-sun" aria-hidden="true"></i>
+                <i class="fas fa-moon" aria-hidden="true"></i>
+            </button>
+            <div class="hamburger" aria-label="Toggle menu" role="button" tabindex="0">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
     </nav>
-
-    <!-- Theme Toggle -->
-    <div class="theme-toggle" aria-label="Toggle dark mode">
-        <i class="fas fa-sun" aria-hidden="true"></i>
-        <i class="fas fa-moon" aria-hidden="true"></i>
-    </div>
 
     <main>
         <!-- Hero Section -->
@@ -148,15 +151,15 @@
                     </div>
                     <div class="hero-stat-card">
                         <span class="hero-stat-value" data-count-to="8" data-decimals="0">8</span>
-                        <span class="hero-stat-label">Semesters Resulted</span>
+                        <span class="hero-stat-label">Semesters Graded</span>
                     </div>
                     <div class="hero-stat-card">
                         <span class="hero-stat-value" data-count-to="5" data-decimals="0">5</span>
-                        <span class="hero-stat-label">Verified Certifications</span>
+                        <span class="hero-stat-label">Verified Credentials</span>
                     </div>
                     <div class="hero-stat-card">
                         <span class="hero-stat-value" data-count-to="5" data-decimals="0">5</span>
-                        <span class="hero-stat-label">Projects Built</span>
+                        <span class="hero-stat-label">Engineering Projects</span>
                     </div>
                 </div>
             </div>
@@ -196,31 +199,45 @@
         <!-- About Section -->
         <section id="about" class="about">
             <div class="container">
+                <span class="section-eyebrow">Profile &amp; Capabilities</span>
                 <h2 class="section-title">About Me</h2>
                 <div class="about-content">
                     <div class="about-text">
-                        <p>I am a passionate Computer Science Engineering student with a strong foundation in web
-                            development. Currently pursuing my B.Tech at Future Institute of Engineering and Management,
-                            I focus on creating responsive and user-friendly websites that make a difference.</p>
+                        <p>I am a Computer Science &amp; Engineering undergraduate at Future Institute of Engineering and
+                            Management, Kolkata, focused on architecting reliable full-stack applications, clean user
+                            interfaces, and practical AI-driven systems.</p>
                     </div>
                     <div class="skills">
-                        <h3 class="skills-title">Skills Summary</h3>
+                        <h3 class="skills-title">Technical Capabilities</h3>
                         <div class="skills-container">
                             <div class="skills-category">
-                                <h4>Core Competencies</h4>
+                                <h4>Core CS &amp; Stack</h4>
                                 <div class="skill-cards">
                                     <div class="skill-card">
                                         <div class="skill-icon">
                                             <i class="fas fa-database"></i>
                                         </div>
-                                        <span class="skill-name">Database Management System</span>
+                                        <span class="skill-name">DBMS</span>
                                     </div>
                                     <div class="skill-card">
                                         <div class="skill-icon">
                                             <i class="fas fa-code"></i>
                                         </div>
-                                        <span class="skill-name">Object Oriented Programming (OOP)</span>
+                                        <span class="skill-name">OOP Design</span>
                                     </div>
+                                </div>
+                                <div class="skill-stack-pills">
+                                    <span>React.js</span>
+                                    <span>Node.js</span>
+                                    <span>Express.js</span>
+                                    <span>Spring Boot</span>
+                                    <span>Python</span>
+                                    <span>Flask</span>
+                                    <span>TensorFlow</span>
+                                    <span>OpenCV</span>
+                                    <span>MongoDB</span>
+                                    <span>Docker</span>
+                                    <span>Git &amp; GitHub</span>
                                 </div>
                             </div>
                             <div class="skills-category">
@@ -271,7 +288,7 @@
                                 </div>
                             </div>
                             <div class="skills-category">
-                                <h4>Language Proficiency</h4>
+                                <h4>Languages &amp; Interests</h4>
                                 <div class="language-progress">
                                     <div class="language-row">
                                         <span class="language-name">English</span>
@@ -286,9 +303,7 @@
                                         <span class="language-level">Working</span>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="skills-category">
-                                <h4>Interests & Hobbies</h4>
+                                <div class="skills-subdivider">Interests</div>
                                 <div class="interests-tags">
                                     <span class="interest-tag">Sports</span>
                                     <span class="interest-tag">Music</span>
@@ -303,6 +318,7 @@
         <!-- Education Section -->
         <section id="education" class="education">
             <div class="container">
+                <span class="section-eyebrow">Academic Background</span>
                 <h2 class="section-title">Education</h2>
                 <div class="education-grid">
                     <div class="education-card">
@@ -433,6 +449,7 @@
         <!-- Certificates & Journey Section -->
         <section id="certificates" class="section">
             <div class="container">
+                <span class="section-eyebrow">Credentials &amp; Hackathons</span>
                 <h2 class="section-title" data-aos="fade-up">Certifications &amp; Journey</h2>
                 <p class="certificates-subtitle">Explore the hackathons, exhibitions, and engineering trainings behind each credential.</p>
                 <div class="certificates-grid" data-aos="fade-up" data-aos-delay="100">
@@ -617,6 +634,7 @@
         <!-- Projects Section -->
         <section id="projects" class="projects">
             <div class="container">
+                <span class="section-eyebrow">Featured Engineering</span>
                 <h2 class="section-title">My Projects</h2>
                 <div class="project-filters" role="group" aria-label="Filter projects by category">
                     <button type="button" class="project-filter-btn active" data-filter="all" aria-pressed="true">
@@ -877,21 +895,26 @@
         <!-- Contact Section -->
         <section id="contact" class="contact">
             <div class="container">
+                <span class="section-eyebrow">Let's Connect</span>
                 <h2 class="section-title">Get In Touch</h2>
+                <p class="contact-subtitle">Open to software engineering internships, full-stack web roles, and collaborative technical projects.</p>
                 <div class="contact-content">
-                    <div class="contact-form">
-                        <form id="contact-form" class="contact-form" action="https://formspree.io/f/mzzrzelg"
+                    <div class="contact-form-card">
+                        <form id="contact-form" class="contact-form-el" action="https://formspree.io/f/mzzrzelg"
                             method="POST">
                             <div class="form-group">
-                                <input type="text" name="name" placeholder="Your Name" required>
+                                <label class="form-label" for="contact-name">Your Name</label>
+                                <input id="contact-name" type="text" name="name" placeholder="Dwipayan Debnath / Recruiter" required>
                                 <div class="error-message"></div>
                             </div>
                             <div class="form-group">
-                                <input type="email" name="_replyto" placeholder="Your Email" required>
+                                <label class="form-label" for="contact-email">Email Address</label>
+                                <input id="contact-email" type="email" name="_replyto" placeholder="you@company.com" required>
                                 <div class="error-message"></div>
                             </div>
                             <div class="form-group">
-                                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                                <label class="form-label" for="contact-msg">Message</label>
+                                <textarea id="contact-msg" name="message" placeholder="Tell me about your role, team, or project idea..." rows="4" required></textarea>
                                 <div class="error-message"></div>
                             </div>
                             <div id="form-status" class="form-message"></div>
@@ -902,6 +925,10 @@
                         </form>
                     </div>
                     <div class="contact-info">
+                        <div class="contact-info-head">
+                            <h3>Direct Channels</h3>
+                            <p>Kolkata, India &bull; B.Tech CSE (2022–2026)</p>
+                        </div>
                         <div class="contact-details contact-email-row">
                             <a href="mailto:debnathdwipayan04@gmail.com" class="email-link">
                                 <i class="fas fa-envelope"></i>
@@ -912,13 +939,20 @@
                                 <span>Copy</span>
                             </button>
                         </div>
+                        <div class="contact-meta-badges">
+                            <span><i class="fas fa-check-circle" aria-hidden="true"></i> Quick Email Response</span>
+                            <span><i class="fas fa-laptop-code" aria-hidden="true"></i> Remote &amp; On-Site Ready</span>
+                        </div>
                         <div class="social-links">
                             <a href="https://www.linkedin.com/in/dwipayan-debnath-189442288" target="_blank"
-                                rel="noopener noreferrer">
+                                rel="noopener noreferrer" aria-label="LinkedIn">
                                 <i class="fab fa-linkedin-in"></i>
                             </a>
-                            <a href="https://github.com/Dwipayan13" target="_blank" rel="noopener noreferrer">
+                            <a href="https://github.com/Dwipayan13" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                                 <i class="fab fa-github"></i>
+                            </a>
+                            <a href="passport.html" target="_blank" rel="noopener noreferrer" aria-label="Developer Passport" title="Developer Passport">
+                                <i class="fas fa-passport"></i>
                             </a>
                         </div>
                     </div>
@@ -927,9 +961,31 @@
         </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Dwipayan Debnath. All rights reserved.</p>
+            <div class="footer-content">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="nav-brand-mark" aria-hidden="true">DD</span>
+                        <div>
+                            <strong>Dwipayan Debnath</strong>
+                            <small>Computer Science Undergraduate &amp; Full-Stack Web Developer</small>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <a href="#about" class="footer-link">About</a>
+                        <a href="#education" class="footer-link">Education</a>
+                        <a href="#certificates" class="footer-link">Certifications</a>
+                        <a href="#projects" class="footer-link">Projects</a>
+                        <a href="passport.html" target="_blank" rel="noopener noreferrer" class="footer-link">Passport</a>
+                        <a href="#contact" class="footer-link">Contact</a>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Dwipayan Debnath. All rights reserved.</p>
+                    <span>Sonarpur, Kolkata &bull; Built with precision</span>
+                </div>
+            </div>
         </div>
     </footer>
 
@@ -993,7 +1049,7 @@
     <!-- Scripts -->
     <script src="js/theme.js?v=5"></script>
     <script src="js/particles.js?v=5"></script>
-    <script src="js/script.js?v=8"></script>
+    <script src="js/script.js?v=9"></script>
     <script src="js/beyond-launcher.js?v=3"></script>
 
     <!-- Loader & Scroll Progress -->
