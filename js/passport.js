@@ -334,7 +334,10 @@
 
         const qrContainer = document.getElementById('passport-qr-code');
         if (qrContainer) {
-            const targetUrl = window.location.href.replace(/passport\.html.*$/, 'index.html');
+            let targetUrl = 'https://dwipayan13.github.io/My-portfolio/';
+            try {
+                targetUrl = new URL('index.html', window.location.href).href;
+            } catch (_) {}
             if (typeof window.QRCode === 'function') {
                 new window.QRCode(qrContainer, {
                     text: targetUrl,
@@ -378,6 +381,9 @@
             if (prevBtn) prevBtn.disabled = index <= 0;
             if (nextBtn) nextBtn.disabled = index >= totalPages - 1;
 
+            bookEl.classList.toggle('is-front-cover', index <= 0);
+            bookEl.classList.toggle('is-back-cover', index >= totalPages - 1);
+
             let activeTabTarget = 0;
             if (index >= 11) activeTabTarget = 11;
             else if (index >= 9) activeTabTarget = 9;
@@ -393,13 +399,13 @@
         };
 
         const protectInnerInteractiveElements = () => {
-            const interactiveSelectors = 'a, button, input, select, textarea, [data-passport-jump]';
-            bookEl.querySelectorAll(interactiveSelectors).forEach((el) => {
-                ['pointerdown', 'mousedown', 'mouseup', 'touchstart', 'click'].forEach((evtName) => {
-                    el.addEventListener(evtName, (e) => {
-                        e.stopPropagation();
-                    }, { passive: true });
-                });
+            const stopIfInteractive = (e) => {
+                if (e.target && e.target.closest('a, button, input, select, textarea, .stamp-pad-controls, .visitor-stamps-canvas, .passport-edu-results, [data-passport-jump]')) {
+                    e.stopPropagation();
+                }
+            };
+            ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'dblclick'].forEach((evtName) => {
+                bookEl.addEventListener(evtName, stopIfInteractive, { passive: true });
             });
         };
 
@@ -428,17 +434,22 @@
             }
             if (!pageFlip) return;
 
-            if (typeof pageFlip.flip === 'function') {
+            if (Math.abs(clamped - currentPage) <= 2 && typeof pageFlip.flip === 'function') {
                 pageFlip.flip(clamped, 'top');
             } else if (typeof pageFlip.turnToPage === 'function') {
+                if (clamped !== currentPage) {
+                    playFlipSound(clamped === 0 || clamped === totalPages - 1);
+                }
                 pageFlip.turnToPage(clamped);
+                updateControls(clamped);
+            } else if (typeof pageFlip.flip === 'function') {
+                pageFlip.flip(clamped, 'top');
             }
         };
 
         const initPageFlip = () => {
-            protectInnerInteractiveElements();
-
             if (typeof window.St === 'undefined' || typeof window.St.PageFlip !== 'function') {
+                protectInnerInteractiveElements();
                 initFallbackMode();
                 return;
             }
@@ -446,12 +457,12 @@
             try {
                 pageFlip = new window.St.PageFlip(bookEl, {
                     width: 420,
-                    height: 560,
+                    height: 575,
                     size: 'stretch',
                     minWidth: 280,
                     maxWidth: 440,
-                    minHeight: 400,
-                    maxHeight: 590,
+                    minHeight: 420,
+                    maxHeight: 605,
                     maxShadowOpacity: 0.55,
                     showCover: true,
                     mobileScrollSupport: true,
@@ -464,6 +475,7 @@
                 });
 
                 pageFlip.loadFromHTML(pageEls);
+                protectInnerInteractiveElements();
 
                 pageFlip.on('flip', (e) => {
                     const prev = currentPage;
