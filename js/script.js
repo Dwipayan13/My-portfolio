@@ -321,32 +321,36 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', handleSubmit);
     }
 
-    // Update active section on scroll cleanly
+    // Update active section on scroll cleanly (rAF-throttled)
+    let navScrollRaf = false;
     window.addEventListener('scroll', () => {
-        const scrollPosition = window.scrollY;
-        const nav = document.querySelector('.navbar');
-        const navbarHeight = nav ? nav.offsetHeight : 0;
+        if (navScrollRaf) return;
+        navScrollRaf = true;
+        requestAnimationFrame(() => {
+            navScrollRaf = false;
+            const scrollPosition = window.scrollY;
+            const nav = document.querySelector('.navbar');
+            const navbarHeight = nav ? nav.offsetHeight : 0;
 
-        document.querySelectorAll('main > section[id]').forEach(section => {
-            const sectionTop = section.offsetTop - navbarHeight - 36;
-            const sectionBottom = sectionTop + section.offsetHeight;
+            document.querySelectorAll('main > section[id]').forEach(section => {
+                const sectionTop = section.offsetTop - navbarHeight - 36;
+                const sectionBottom = sectionTop + section.offsetHeight;
 
-            if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-                const targetId = '#' + section.id;
-                document.querySelectorAll('.nav-link').forEach(link => {
-                    link.classList.toggle('active', link.getAttribute('href') === targetId);
-                });
-            }
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    const targetId = '#' + section.id;
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === targetId);
+                    });
+                }
+            });
         });
     }, { passive: true });
 
-    // Smooth Entrance Reveals Across All Sections (Zero stuck-hidden risk on anchor jumps)
-    if (typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
-        window.gsap.registerPlugin(window.ScrollTrigger);
-
-        const revealTargets = document.querySelectorAll(
+    // Smooth Entrance Reveals Only for Below-Fold Targets (No pop-dim glitch on already visible cards)
+    if (typeof window.gsap !== 'undefined') {
+        const revealTargets = Array.from(document.querySelectorAll(
             '.section-eyebrow, .section-title, .about-text, .beyond-portal-card, .skills-category, .education-card, .certificate-card, #projects .project-card, .github-dispatch-card, .contact-form-card, .contact-info'
-        );
+        ));
 
         const io = 'IntersectionObserver' in window
             ? new IntersectionObserver((entries) => {
@@ -356,17 +360,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     io.unobserve(el);
                     if (el.dataset.revealed === '1') return;
                     el.dataset.revealed = '1';
+                    const prevTransition = el.style.transition;
+                    el.style.transition = 'none';
                     window.gsap.fromTo(
                         el,
-                        { y: 20, opacity: 0.35 },
-                        { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out', clearProps: 'transform,opacity' }
+                        { y: 18, opacity: 0 },
+                        {
+                            y: 0,
+                            opacity: 1,
+                            duration: 0.45,
+                            ease: 'power2.out',
+                            clearProps: 'transform,opacity',
+                            onComplete: () => {
+                                el.style.transition = prevTransition || '';
+                            }
+                        }
                     );
                 });
-            }, { rootMargin: '80px 0px', threshold: 0.01 })
+            }, { rootMargin: '0px 0px -4% 0px', threshold: 0.02 })
             : null;
 
         if (io) {
-            revealTargets.forEach((el) => io.observe(el));
+            revealTargets.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top >= window.innerHeight * 0.92) {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(18px)';
+                    io.observe(el);
+                } else {
+                    el.dataset.revealed = '1';
+                }
+            });
         }
     }
 });
@@ -771,11 +795,13 @@ document.head.appendChild(navStyles);
         }
 
         // =====================================================================
-        // 1. SPOTLIGHT COMMAND PALETTE (Ctrl + K)
+        // 1. SPOTLIGHT COMMAND PALETTE / MENU (Ctrl + K)
         // =====================================================================
         const cmdModal = document.getElementById('cmd-palette-modal');
         const cmdTrigger = document.getElementById('cmd-palette-trigger');
         const cmdBackdrop = cmdModal ? cmdModal.querySelector('.cmd-backdrop') : null;
+        const cmdInputWrap = cmdModal ? cmdModal.querySelector('.cmd-input-wrap') : null;
+        const cmdCloseBtn = document.getElementById('cmd-palette-close');
         const cmdInput = document.getElementById('cmd-palette-input');
         const cmdResults = document.getElementById('cmd-palette-results');
 
@@ -788,27 +814,43 @@ document.head.appendChild(navStyles);
         };
 
         const COMMANDS = [
-            { group: 'Navigate', label: 'Go to Home', meta: '#home', icon: 'fas fa-home', run: () => scrollToTarget('home') },
-            { group: 'Navigate', label: 'Go to About & Skills', meta: '#about', icon: 'fas fa-user', run: () => scrollToTarget('about') },
-            { group: 'Navigate', label: 'Go to Education & Results', meta: '#education', icon: 'fas fa-graduation-cap', run: () => scrollToTarget('education') },
-            { group: 'Navigate', label: 'Go to Certifications & Journey', meta: '#certificates', icon: 'fas fa-award', run: () => scrollToTarget('certificates') },
-            { group: 'Navigate', label: 'Go to Projects', meta: '#projects', icon: 'fas fa-code', run: () => scrollToTarget('projects') },
-            { group: 'Navigate', label: 'Go to Contact', meta: '#contact', icon: 'fas fa-envelope', run: () => scrollToTarget('contact') },
-            { group: 'Quick Actions', label: 'Launch Beyond the Portfolio (Cinematic)', meta: 'Documentary', icon: 'fas fa-film', run: () => window.launchBeyondExperience && window.launchBeyondExperience() },
-            { group: 'Quick Actions', label: 'Open Developer Terminal', meta: 'Ctrl+Shift+T', icon: 'fas fa-terminal', run: () => openTerminalDrawer() },
-            { group: 'Quick Actions', label: 'Copy Recruiter Summary Brief', meta: 'Clipboard', icon: 'fas fa-clipboard-check', run: copyRecruiterSummary },
-            { group: 'Quick Actions', label: 'Open AI Crop Disease Demo', meta: 'Railway Live', icon: 'fas fa-seedling', run: () => window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer') },
-            { group: 'Quick Actions', label: 'Open Developer Passport (3D)', meta: 'passport.html', icon: 'fas fa-passport', run: () => window.open('passport.html', '_blank', 'noopener,noreferrer') },
-            { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },
-            { group: 'Quick Actions', label: 'Toggle Dark / Light Theme', meta: 'Theme', icon: 'fas fa-adjust', run: () => { const t = document.querySelector('.theme-toggle'); if (t) t.click(); } },
-            { group: 'Quick Actions', label: 'Copy Contact Email', meta: CONTACT_EMAIL, icon: 'fas fa-copy', run: copyEmail },
-            { group: 'Certificates & Results', label: 'Preview Smart India Hackathon (2024)', meta: 'PDF', icon: 'fas fa-trophy', run: () => openPdfViewer('Smart India Hackathon (2024)', 'assets/certificates/Sih.pdf', 'pdf') },
-            { group: 'Certificates & Results', label: 'Preview Spring Boot Certificate (2025)', meta: 'PDF', icon: 'fas fa-server', run: () => openPdfViewer('Spring Boot Development — Ardent Computech (2025)', 'assets/certificates/Ardent-Springboot.pdf', 'pdf') },
-            { group: 'Certificates & Results', label: 'Preview NPTEL C Certificate (2024)', meta: 'Image', icon: 'fas fa-code', run: () => openPdfViewer('Problem Solving Through Programming in C — NPTEL (2024)', 'assets/certificates/Problem Solving Through Programming In C-1.png', 'image') },
-            { group: 'Certificates & Results', label: 'B.Tech 8th Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 8th Semester Result', 'assets/results/8th%20sem.pdf') },
-            { group: 'Certificates & Results', label: 'B.Tech 1st Semester Result', meta: 'PDF', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech - 1st Semester Result', 'assets/results/1st%20Sem.pdf') },
-            { group: 'Certificates & Results', label: 'Higher Secondary (12th) Result', meta: '78.6%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Higher Secondary (12th) Marksheet', 'assets/results/class%2012%20higher%20secondary%20Result.pdf') },
-            { group: 'Certificates & Results', label: 'Secondary (10th) Result', meta: '73.2%', icon: 'fas fa-file-alt', run: () => openPdfViewer('Secondary (10th Madhyamik) Marksheet', 'assets/results/class%2010%20madhyamik%20Result.pdf') }
+            { group: 'Navigate', label: 'Go to Home', meta: '#home', keywords: 'top hero start dwipayan', icon: 'fas fa-home', run: () => scrollToTarget('home') },
+            { group: 'Navigate', label: 'Beyond the Portfolio (Portal Section)', meta: '#beyond-portfolio', keywords: 'story documentary cinematic movie journey', icon: 'fas fa-sparkles', run: () => scrollToTarget('beyond-portfolio') },
+            { group: 'Navigate', label: 'Go to About & Technical Skills', meta: '#about', keywords: 'skills java c html css js react node express spring boot python flask tensorflow opencv docker sql mongodb dbms oop cgpa', icon: 'fas fa-user', run: () => scrollToTarget('about') },
+            { group: 'Navigate', label: 'Go to Education & Results', meta: '#education', keywords: 'btech fiem college university sonarpur marksheet cgpa 7.26 10th 12th semester', icon: 'fas fa-graduation-cap', run: () => scrollToTarget('education') },
+            { group: 'Navigate', label: 'Go to Certifications & Journey', meta: '#certificates', keywords: 'certs certificates hackathon mern spring boot nptel sih exhibition', icon: 'fas fa-award', run: () => scrollToTarget('certificates') },
+            { group: 'Navigate', label: 'Go to Projects', meta: '#projects', keywords: 'work portfolio builds github apps', icon: 'fas fa-code', run: () => scrollToTarget('projects') },
+            { group: 'Navigate', label: 'Go to Contact', meta: '#contact', keywords: 'email message hire linkedin social', icon: 'fas fa-envelope', run: () => scrollToTarget('contact') },
+            { group: 'Quick Actions', label: 'Launch Beyond the Portfolio (Cinematic)', meta: 'Documentary', keywords: 'story interactive video chapter player narration', icon: 'fas fa-film', run: () => window.launchBeyondExperience && window.launchBeyondExperience() },
+            { group: 'Quick Actions', label: 'Open Developer Terminal', meta: 'Ctrl+Shift+T', keywords: 'cli shell whoami help console', icon: 'fas fa-terminal', run: () => openTerminalDrawer() },
+            { group: 'Quick Actions', label: 'Copy Recruiter Summary Brief', meta: 'Clipboard', keywords: 'ats recruiter bio copy summary', icon: 'fas fa-clipboard-check', run: copyRecruiterSummary },
+            { group: 'Quick Actions', label: 'Open Developer Passport (3D)', meta: 'passport.html', keywords: '3d flip book uv stamps surprise', icon: 'fas fa-passport', run: () => window.open('passport.html', '_blank', 'noopener,noreferrer') },
+            { group: 'Quick Actions', label: 'Preview Resume (PDF)', meta: 'resume.pdf', keywords: 'cv curriculum vitae download pdf', icon: 'fas fa-file-pdf', run: () => openPdfViewer('Dwipayan Debnath - Resume', `assets/documents/resume.pdf?v=${Date.now()}`) },
+            { group: 'Quick Actions', label: 'Toggle Dark / Light Theme', meta: 'Theme', keywords: 'mode sun moon switch', icon: 'fas fa-adjust', run: () => { const t = document.querySelector('.theme-toggle'); if (t) t.click(); } },
+            { group: 'Quick Actions', label: 'Copy Contact Email', meta: CONTACT_EMAIL, keywords: 'gmail mail address', icon: 'fas fa-copy', run: copyEmail },
+            { group: 'Quick Actions', label: 'Visit GitHub Profile (@Dwipayan13)', meta: 'GitHub', keywords: 'repos code open source', icon: 'fab fa-github', run: () => window.open('https://github.com/Dwipayan13', '_blank', 'noopener,noreferrer') },
+            { group: 'Quick Actions', label: 'Connect on LinkedIn', meta: 'LinkedIn', keywords: 'profile social network', icon: 'fab fa-linkedin-in', run: () => window.open('https://www.linkedin.com/in/dwipayan-debnath-189442288', '_blank', 'noopener,noreferrer') },
+            { group: 'Projects & Case Studies', label: 'AI-Driven Crop Disease Prediction (Case Study)', meta: 'Flask + CNN', keywords: 'plant leaf agriculture mobilenetv2 tensorflow opencv tta railway python', icon: 'fas fa-seedling', run: () => openCaseStudy('crop-disease') },
+            { group: 'Projects & Case Studies', label: 'Open AI Crop Disease Live Demo', meta: 'Railway Live', keywords: 'plant leaf disease prediction app live', icon: 'fas fa-external-link-alt', run: () => window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer') },
+            { group: 'Projects & Case Studies', label: 'Modern Resume Builder (Case Study)', meta: 'Live App', keywords: 'cv generator html css js', icon: 'fas fa-file-invoice', run: () => openCaseStudy('resume-builder') },
+            { group: 'Projects & Case Studies', label: 'Blood Bank Management System (Case Study)', meta: 'MERN Stack', keywords: 'react node express mongodb hospital donor', icon: 'fas fa-tint', run: () => openCaseStudy('blood-bank') },
+            { group: 'Projects & Case Studies', label: 'Fitness Website (Case Study)', meta: 'Firebase', keywords: 'workout nutrition health tracking', icon: 'fas fa-heartbeat', run: () => openCaseStudy('fitness-website') },
+            { group: 'Projects & Case Studies', label: 'Portfolio Website & 3D Passport (Case Study)', meta: 'GSAP + 3D', keywords: 'this website architecture', icon: 'fas fa-layer-group', run: () => openCaseStudy('portfolio-website') },
+            { group: 'Certificates & Results', label: 'Preview MERN Stack Certificate (2023)', meta: 'PDF', keywords: 'ardent computech full stack mongodb react node express', icon: 'fas fa-layer-group', run: () => openPdfViewer('MERN Stack Development — Ardent Computech (2023)', 'assets/certificates/Ardent- Mern.pdf', 'pdf') },
+            { group: 'Certificates & Results', label: 'Preview Spring Boot Certificate (2025)', meta: 'PDF', keywords: 'ardent computech java backend sql dbms', icon: 'fas fa-server', run: () => openPdfViewer('Spring Boot Development — Ardent Computech (2025)', 'assets/certificates/Ardent-Springboot.pdf', 'pdf') },
+            { group: 'Certificates & Results', label: 'Preview NPTEL C Certificate (2024)', meta: 'Image', keywords: 'problem solving programming c', icon: 'fas fa-code', run: () => openPdfViewer('Problem Solving Through Programming in C — NPTEL (2024)', 'assets/certificates/Problem Solving Through Programming In C-1.png', 'image') },
+            { group: 'Certificates & Results', label: 'Preview Smart India Hackathon (2024)', meta: 'PDF', keywords: 'sih ministry education innovation', icon: 'fas fa-trophy', run: () => openPdfViewer('Smart India Hackathon (2024)', 'assets/certificates/Sih.pdf', 'pdf') },
+            { group: 'Certificates & Results', label: 'Preview FIEM Project Exhibition (2023)', meta: 'Image', keywords: 'exhibit campus showcase', icon: 'fas fa-project-diagram', run: () => openPdfViewer('Project Exhibition — FIEM (2023)', 'assets/certificates/exhibit-1.png', 'image') },
+            { group: 'Certificates & Results', label: 'B.Tech 1st Semester Result', meta: 'PDF', keywords: 'sem 1 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 1st Semester Result', 'assets/results/1st%20Sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 2nd Semester Result', meta: 'PDF', keywords: 'sem 2 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 2nd Semester Result', 'assets/results/2nd%20Sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 3rd Semester Result', meta: 'PDF', keywords: 'sem 3 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 3rd Semester Result', 'assets/results/3rd%20Sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 4th Semester Result', meta: 'PDF', keywords: 'sem 4 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 4th Semester Result', 'assets/results/4th%20Sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 5th Semester Result', meta: 'PDF', keywords: 'sem 5 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 5th Semester Result', 'assets/results/5th%20Sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 6th Semester Result', meta: 'PDF', keywords: 'sem 6 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 6th Semester Result', 'assets/results/6th%20sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 7th Semester Result', meta: 'PDF', keywords: 'sem 7 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 7th Semester Result', 'assets/results/7th%20sem.pdf') },
+            { group: 'Certificates & Results', label: 'B.Tech 8th Semester Result', meta: 'PDF', keywords: 'sem 8 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('B.Tech — 8th Semester Result', 'assets/results/8th%20sem.pdf') },
+            { group: 'Certificates & Results', label: 'Higher Secondary (12th) Result', meta: '78.6%', keywords: 'hs sonarpur vidyapith class 12 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('Higher Secondary (12th) Marksheet', 'assets/results/class%2012%20higher%20secondary%20Result.pdf') },
+            { group: 'Certificates & Results', label: 'Secondary (10th) Result', meta: '73.2%', keywords: 'madhyamik sishu niketan class 10 marksheet', icon: 'fas fa-file-alt', run: () => openPdfViewer('Secondary (10th Madhyamik) Marksheet', 'assets/results/class%2010%20madhyamik%20Result.pdf') }
         ];
 
         let filteredCommands = COMMANDS.slice();
@@ -821,12 +863,12 @@ document.head.appendChild(navStyles);
 
         const renderCommands = (query = '') => {
             if (!cmdResults) return;
-            const q = query.trim().toLowerCase();
-            filteredCommands = COMMANDS.filter((c) =>
-                c.label.toLowerCase().includes(q) ||
-                c.group.toLowerCase().includes(q) ||
-                c.meta.toLowerCase().includes(q)
-            );
+            const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            filteredCommands = COMMANDS.filter((c) => {
+                if (!tokens.length) return true;
+                const haystack = `${c.label} ${c.group} ${c.meta} ${c.keywords || ''}`.toLowerCase();
+                return tokens.every((tok) => haystack.includes(tok));
+            });
             selectedIdx = 0;
             cmdResults.innerHTML = '';
 
@@ -872,6 +914,13 @@ document.head.appendChild(navStyles);
 
         if (cmdTrigger) cmdTrigger.addEventListener('click', openCmdPalette);
         if (cmdBackdrop) cmdBackdrop.addEventListener('click', closeCmdPalette);
+        if (cmdCloseBtn) cmdCloseBtn.addEventListener('click', closeCmdPalette);
+        if (cmdInputWrap && cmdInput) {
+            cmdInputWrap.addEventListener('click', (e) => {
+                if (e.target.closest('#cmd-palette-close')) return;
+                cmdInput.focus();
+            });
+        }
         if (cmdInput) {
             cmdInput.addEventListener('input', (e) => renderCommands(e.target.value));
         }

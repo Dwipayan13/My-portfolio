@@ -257,7 +257,7 @@
 
         setVolume(vol) {
             this.volume = Math.max(0, Math.min(1, vol));
-            if (this.volume > 0 && this.muted && this.musicEnabled) {
+            if (this.volume > 0 && this.muted && (this.musicEnabled || this.narrationEnabled)) {
                 this.muted = false;
             }
             this.syncGain();
@@ -360,7 +360,7 @@
         switch (ch.id) {
             case 'ch-01': {
                 const titlesHtml = ch.titles.map((t, i) =>
-                    `<span class="btp-title-chip" style="animation-delay:${0.15 + i * 0.16}s">${t}</span>`
+                    `<span class="btp-title-chip" style="animation-delay:${0.08 + i * 0.1}s">${t}</span>`
                 ).join('');
                 return `
                     ${header}
@@ -413,10 +413,9 @@
             case 'ch-03': {
                 const nodes = ch.education.map((edu, idx) => {
                     const chips = (edu.highlights || []).map((h) => `<span>${h}</span>`).join('');
-                    const resultBtns = (edu.results || []).slice(0, 4).map((r) =>
-                        `<button type="button" class="btp-mini-btn btp-open-lightbox" data-title="${r.title}" data-src="${r.src}" data-type="pdf"><i class="fas fa-file-pdf"></i> ${r.title.replace(/B\.Tech — | Result| Marksheet/g, '')}</button>`
+                    const resultBtns = (edu.results || []).map((r) =>
+                        `<button type="button" class="btp-mini-btn btp-open-lightbox" data-title="${r.title}" data-src="${r.src}" data-type="pdf"><i class="fas fa-file-pdf"></i> ${r.title.replace(/B\.Tech — | Result| Marksheet|Semester/gi, '').replace(/\s+/g, ' ').trim()}</button>`
                     ).join('');
-                    const moreCount = (edu.results || []).length > 4 ? ` <span style="font-size:0.7rem;color:#c5d1e5;">+${edu.results.length - 4} more in Education</span>` : '';
                     return `
                         <div class="btp-glass btp-edu-node">
                             <div class="btp-edu-dot"><i class="fas ${idx === 2 ? 'fa-graduation-cap' : 'fa-book-open'}"></i></div>
@@ -425,7 +424,7 @@
                             <div class="btp-edu-inst">${edu.institution}</div>
                             <div class="btp-edu-chips">${chips}</div>
                             <p style="font-size:0.8rem;color:#c5d1e5;line-height:1.45;margin-bottom:0.65rem;">${edu.description}</p>
-                            <div class="btp-mini-actions">${resultBtns}${moreCount}</div>
+                            <div class="btp-mini-actions">${resultBtns}</div>
                         </div>
                     `;
                 }).join('');
@@ -469,7 +468,7 @@
 
                 let visualBlock = '';
                 if (proj.id === 'crop-disease') {
-                    const arch = proj.architecture.map((s) => `<span class="btp-arch-step">${s}</span>`).join('<span style="color:#00d9ff;">&rarr;</span>');
+                    const arch = proj.architecture.map((s) => `<span class="btp-arch-step">${s}</span>`).join('');
                     const metrics = proj.metrics.map((m) => `<div class="btp-proj-metric"><strong>${m.value}</strong><span>${m.label}</span></div>`).join('');
                     visualBlock = `
                         <div class="btp-proj-visual">
@@ -569,15 +568,19 @@
             }
 
             case 'ch-08': {
-                const repos = (state.githubRepos || ch.fallbackRepos).map((r) => `
+                const descByRepo = Object.fromEntries(ch.fallbackRepos.map((fr) => [fr.name.toLowerCase(), fr.description]));
+                const repos = (state.githubRepos || ch.fallbackRepos).map((r) => {
+                    const desc = r.description || descByRepo[(r.name || '').toLowerCase()] || `${r.language || 'Open-source'} project repository under @${ch.githubUser}.`;
+                    return `
                     <div class="btp-repo-card">
                         <div class="btp-repo-head">
                             <a href="${r.html_url}" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> ${r.name}</a>
                             <span class="btp-mini-btn" style="pointer-events:none;">${r.language || 'Code'}</span>
                         </div>
-                        <p style="font-size:0.82rem;color:#c5d1e5;">${r.description || 'Repository under Dwipayan13.'}</p>
+                        <p style="font-size:0.82rem;color:#c5d1e5;">${desc}</p>
                     </div>
-                `).join('');
+                `;
+                }).join('');
                 const ghStats = state.githubProfile
                     ? `<div class="btp-edu-chips"><span>${state.githubProfile.public_repos} Public Repositories</span><span>${state.githubProfile.followers} Followers</span></div>`
                     : `<div class="btp-edu-chips"><span>github.com/${ch.githubUser}</span><span>Open Source &amp; Learning</span></div>`;
@@ -669,7 +672,9 @@
             this.pipeTimer = null;
             this.hudTimer = null;
             this.introTimer = null;
+            this.introOutTimer = null;
             this.sceneSwapTimer = null;
+            this.inIntro = !(options && options.skipIntro);
 
             this.audio = new CinemaAudio();
             this.renderShell();
@@ -677,7 +682,7 @@
             this.bindControls();
             this.fetchGitHubOnce();
 
-            if (options && options.skipIntro) {
+            if (!this.inIntro) {
                 this.finishIntro();
             } else {
                 this.startIntro();
@@ -786,7 +791,10 @@
                         <div class="btp-lightbox-box">
                             <div class="btp-lightbox-head">
                                 <strong id="btp-lb-title">Document Preview</strong>
-                                <button type="button" class="btp-exit-btn" id="btp-lb-close"><i class="fas fa-times"></i> Close</button>
+                                <div style="display:flex;align-items:center;gap:0.5rem;">
+                                    <a id="btp-lb-open" class="btp-mini-btn" href="#" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Open</a>
+                                    <button type="button" class="btp-exit-btn" id="btp-lb-close"><i class="fas fa-times"></i> Close</button>
+                                </div>
                             </div>
                             <div class="btp-lightbox-body" id="btp-lb-body"></div>
                         </div>
@@ -799,20 +807,25 @@
             const intro = this.root.querySelector('#btp-intro');
             this.introTimer = setTimeout(() => {
                 if (intro) intro.classList.add('is-done');
-                setTimeout(() => {
+                this.introOutTimer = setTimeout(() => {
+                    this.inIntro = false;
                     if (intro) intro.style.display = 'none';
                     this.loadChapter(0);
                     this.startPlaybackLoop();
+                    this.wakeHud?.();
                 }, 650);
             }, 3900);
         }
 
         finishIntro() {
             if (this.introTimer) clearTimeout(this.introTimer);
+            if (this.introOutTimer) clearTimeout(this.introOutTimer);
+            this.inIntro = false;
             const intro = this.root.querySelector('#btp-intro');
             if (intro) intro.style.display = 'none';
             this.loadChapter(0);
             this.startPlaybackLoop();
+            this.wakeHud?.();
         }
 
         bindControls() {
@@ -822,6 +835,7 @@
                 if (!shell) return;
                 shell.classList.remove('hud-hidden');
                 clearTimeout(this.hudTimer);
+                if (this.inIntro) return;
                 const isCompactOrTouch = window.innerHeight < 560 || window.innerWidth < 900 || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
                 if (this.state.mode === 'cinematic' && this.state.isPlaying && !isCompactOrTouch) {
                     this.hudTimer = setTimeout(() => {
@@ -831,6 +845,7 @@
                     }, 4200);
                 }
             };
+            this.wakeHud = wakeHud;
             ['mousemove', 'touchstart', 'keydown'].forEach((ev) => {
                 shell.addEventListener(ev, wakeHud, { passive: true });
             });
@@ -864,7 +879,9 @@
 
             // Chapter drawer
             const drawer = this.root.querySelector('#btp-chapter-drawer');
-            this.root.querySelector('#btp-chapters-btn').addEventListener('click', () => {
+            const chaptersBtn = this.root.querySelector('#btp-chapters-btn');
+            chaptersBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 drawer.hidden = !drawer.hidden;
                 wakeHud();
             });
@@ -873,6 +890,11 @@
                     drawer.hidden = true;
                     this.loadChapter(Number(pick.dataset.chIdx));
                 });
+            });
+            shell.addEventListener('click', (e) => {
+                if (!drawer.hidden && !drawer.contains(e.target) && !chaptersBtn.contains(e.target)) {
+                    drawer.hidden = true;
+                }
             });
 
             // Seek bar
@@ -960,24 +982,35 @@
                 this.root.querySelector('#btp-lb-body').innerHTML = '';
             });
 
-            // Delegated stage interactions (Tech nodes, Project tabs, Lightbox, Finale buttons)
-            this.root.querySelector('#btp-stage').addEventListener('click', (e) => {
+            // Delegated stage interactions (Tech nodes hover + click, Project tabs, Lightbox, Finale buttons)
+            const stageEl = this.root.querySelector('#btp-stage');
+            const inspectTechNode = (techBtn) => {
+                this.root.querySelectorAll('.btp-tech-node').forEach((n) => n.classList.remove('is-selected'));
+                techBtn.classList.add('is-selected');
+                const name = techBtn.dataset.tech;
+                const cat = techBtn.dataset.cat;
+                const used = JSON.parse(decodeURIComponent(techBtn.dataset.used || '[]'));
+                this.state.selectedTech = name;
+                const inspector = this.root.querySelector('#btp-tech-inspector');
+                if (inspector) {
+                    inspector.innerHTML = `
+                        <small style="letter-spacing:0.16em;text-transform:uppercase;color:#c5d1e5;">${cat}</small>
+                        <h3>${name}</h3>
+                        <p style="font-size:0.86rem;color:#c5d1e5;">Applied in verified portfolio builds &amp; trainings:</p>
+                        <ul class="btp-tech-used-list">${used.map((u) => `<li>${u}</li>`).join('')}</ul>
+                    `;
+                }
+            };
+
+            stageEl.addEventListener('mouseover', (e) => {
+                const techBtn = e.target.closest('.btp-tech-node');
+                if (techBtn) inspectTechNode(techBtn);
+            });
+
+            stageEl.addEventListener('click', (e) => {
                 const techBtn = e.target.closest('.btp-tech-node');
                 if (techBtn) {
-                    this.root.querySelectorAll('.btp-tech-node').forEach((n) => n.classList.remove('is-selected'));
-                    techBtn.classList.add('is-selected');
-                    const name = techBtn.dataset.tech;
-                    const cat = techBtn.dataset.cat;
-                    const used = JSON.parse(decodeURIComponent(techBtn.dataset.used || '[]'));
-                    const inspector = this.root.querySelector('#btp-tech-inspector');
-                    if (inspector) {
-                        inspector.innerHTML = `
-                            <small style="letter-spacing:0.16em;text-transform:uppercase;color:#c5d1e5;">${cat}</small>
-                            <h3>${name}</h3>
-                            <p style="font-size:0.86rem;color:#c5d1e5;">Applied in verified portfolio builds &amp; trainings:</p>
-                            <ul class="btp-tech-used-list">${used.map((u) => `<li>${u}</li>`).join('')}</ul>
-                        `;
-                    }
+                    inspectTechNode(techBtn);
                     return;
                 }
 
@@ -995,9 +1028,11 @@
                     const lb = this.root.querySelector('#btp-lightbox');
                     const lbTitle = this.root.querySelector('#btp-lb-title');
                     const lbBody = this.root.querySelector('#btp-lb-body');
+                    const lbOpen = this.root.querySelector('#btp-lb-open');
                     const src = lbTrigger.dataset.src;
                     const type = lbTrigger.dataset.type;
                     lbTitle.textContent = lbTrigger.dataset.title || 'Preview';
+                    if (lbOpen) lbOpen.href = src || '#';
                     lbBody.innerHTML = type === 'image'
                         ? `<img src="${src}" alt="${lbTitle.textContent}">`
                         : `<iframe src="${src}" title="${lbTitle.textContent}"></iframe>`;
@@ -1006,6 +1041,7 @@
                 }
 
                 if (e.target.closest('#btp-finale-projects')) {
+                    this.setMode('interactive');
                     this.loadChapter(4); // Chapter 05: What I Have Built
                     return;
                 }
@@ -1027,7 +1063,13 @@
                         this.root.querySelector('#btp-lb-body').innerHTML = '';
                         return;
                     }
+                    if (!drawer.hidden) {
+                        drawer.hidden = true;
+                        return;
+                    }
                     this.close();
+                } else if (e.target && e.target.closest('input, select, textarea')) {
+                    return;
                 } else if (e.key === ' ') {
                     e.preventDefault();
                     this.togglePlay();
@@ -1051,7 +1093,11 @@
                 this.root.querySelector('#btp-shell').classList.remove('hud-hidden');
             } else {
                 this.state.isPlaying = true;
-                this.audio.resumeSpeech();
+                if ('speechSynthesis' in window && window.speechSynthesis.paused) {
+                    this.audio.resumeSpeech();
+                } else if (this.audio.narrationEnabled && (!('speechSynthesis' in window) || !window.speechSynthesis.speaking)) {
+                    this.audio.speak(this.chapters[this.state.chapterIndex]?.narration);
+                }
             }
             this.updatePlayIcon();
         }
@@ -1062,6 +1108,13 @@
         }
 
         togglePlay() {
+            const ch = this.chapters[this.state.chapterIndex];
+            const atEnd = this.state.chapterIndex === this.chapters.length - 1 && ch && this.state.chapterElapsed >= ch.duration - 0.1;
+            if (!this.state.isPlaying && atEnd) {
+                this.setMode('cinematic');
+                this.loadChapter(0);
+                return;
+            }
             this.state.isPlaying = !this.state.isPlaying;
             if (this.state.isPlaying) {
                 this.setMode('cinematic');
@@ -1263,6 +1316,7 @@
 
         close() {
             if (this.introTimer) clearTimeout(this.introTimer);
+            if (this.introOutTimer) clearTimeout(this.introOutTimer);
             if (this.tickTimer) clearInterval(this.tickTimer);
             if (this.codeTimer) clearInterval(this.codeTimer);
             if (this.pipeTimer) clearInterval(this.pipeTimer);
@@ -1283,16 +1337,25 @@
             this.root.classList.remove('is-mounted');
             document.documentElement.style.overflow = '';
 
-            setTimeout(() => {
-                this.root.innerHTML = '';
+            if (closeCleanupTimer) clearTimeout(closeCleanupTimer);
+            const rootRef = this.root;
+            closeCleanupTimer = setTimeout(() => {
+                if (!rootRef.classList.contains('is-mounted')) {
+                    rootRef.innerHTML = '';
+                }
             }, 450);
         }
     }
 
     let activeInstance = null;
+    let closeCleanupTimer = null;
 
     window.BeyondStoryEngine = {
         open(root, options = {}) {
+            if (closeCleanupTimer) {
+                clearTimeout(closeCleanupTimer);
+                closeCleanupTimer = null;
+            }
             if (activeInstance) {
                 activeInstance.close();
                 activeInstance = null;
