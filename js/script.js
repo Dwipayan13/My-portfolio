@@ -653,6 +653,20 @@ document.head.appendChild(navStyles);
             codeUrl: 'https://github.com/Dwipayan13/ai-driven-crop-disease-prediction-system',
             demoUrl: 'https://web-production-d321fd37.up.railway.app/'
         },
+        'codepair-studio': {
+            title: 'CodePlayer — CodePair Studio',
+            status: 'Live',
+            isWip: false,
+            overview: 'A real-time collaborative technical interview room built with React, TypeScript, CodeMirror 6, Express, Socket.IO, and SQLite (sql.js WebAssembly) supporting isolated candidate workspaces, a curated 20-problem DSA bank, automated test-case grading, a shared whiteboard, and server-gated evaluation scorecards.',
+            highlights: [
+                'Per-candidate isolated workspaces (candidate_sessions) over scoped Socket.IO channels (ws:&lt;roomId&gt;:&lt;candidateId&gt;) with live Candidate Switcher and Preview mode (?as=candidate).',
+                'Curated 20-problem DSA bank with JS/Java/Python starter code plus isolated Blob Web Worker JavaScript execution (2s timeout) outputting PASS/FAIL diffs and per-case timing.',
+                'Cryptographic interviewerKey verification across REST and Socket.IO endpoints, server-synced countdown timer, 5-star private rubric, and Markdown scorecard export.'
+            ],
+            stack: ['TypeScript', 'React', 'CodeMirror 6', 'Socket.IO', 'Express', 'SQLite', 'Docker'],
+            codeUrl: 'https://github.com/Dwipayan13/codepair-studio',
+            demoUrl: 'https://codepair-studio.onrender.com/'
+        },
         'resume-builder': {
             title: 'Modern Resume Builder',
             status: 'Live',
@@ -742,8 +756,8 @@ document.head.appendChild(navStyles);
             const summary = [
                 'Dwipayan Debnath — Computer Science Undergraduate & Full-Stack Web Developer',
                 'Education: B.Tech CSE, Future Institute of Engineering and Management, Kolkata (Jul 2022 - Jul 2026) | CGPA: 7.26',
-                'Core Stack: Java, Spring Boot, MERN (React, Node, Express, MongoDB), Python, Flask, TensorFlow, HTML/CSS/JS, SQL, Docker',
-                'Flagship AI Project: https://web-production-d321fd37.up.railway.app/',
+                'Core Stack: Java, Spring Boot, MERN (React, Node, Express, MongoDB), TypeScript, Socket.IO, Python, Flask, TensorFlow, SQL, Docker',
+                'Live Builds: AI Crop Disease Prediction (https://web-production-d321fd37.up.railway.app/) | CodePair Studio (https://codepair-studio.onrender.com/)',
                 'Portfolio & 3D Passport: https://dwipayan13.github.io/My-portfolio/ | https://dwipayan13.github.io/My-portfolio/passport.html',
                 'GitHub: https://github.com/Dwipayan13 | LinkedIn: https://www.linkedin.com/in/dwipayan-debnath-189442288',
                 `Email: ${CONTACT_EMAIL}`
@@ -832,6 +846,8 @@ document.head.appendChild(navStyles);
             { group: 'Quick Actions', label: 'Connect on LinkedIn', meta: 'LinkedIn', keywords: 'profile social network', icon: 'fab fa-linkedin-in', run: () => window.open('https://www.linkedin.com/in/dwipayan-debnath-189442288', '_blank', 'noopener,noreferrer') },
             { group: 'Projects & Case Studies', label: 'AI-Driven Crop Disease Prediction (Case Study)', meta: 'Flask + CNN', keywords: 'plant leaf agriculture mobilenetv2 tensorflow opencv tta railway python', icon: 'fas fa-seedling', run: () => openCaseStudy('crop-disease') },
             { group: 'Projects & Case Studies', label: 'Open AI Crop Disease Live Demo', meta: 'Railway Live', keywords: 'plant leaf disease prediction app live', icon: 'fas fa-external-link-alt', run: () => window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer') },
+            { group: 'Projects & Case Studies', label: 'CodePlayer — CodePair Studio (Case Study)', meta: 'React + Socket.IO', keywords: 'codeplayer codepair studio interview dsa typescript react codemirror express sqlite worker', icon: 'fas fa-laptop-code', run: () => openCaseStudy('codepair-studio') },
+            { group: 'Projects & Case Studies', label: 'Open CodePlayer / CodePair Studio Live Demo', meta: 'Render Live', keywords: 'codeplayer codepair studio live demo render', icon: 'fas fa-external-link-alt', run: () => window.open('https://codepair-studio.onrender.com/', '_blank', 'noopener,noreferrer') },
             { group: 'Projects & Case Studies', label: 'Modern Resume Builder (Case Study)', meta: 'Live App', keywords: 'cv generator html css js', icon: 'fas fa-file-invoice', run: () => openCaseStudy('resume-builder') },
             { group: 'Projects & Case Studies', label: 'Blood Bank Management System (Case Study)', meta: 'MERN Stack', keywords: 'react node express mongodb hospital donor', icon: 'fas fa-tint', run: () => openCaseStudy('blood-bank') },
             { group: 'Projects & Case Studies', label: 'Fitness Website (Case Study)', meta: 'Firebase', keywords: 'workout nutrition health tracking', icon: 'fas fa-heartbeat', run: () => openCaseStudy('fitness-website') },
@@ -1239,37 +1255,63 @@ document.head.appendChild(navStyles);
 
         renderRichGitHub(FALLBACK_REPOS);
 
+        const GH_CACHE_KEY = 'dd_github_dispatch_v1';
+        const GH_CACHE_TTL_MS = 10 * 60 * 1000;
+
+        const applyGitHubPayload = (profile, repos, events) => {
+            if (profile && typeof profile.public_repos === 'number') {
+                ghReposEl.textContent = `${profile.public_repos} Public Repos`;
+            }
+            if (profile && typeof profile.followers === 'number') {
+                ghFollowersEl.textContent = `${profile.followers} Followers`;
+            }
+            if (ghStatusEl && profile) {
+                ghStatusEl.textContent = `Live GitHub profile synced for @${GITHUB_USERNAME}`;
+            }
+            if (Array.isArray(repos) && repos.length) {
+                renderRichGitHub(repos);
+            }
+            if (ghLatestEl && Array.isArray(events)) {
+                const pushEv = events.find((ev) => ev.type === 'PushEvent' && ev.payload?.commits?.length);
+                if (pushEv) {
+                    const msg = pushEv.payload.commits[0].message.split('\n')[0];
+                    const repoShort = pushEv.repo?.name?.split('/').pop() || GITHUB_USERNAME;
+                    ghLatestEl.innerHTML = `<i class="fas fa-code-branch" aria-hidden="true"></i> <span>Latest commit on <strong>${repoShort}</strong>: "${msg}"</span>`;
+                }
+            }
+        };
+
         if (ghReposEl && ghFollowersEl) {
-            Promise.all([
-                fetch(`https://api.github.com/users/${GITHUB_USERNAME}`).then((r) => (r.ok ? r.json() : null)),
-                fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`).then((r) => (r.ok ? r.json() : null)),
-                fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=5`).then((r) => (r.ok ? r.json() : null))
-            ]).then(([profile, repos, events]) => {
-                if (profile && typeof profile.public_repos === 'number') {
-                    ghReposEl.textContent = `${profile.public_repos} Public Repos`;
-                }
-                if (profile && typeof profile.followers === 'number') {
-                    ghFollowersEl.textContent = `${profile.followers} Followers`;
-                }
-                if (ghStatusEl && profile) {
-                    ghStatusEl.textContent = `Live GitHub profile synced for @${GITHUB_USERNAME}`;
-                }
-                if (Array.isArray(repos) && repos.length) {
-                    renderRichGitHub(repos);
-                }
-                if (ghLatestEl && Array.isArray(events)) {
-                    const pushEv = events.find((ev) => ev.type === 'PushEvent' && ev.payload?.commits?.length);
-                    if (pushEv) {
-                        const msg = pushEv.payload.commits[0].message.split('\n')[0];
-                        const repoShort = pushEv.repo?.name?.split('/').pop() || GITHUB_USERNAME;
-                        ghLatestEl.innerHTML = `<i class="fas fa-code-branch" aria-hidden="true"></i> <span>Latest commit on <strong>${repoShort}</strong>: "${msg}"</span>`;
+            let usedCache = false;
+            try {
+                const cachedRaw = sessionStorage.getItem(GH_CACHE_KEY);
+                if (cachedRaw) {
+                    const parsed = JSON.parse(cachedRaw);
+                    if (parsed && (Date.now() - parsed.ts) < GH_CACHE_TTL_MS) {
+                        applyGitHubPayload(parsed.profile, parsed.repos, parsed.events);
+                        usedCache = true;
                     }
                 }
-            }).catch(() => {
-                if (ghStatusEl) {
-                    ghStatusEl.textContent = `Active GitHub developer profile (@${GITHUB_USERNAME})`;
-                }
-            });
+            } catch (_) {}
+
+            if (!usedCache) {
+                Promise.all([
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}`).then((r) => (r.ok ? r.json() : null)),
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`).then((r) => (r.ok ? r.json() : null)),
+                    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=5`).then((r) => (r.ok ? r.json() : null))
+                ]).then(([profile, repos, events]) => {
+                    applyGitHubPayload(profile, repos, events);
+                    if (profile || (Array.isArray(repos) && repos.length)) {
+                        try {
+                            sessionStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), profile, repos, events }));
+                        } catch (_) {}
+                    }
+                }).catch(() => {
+                    if (ghStatusEl) {
+                        ghStatusEl.textContent = `Active GitHub developer profile (@${GITHUB_USERNAME})`;
+                    }
+                });
+            }
         }
 
         // =====================================================================
@@ -1327,6 +1369,7 @@ document.head.appendChild(navStyles);
                     '  recruiter        - Copy full recruiter summary brief',
                     '  copy email       - Copy email address',
                     '  open crop-ai     - Open AI Crop Disease Prediction live demo',
+                    '  open codeplayer  - Open CodePlayer (CodePair Studio) live demo',
                     '  open resume      - Preview Resume PDF',
                     '  open passport    - Launch 3D Developer Passport',
                     '  beyond           - Launch Beyond the Portfolio cinematic story',
@@ -1407,6 +1450,11 @@ document.head.appendChild(navStyles);
             if (lower === 'open crop-ai') {
                 appendTermLine(cmd, 'Opening AI-Driven Crop Disease Prediction live demo...');
                 window.open('https://web-production-d321fd37.up.railway.app/', '_blank', 'noopener,noreferrer');
+                return;
+            }
+            if (lower === 'open codeplayer' || lower === 'open codepair') {
+                appendTermLine(cmd, 'Opening CodePlayer — CodePair Studio live demo...');
+                window.open('https://codepair-studio.onrender.com/', '_blank', 'noopener,noreferrer');
                 return;
             }
             if (lower === 'open resume') {

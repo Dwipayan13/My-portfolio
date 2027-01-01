@@ -24,7 +24,8 @@
                     { name: 'HTML5', usedIn: ['Modern Resume Builder', 'Fitness Website', 'Portfolio Website'] },
                     { name: 'CSS3', usedIn: ['Modern Resume Builder', 'Fitness Website', 'Portfolio Website'] },
                     { name: 'JavaScript', usedIn: ['Modern Resume Builder', 'Fitness Website', 'Portfolio Website'] },
-                    { name: 'React.js', usedIn: ['Blood Bank Management System'] },
+                    { name: 'React.js', usedIn: ['CodePair Studio (CodePlayer)', 'Blood Bank Management System'] },
+                    { name: 'TypeScript', usedIn: ['CodePair Studio (CodePlayer)'] },
                     { name: 'Bootstrap', usedIn: ['AI-Driven Crop Disease Prediction'] },
                     { name: 'GSAP', usedIn: ['Portfolio Website', 'Beyond the Portfolio'] }
                 ]
@@ -37,7 +38,8 @@
                     { name: 'Java', usedIn: ['Spring Boot Development', 'OOP Foundations'] },
                     { name: 'Spring Boot', usedIn: ['Spring Boot Development (Ardent Computech)'] },
                     { name: 'Node.js', usedIn: ['Blood Bank Management System', 'MERN Stack Training'] },
-                    { name: 'Express.js', usedIn: ['Blood Bank Management System', 'MERN Stack Training'] },
+                    { name: 'Express.js', usedIn: ['CodePair Studio (CodePlayer)', 'Blood Bank Management System', 'MERN Stack Training'] },
+                    { name: 'Socket.IO', usedIn: ['CodePair Studio (CodePlayer)'] },
                     { name: 'Flask', usedIn: ['AI-Driven Crop Disease Prediction'] },
                     { name: 'Gunicorn', usedIn: ['AI-Driven Crop Disease Prediction'] }
                 ]
@@ -49,7 +51,7 @@
                 items: [
                     { name: 'SQL / MySQL', usedIn: ['DBMS Coursework', 'Spring Boot Services'] },
                     { name: 'MongoDB', usedIn: ['Blood Bank Management System', 'MERN Stack Training'] },
-                    { name: 'SQLite', usedIn: ['AI-Driven Crop Disease Prediction'] },
+                    { name: 'SQLite', usedIn: ['CodePair Studio (CodePlayer)', 'AI-Driven Crop Disease Prediction'] },
                     { name: 'Firebase', usedIn: ['Online Fitness Website'] }
                 ]
             },
@@ -61,7 +63,8 @@
                     { name: 'C', usedIn: ['NPTEL Problem Solving Through Programming in C'] },
                     { name: 'Java', usedIn: ['Spring Boot Development', 'Core OOP'] },
                     { name: 'Python', usedIn: ['AI-Driven Crop Disease Prediction'] },
-                    { name: 'JavaScript', usedIn: ['Modern Resume Builder', 'Blood Bank Management System', 'Portfolio Website'] }
+                    { name: 'JavaScript', usedIn: ['Modern Resume Builder', 'Blood Bank Management System', 'Portfolio Website'] },
+                    { name: 'TypeScript', usedIn: ['CodePair Studio (CodePlayer)'] }
                 ]
             },
             {
@@ -119,6 +122,23 @@
                 ],
                 githubUrl: 'https://github.com/Dwipayan13/ai-driven-crop-disease-prediction-system',
                 liveUrl: 'https://web-production-d321fd37.up.railway.app/'
+            },
+            {
+                id: 'codepair-studio',
+                badge: 'Real-Time Collaborative App',
+                title: 'CodePlayer — CodePair Studio',
+                status: 'Live on Render',
+                overview: 'A real-time collaborative mock interview room built with React, TypeScript, CodeMirror 6, Express, Socket.IO, and SQLite (sql.js WebAssembly) featuring isolated candidate workspaces, a 20-problem DSA bank, Web Worker test grading, whiteboard, and Markdown scorecards.',
+                problem: 'Remote coding interviews often lack isolated per-candidate workspaces, automated test runners, synchronized timers, and structured private evaluation rubrics in one place.',
+                contribution: 'Built the full-stack React + TypeScript frontend, Express + Socket.IO real-time backend, isolated Blob Web Worker test harness, cryptographic interviewer key permissions, and Docker setup.',
+                stack: ['TypeScript', 'React', 'CodeMirror 6', 'Socket.IO', 'Express', 'SQLite', 'Docker'],
+                features: [
+                    'Per-candidate isolated workspaces & live Candidate Switcher bar',
+                    '20-problem DSA bank with isolated Blob Web Worker JS test-case grading',
+                    'Server-gated interviewer rubric, countdown timer, whiteboard & Markdown export'
+                ],
+                githubUrl: 'https://github.com/Dwipayan13/codepair-studio',
+                liveUrl: 'https://codepair-studio.onrender.com/'
             },
             {
                 id: 'blood-bank',

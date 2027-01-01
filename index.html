@@ -27,17 +27,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=14">
-    <link rel="stylesheet" href="css/passport.css?v=6">
-    <link rel="stylesheet" href="css/beyond-portal.css?v=4">
+    <link rel="stylesheet" href="css/styles.css?v=16">
+    <link rel="stylesheet" href="css/beyond-portal.css?v=5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <!-- GSAP Animation Libraries -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/EasePack.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <!-- Deferred Libraries (non-blocking initial render) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12" defer></script>
 </head>
 
 <body>
@@ -169,7 +165,7 @@
                         <span class="hero-stat-label">Verified Credentials</span>
                     </div>
                     <div class="hero-stat-card">
-                        <span class="hero-stat-value" data-count-to="5" data-decimals="0">5</span>
+                        <span class="hero-stat-value" data-count-to="6" data-decimals="0">6</span>
                         <span class="hero-stat-label">Engineering Projects</span>
                     </div>
                 </div>
@@ -650,15 +646,15 @@
                 <div class="project-filters" role="group" aria-label="Filter projects by category">
                     <button type="button" class="project-filter-btn active" data-filter="all" aria-pressed="true">
                         <span>All</span>
-                        <span class="project-filter-count">5</span>
+                        <span class="project-filter-count">6</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="live" aria-pressed="false">
                         <span>Live</span>
-                        <span class="project-filter-count">3</span>
+                        <span class="project-filter-count">4</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="fullstack" aria-pressed="false">
                         <span>Full-Stack</span>
-                        <span class="project-filter-count">3</span>
+                        <span class="project-filter-count">4</span>
                     </button>
                     <button type="button" class="project-filter-btn" data-filter="in-progress" aria-pressed="false">
                         <span>In Progress</span>
@@ -707,6 +703,52 @@
                                     <i class="fas fa-external-link-alt"></i> Live Demo
                                 </a>
                                 <button type="button" class="case-study-btn" data-case-study="crop-disease">
+                                    <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card" data-categories="all live fullstack">
+                        <div class="project-image">
+                            <div class="ui-mockup mockup-codepair" role="img" aria-label="CodePlayer — CodePair Studio UI preview">
+                                <div class="mockup-topbar">
+                                    <div class="mockup-dots"><span></span><span></span><span></span></div>
+                                    <span class="mockup-badge">React + Socket.IO</span>
+                                </div>
+                                <div class="cp-main-row">
+                                    <div>
+                                        <div class="cp-title">CodePair Studio</div>
+                                        <div class="cp-sub">Real-Time Mock Interview Room</div>
+                                    </div>
+                                    <div class="cp-code-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                                </div>
+                                <div class="cp-metrics-row">
+                                    <div class="cp-metric"><strong>20 DSA</strong><span>Bank</span></div>
+                                    <div class="cp-metric"><strong>Worker</strong><span>JS Tests</span></div>
+                                    <div class="cp-metric"><strong>Rubric</strong><span>Scorecard</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h3>CodePlayer &mdash; CodePair Studio</h3>
+                            <p>A full-stack collaborative technical interview platform featuring per-candidate isolated workspaces, 20 DSA problems, automated Web Worker JS grading, whiteboard, and Markdown scorecards.</p>
+                            <div class="project-tech-stack">
+                                <span>TypeScript</span>
+                                <span>React</span>
+                                <span>Socket.IO</span>
+                                <span>Express</span>
+                                <span>SQLite</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://github.com/Dwipayan13/codepair-studio" class="project-link"
+                                    target="_blank" rel="noopener noreferrer">
+                                    <i class="fab fa-github"></i> View Code
+                                </a>
+                                <a href="https://codepair-studio.onrender.com/"
+                                    class="project-link live-demo" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-external-link-alt"></i> Live Demo
+                                </a>
+                                <button type="button" class="case-study-btn" data-case-study="codepair-studio">
                                     <i class="fas fa-layer-group" aria-hidden="true"></i> Case Study
                                 </button>
                             </div>
@@ -1104,8 +1146,8 @@
     <!-- Scripts -->
     <script src="js/theme.js?v=6"></script>
     <script src="js/particles.js?v=7"></script>
-    <script src="js/script.js?v=13"></script>
-    <script src="js/beyond-launcher.js?v=5"></script>
+    <script src="js/script.js?v=15"></script>
+    <script src="js/beyond-launcher.js?v=7"></script>
 
     <!-- Loader & Scroll Progress -->
     <script>
@@ -1114,28 +1156,15 @@
             const progressText = document.querySelector('.progress-text');
             const loaderWrapper = document.querySelector('.loader-wrapper');
 
-            if (progressBar && progressText && loaderWrapper) {
-                let progress = 25;
-                progressBar.style.width = progress + '%';
-                progressText.textContent = progress + '%';
-                const interval = setInterval(() => {
-                    progress = Math.min(100, progress + 15);
-                    progressBar.style.width = progress + '%';
-                    progressText.textContent = progress + '%';
-                    if (progress >= 100) {
-                        clearInterval(interval);
-                        setTimeout(() => {
-                            loaderWrapper.style.opacity = '0';
-                            loaderWrapper.style.transform = 'scale(0.96)';
-                            setTimeout(() => {
-                                loaderWrapper.style.display = 'none';
-                                document.body.classList.remove('loading');
-                            }, 260);
-                        }, 120);
-                    }
-                }, 40);
-            } else if (loaderWrapper) {
-                loaderWrapper.style.display = 'none';
+            if (loaderWrapper) {
+                if (progressBar) progressBar.style.width = '100%';
+                if (progressText) progressText.textContent = '100%';
+                loaderWrapper.style.opacity = '0';
+                loaderWrapper.style.pointerEvents = 'none';
+                document.body.classList.remove('loading');
+                setTimeout(() => {
+                    loaderWrapper.style.display = 'none';
+                }, 220);
             }
 
             // Initialize keyboard typing animations on name & rotating role title

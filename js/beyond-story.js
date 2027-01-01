@@ -1298,6 +1298,19 @@
 
         fetchGitHubOnce() {
             const user = 'Dwipayan13';
+            try {
+                const cachedRaw = sessionStorage.getItem('dd_github_dispatch_v1');
+                if (cachedRaw) {
+                    const parsed = JSON.parse(cachedRaw);
+                    if (parsed && (Date.now() - parsed.ts) < 600000) {
+                        if (parsed.profile && typeof parsed.profile.public_repos === 'number') this.state.githubProfile = parsed.profile;
+                        if (Array.isArray(parsed.repos) && parsed.repos.length) this.state.githubRepos = parsed.repos;
+                        if (this.chapters[this.state.chapterIndex]?.id === 'ch-08') this.renderCurrentScene(false);
+                        return;
+                    }
+                }
+            } catch (_) {}
+
             Promise.all([
                 fetch(`https://api.github.com/users/${user}`).then((r) => (r.ok ? r.json() : null)),
                 fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=4`).then((r) => (r.ok ? r.json() : null))
